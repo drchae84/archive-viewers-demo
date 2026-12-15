@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Archive (demo)</title>
+<script>
+const DEMO_FILES = {"2024_Fall/20241009_Design for Dreaming/Design for Dreaming.mp4": "https://archive.org/download/Designfo1956/Designfo1956.mp4", "2024_Fall/20241009_Design for Dreaming/Design for Dreaming (small).mp4": "https://archive.org/download/Designfo1956/Designfo1956_512kb.mp4", "2024_Fall/20241009_Design for Dreaming/Design for Dreaming.vtt": "https://archive.org/download/Designfo1956/Designfo1956.asr.vtt", "_viewer/thumbs/3374374757a6b93c.jpg": "https://archive.org/download/Designfo1956/Designfo1956.thumbs/Designfo1956_000180.jpg", "2024_Fall/20241106_American Look/American Look.mp4": "https://archive.org/download/American1958/American1958.mp4", "2024_Fall/20241106_American Look/American Look (small).mp4": "https://archive.org/download/American1958/American1958_512kb.mp4", "2024_Fall/20241106_American Look/American Look.vtt": "https://archive.org/download/American1958/American1958.asr.vtt", "_viewer/thumbs/6c484dda051b565b.jpg": "https://archive.org/download/American1958/American1958.thumbs/American1958_000150.jpg", "2024_Fall/20241204_Streamlines/Streamlines.mp4": "https://archive.org/download/Streamli1936/Streamli1936.mp4", "2024_Fall/20241204_Streamlines/Streamlines (small).mp4": "https://archive.org/download/Streamli1936/Streamli1936_512kb.mp4", "2024_Fall/20241204_Streamlines/Streamlines.vtt": "https://archive.org/download/Streamli1936/Streamli1936.asr.vtt", "_viewer/thumbs/35d4f51d0712ba6c.jpg": "https://archive.org/download/Streamli1936/Streamli1936.thumbs/Streamli1936_000120.jpg", "2025_Spring/20250212_Printing/Printing.mp4": "https://archive.org/download/Printing1947/Printing1947.mp4", "2025_Spring/20250212_Printing/Printing (small).mp4": "https://archive.org/download/Printing1947/Printing1947_512kb.mp4", "2025_Spring/20250212_Printing/Printing.vtt": "https://archive.org/download/Printing1947/Printing1947.asr.vtt", "_viewer/thumbs/0ef88ff256056a48.jpg": "https://archive.org/download/Printing1947/Printing1947.thumbs/Printing1947_000210.jpg", "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living.mp4": "https://archive.org/download/ColorKey1950/ColorKey1950.mp4", "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living (small).mp4": "https://archive.org/download/ColorKey1950/ColorKey1950_512kb.mp4", "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living.vtt": "https://archive.org/download/ColorKey1950/ColorKey1950.asr.vtt", "_viewer/thumbs/8179cdfca59f9e08.jpg": "https://archive.org/download/ColorKey1950/ColorKey1950.thumbs/ColorKey1950_000180.jpg", "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home.mp4": "https://archive.org/download/ColorHar1956/ColorHar1956.mp4", "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home (small).mp4": "https://archive.org/download/ColorHar1956/ColorHar1956_512kb.mp4", "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home.vtt": "https://archive.org/download/ColorHar1956/ColorHar1956.asr.vtt", "_viewer/thumbs/c090bbc165e12203.jpg": "https://archive.org/download/ColorHar1956/ColorHar1956.thumbs/ColorHar1956_000420.jpg", "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car.mp4": "https://archive.org/download/styling_and_the_experimental_car/styling_and_the_experimental_car.mp4", "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car (small).mp4": "https://archive.org/download/styling_and_the_experimental_car/styling_and_the_experimental_car_512kb.mp4", "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car.vtt": "https://archive.org/download/styling_and_the_experimental_car/styling_and_the_experimental_car.asr.vtt", "_viewer/thumbs/4eed0e8921f4e8d7.jpg": "https://archive.org/download/styling_and_the_experimental_car/styling_and_the_experimental_car.thumbs/styling_and_the_experimental_car_000300.jpg", "2025_Fall/20251105_Chevrolet Advertising Rings the Bell/Chevrolet Advertising Rings the Bell.mp4": "https://archive.org/download/chevrolet_advertising_rings_the_bell/chevrolet_advertising_rings_the_bell.mp4", "2025_Fall/20251105_Chevrolet Advertising Rings the Bell/Chevrolet Advertising Rings the Bell (small).mp4": "https://archive.org/download/chevrolet_advertising_rings_the_bell/chevrolet_advertising_rings_the_bell_512kb.mp4", "_viewer/thumbs/bcf94d9e9d5e6b25.jpg": "https://archive.org/download/chevrolet_advertising_rings_the_bell/chevrolet_advertising_rings_the_bell.thumbs/chevrolet_advertising_rings_the_bell_000240.jpg", "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies.mp4": "https://archive.org/download/OldsMinu1948/OldsMinu1948.mp4", "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies (small).mp4": "https://archive.org/download/OldsMinu1948/OldsMinu1948_512kb.mp4", "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies.vtt": "https://archive.org/download/OldsMinu1948/OldsMinu1948.asr.vtt", "_viewer/thumbs/9f8d86ddb2e06120.jpg": "https://archive.org/download/OldsMinu1948/OldsMinu1948.thumbs/OldsMinu1948_000060.jpg", "thesis/1902_Brown.Letters.pdf": "https://upload.wikimedia.org/wikipedia/commons/0/06/Letters_%26_lettering%3B_a_treatise_with_200_examples_%28IA_letterslettering00browiala%29.pdf", "_viewer/thesis-thumbs/9b9013342752c71b.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Letters_%26_lettering%3B_a_treatise_with_200_examples_%28IA_letterslettering00browiala%29.pdf/page7-500px-Letters_%26_lettering%3B_a_treatise_with_200_examples_%28IA_letterslettering00browiala%29.pdf.jpg", "thesis/1902_Day.Lettering.pdf": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Lettering_in_ornament%3B_an_enquiry_into_the_decorative_use_of_lettering%2C_past%2C_present%2C_and_possible_%28IA_letteringinornam00daylrich%29.pdf", "_viewer/thesis-thumbs/e51dedec849cae6c.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Lettering_in_ornament%3B_an_enquiry_into_the_decorative_use_of_lettering%2C_past%2C_present%2C_and_possible_%28IA_letteringinornam00daylrich%29.pdf/page1-500px-Lettering_in_ornament%3B_an_enquiry_into_the_decorative_use_of_lettering%2C_past%2C_present%2C_and_possible_%28IA_letteringinornam00daylrich%29.pdf.jpg", "thesis/1906_Johnston.Writing.pdf": "https://upload.wikimedia.org/wikipedia/commons/5/51/Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf", "_viewer/thesis-thumbs/759635a895fc4546.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf/page1-500px-Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf.jpg", "thesis/1903_Day.Pattern.pdf": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf", "_viewer/thesis-thumbs/2fc7e49b545462ae.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf/page9-500px-Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf.jpg", "thesis/1912_Chappell.Hand.pdf": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Hand_lettering_%28IA_handlettering00chap%29.pdf", "_viewer/thesis-thumbs/7d650b4b513eb34b.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hand_lettering_%28IA_handlettering00chap%29.pdf/page5-500px-Hand_lettering_%28IA_handlettering00chap%29.pdf.jpg", "thesis/1912_French.essentials.pdf": "https://upload.wikimedia.org/wikipedia/commons/6/67/The_essentials_of_lettering%3B_a_manual_for_students_and_designers_%28IA_essentialsoflett00fren%29.pdf", "_viewer/thesis-thumbs/8db87eccfeb9c84c.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_essentials_of_lettering%3B_a_manual_for_students_and_designers_%28IA_essentialsoflett00fren%29.pdf/page1-960px-The_essentials_of_lettering%3B_a_manual_for_students_and_designers_%28IA_essentialsoflett00fren%29.pdf.jpg", "thesis/1913_Dow.Composition.pdf": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf", "_viewer/thesis-thumbs/73aea2a6527b88ac.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf/page1-960px-Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf.jpg", "thesis/1916_Hamlin.history.pdf": "https://upload.wikimedia.org/wikipedia/commons/2/2d/A_history_of_ornament_%28IA_historyofornamen01haml%29.pdf", "_viewer/thesis-thumbs/83fa610e1a9a2ca5.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/A_history_of_ornament_%28IA_historyofornamen01haml%29.pdf/page1-960px-A_history_of_ornament_%28IA_historyofornamen01haml%29.pdf.jpg", "thesis/1903_Wilson.Freehand.pdf": "https://upload.wikimedia.org/wikipedia/commons/4/40/Free-hand_lettering._Being_a_treatise_on_plain_lettering_from_the_practical_standpoint_for_use_in_engineering_schools_and_colleges._By_Victor_T._Wilson.._%28IA_cu31924021896802%29.pdf", "_viewer/thesis-thumbs/144b99d5458ecd4b.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Free-hand_lettering._Being_a_treatise_on_plain_lettering_from_the_practical_standpoint_for_use_in_engineering_schools_and_colleges._By_Victor_T._Wilson.._%28IA_cu31924021896802%29.pdf/page1-500px-thumbnail.pdf.jpg", "thesis/1919_Jacobi.Printing.pdf": "https://upload.wikimedia.org/wikipedia/commons/1/13/Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf", "_viewer/thesis-thumbs/6d87217037eeeb5e.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf/page1-500px-Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf.jpg"};
+const DEMO_ADMIN = false;
+const nope = what => Promise.reject(new Error(what + " is turned off in this demo. In the real archive, files go straight from the browser to the program's private storage."));
+const SERVER = {
+  getVideoUrl: k => DEMO_FILES[k] || nope("This file"),
+  getThumbUrls: keys => Object.fromEntries(keys.filter(k => DEMO_FILES[k]).map(k => [k, DEMO_FILES[k]])),
+  // Captions need a same-site copy (the Internet Archive doesn't allow cross-site reads): captions/<name>.vtt
+  getCaption: k => fetch("captions/" + encodeURIComponent(k.split("/").slice(-2, -1)[0]) + ".vtt")
+    .then(r => r.ok ? r.text() : Promise.reject(new Error("no captions copy"))),
+  getPdfUrl: k => DEMO_FILES[k] || nope("This file"),
+  // Admin tour: edits change this page only, like a save that is thrown away on reload.
+  saveSession: (id, edit) => {
+    const s = JSON.parse(document.getElementById("data").textContent).sessions.find(x => x.id === id);
+    Object.assign(s, {title: edit.title.trim(), term: edit.term, date: edit.date, description: edit.description.trim(),
+      tags: edit.tags.trim(), hidden: !edit.visible});
+    const byKey = Object.fromEntries((edit.files || []).map(f => [f.key, f]));
+    [...s.videos, ...s.captions].forEach(v => { const f = byKey[v.key]; if (f) { v.label = f.label; v.hidden = !f.visible; } });
+    s.videos.forEach(v => v.primary = v.key === edit.primary);
+    s.videos.sort((a, b) => b.primary - a.primary);
+    return new Promise(ok => setTimeout(() => ok(s), 400));
+  },
+  startUpload: () => nope("Uploading"),
+  startThesisUpload: () => nope("Uploading"),
+  finishUpload: () => nope("Uploading"), abortUpload: () => {},
+};
+window.google = {script: {
+  run: (function make(ok, fail) {
+    return new Proxy({}, {get: (_, name) =>
+      name === "withSuccessHandler" ? f => make(f, fail) :
+      name === "withFailureHandler" ? f => make(ok, f) :
+      (...a) => Promise.resolve().then(() => SERVER[name](...a)).then(ok, fail)});
+  })(() => {}, () => {}),
+  history: {
+    replace: (s, p) => history.replaceState(null, "", "?" + new URLSearchParams(p || {})),
+    push: (s, p) => history.pushState(s, "", "?" + new URLSearchParams(p || {})),
+    setChangeHandler: f => addEventListener("popstate", () => f({location: {parameter: Object.fromEntries(new URLSearchParams(location.search))}})),
+  },
+  url: {getLocation: cb => cb({parameter: Object.fromEntries(new URLSearchParams(location.search))})},
+}};
+</script>
+<base target="_top">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  
+  :root {
+    --ink: #2a4d9c;
+    --paper: #faf9f5;
+    --rule: #dcdad4;
+    --accent: #e4572e;
+    --muted: #6d7a99;
+    --m: 40px;
+    --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --headline: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --ui: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--paper); color: var(--ink); font: 15px/1.4 var(--ui); min-height: 100vh; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  [hidden] { display: none !important; }
+  a { color: inherit; }
+
+  .kicker { font-family: var(--display); font-variation-settings: "wdth" 112; font-weight: 700;
+            font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+
+  /* ---- masthead ---- */
+  header { padding: 28px var(--m) 0; }
+  .mast { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px;
+          padding-bottom: 22px; border-bottom: 1.5px solid var(--ink); }
+  .mast .pre { margin-bottom: 6px; }
+  h1 { font-family: var(--headline); font-weight: 400; font-size: clamp(34px, 5.4vw, 64px); line-height: 1;
+       letter-spacing: .14em; text-transform: uppercase; }
+  h1 .l2 { display: block; padding-left: 1.4em; }
+  .who { text-align: right; font-size: 12px; color: var(--muted); }
+  .who .kicker { color: var(--ink); font-size: 12px; display: block; margin-bottom: 2px; }
+
+  .tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 16px 0 6px; }
+  .search { flex: 1 1 260px; max-width: 420px; position: relative; }
+  .search input { width: 100%; padding: 9px 12px 9px 34px; border: 1.5px solid var(--ink); border-radius: 0;
+                  background: transparent; outline: none; }
+  .search input::placeholder { color: var(--muted); }
+  .search input:focus { background: #fff; }
+  .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); }
+  .terms { display: flex; flex-wrap: wrap; gap: 6px; }
+  .terms button { background: none; border: 1.5px solid var(--rule); padding: 4px 10px; cursor: pointer;
+                  font-family: var(--display); font-variation-settings: "wdth" 112; font-weight: 600;
+                  font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+  .terms button:hover { border-color: var(--ink); }
+  .terms button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .count { font-size: 12px; color: var(--muted); }
+
+  /* ---- grid ---- */
+  main { padding: 10px var(--m) 80px; }
+  section.term { margin-top: 34px; }
+  section.term > h2 { display: flex; align-items: baseline; gap: 12px; padding-bottom: 8px; margin-bottom: 18px;
+                      border-bottom: 1px solid var(--rule); font-size: 15px; }
+  section.term > h2 .count { font-family: var(--ui); letter-spacing: 0; text-transform: none; font-weight: 400; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 30px 20px; }
+
+  .card { display: block; text-align: left; background: none; border: 0; cursor: pointer; }
+  .thumb { position: relative; aspect-ratio: 16 / 9; background: var(--ink); overflow: hidden; }
+  .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .3s; }
+  .thumb img.ready { opacity: 1; }
+  .thumb .ph { position: absolute; inset: 0; padding: 12px 14px; color: var(--paper); display: flex; align-items: flex-end;
+               font-family: var(--display); font-variation-settings: "wdth" 112; font-weight: 700; font-size: 15px;
+               letter-spacing: .1em; text-transform: uppercase; line-height: 1.1; overflow: hidden; }
+  .thumb .len { position: absolute; right: 0; bottom: 0; background: var(--paper); color: var(--ink);
+                padding: 2px 7px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .thumb .flag { position: absolute; left: 0; top: 0; background: var(--accent); color: #fff; padding: 2px 7px; font-size: 11px;
+                 font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+  .card:hover .thumb, .card:focus-visible .thumb { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .card:focus { outline: none; }
+  .card h3 { font-family: var(--display); font-weight: 600; font-size: 18px; line-height: 1.15; margin-top: 10px; }
+  .card .meta { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
+  .empty { padding: 60px 0; color: var(--muted); }
+
+  /* ---- player ---- */
+  .player { padding-top: 22px; }
+  .back { background: none; border: 0; cursor: pointer; padding: 4px 0; margin-bottom: 14px; }
+  .back:hover { color: var(--accent); }
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 20px 40px; }
+  .stage { aspect-ratio: 16 / 9; background: #000; display: grid; place-items: center; color: #aab; overflow: hidden; }
+  video { width: 100%; height: 100%; display: block; background: #000; }
+  .player h2.title { font-family: var(--headline); font-weight: 400; font-size: clamp(26px, 3vw, 38px); line-height: 1.1;
+                     margin: 22px 0 8px; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 13px; color: var(--muted); }
+  .facts b { color: var(--ink); font-weight: 600; }
+  .desc { margin-top: 14px; max-width: 68ch; font-size: 16px; line-height: 1.5; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+  .tags span { border: 1px solid var(--rule); padding: 2px 8px; font-size: 12px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-top: 18px; padding-top: 14px;
+         border-top: 1px solid var(--rule); }
+  .versions { display: flex; flex-wrap: wrap; gap: 6px; }
+  .versions button { background: none; border: 1.5px solid var(--rule); padding: 4px 10px; cursor: pointer; font-size: 13px; }
+  .versions button.on { border-color: var(--ink); background: var(--ink); color: var(--paper); }
+  .speed { display: flex; gap: 2px; }
+  .speed button { background: none; border: 0; padding: 4px 6px; cursor: pointer; font-size: 13px; color: var(--muted); }
+  .speed button.on { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  .links a { font-size: 13px; color: var(--muted); margin-right: 14px; }
+  .links a:hover { color: var(--accent); }
+  .error { color: var(--accent); font-size: 13px; margin-top: 10px; }
+
+  aside.next h3 { padding-bottom: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 14px; font-size: 13px; }
+  aside.next .card { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: start; margin-bottom: 16px; width: 100%; }
+  aside.next .card h3 { font-size: 15px; margin-top: 0; padding: 0; border: 0; text-transform: none; letter-spacing: 0;
+                        font-variation-settings: normal; }
+  aside.next .thumb .ph { font-size: 9px; padding: 6px; }
+  aside.next .card.current { opacity: .45; pointer-events: none; }
+
+  /* ---- upload ---- */
+  .who .add { margin-top: 10px; background: none; border: 1.5px solid var(--ink); padding: 5px 12px; cursor: pointer; }
+  .who .add:hover { background: var(--ink); color: var(--paper); }
+  .upload { padding-top: 22px; }
+  .upload h2.title { font-family: var(--headline); font-weight: 400; font-size: clamp(26px, 3vw, 38px); margin: 6px 0 24px; }
+  .uform { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 40px; }
+  .field { display: block; margin-bottom: 16px; }
+  .field > span { display: block; margin-bottom: 6px; font-size: 12px; }
+  .field input[type=text], .field input[type=date], .field input[type=number], .field select, .field textarea {
+    width: 100%; padding: 8px 10px; border: 1.5px solid var(--rule); background: #fff; border-radius: 0; outline: none; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); }
+  .field textarea { min-height: 90px; resize: vertical; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .check { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+  .drop { display: grid; place-items: center; text-align: center; min-height: 150px; padding: 20px; border: 1.5px dashed var(--ink);
+          cursor: pointer; color: var(--muted); }
+  .drop.over { background: #fff; color: var(--ink); }
+  .drop b { color: var(--ink); font-weight: 600; }
+  .drop input { display: none; }
+  .files { margin-top: 14px; }
+  .file { display: grid; grid-template-columns: 96px 1fr auto; gap: 12px; align-items: center; padding: 10px 0;
+          border-bottom: 1px solid var(--rule); font-size: 13px; }
+  .file .pic { aspect-ratio: 16 / 9; background: var(--ink); background-size: cover; background-position: center; }
+  .file .pic.cap { background: var(--rule); display: grid; place-items: center; font-size: 11px; color: var(--muted); }
+  .file .name { font-weight: 600; word-break: break-all; }
+  .file .sub { color: var(--muted); }
+  .file button { background: none; border: 0; cursor: pointer; color: var(--muted); padding: 4px; }
+  .file button:hover { color: var(--accent); }
+  .dest { margin-top: 16px; font-size: 13px; color: var(--muted); word-break: break-all; }
+  .dest code { color: var(--ink); font: 13px var(--ui); font-weight: 600; }
+  .go { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .go .primary { background: var(--ink); color: var(--paper); border: 0; padding: 10px 22px; cursor: pointer; }
+  .go .primary:disabled { opacity: .4; cursor: default; }
+  .go .secondary { background: none; border: 1.5px solid var(--rule); padding: 8px 16px; cursor: pointer; }
+  .bar { height: 6px; background: var(--rule); margin-top: 16px; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .2s; }
+  .version { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); font-size: 13px; }
+  .version .name { font-weight: 600; word-break: break-all; }
+  .version .sub { color: var(--muted); grid-column: 1 / -1; margin-top: -4px; }
+  .version input[type=text] { grid-column: 1 / -1; width: 100%; padding: 6px 8px; border: 1.5px solid var(--rule); background: #fff; outline: none; }
+  .version input[type=text]:focus { border-color: var(--ink); }
+  .version .opts { display: flex; gap: 14px; grid-column: 1 / -1; }
+  .version .opts label { display: flex; gap: 5px; align-items: center; }
+  .version.off .name { color: var(--muted); text-decoration: line-through; }
+  .editthumb { max-width: 320px; margin-bottom: 18px; }
+  .editthumb .card { pointer-events: none; }
+  .ustatus { margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
+  .ustatus.ok { color: var(--ink); font-weight: 600; }
+  .ustatus.bad { color: var(--accent); }
+
+  kbd { border: 1px solid var(--rule); padding: 0 4px; font: 11px var(--ui); }
+  .keys { margin-top: 26px; font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 860px) {
+    :root { --m: 16px; }
+    .layout { grid-template-columns: 1fr; }
+    .who { text-align: left; }
+    .keys { display: none; }
+    .uform { grid-template-columns: 1fr; }
+  }
+
+  .demo-banner { background: var(--ink); color: var(--paper); font: 13px/1.45 var(--ui); padding: 10px var(--m);
+                 display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; }
+  .demo-banner b { font-family: var(--display); font-variation-settings: "wdth" 112; letter-spacing: .14em;
+                   text-transform: uppercase; font-size: 12px; }
+  .demo-banner a { color: inherit; }
+  .demo-banner .sp { flex: 1; }
+  @media (max-width: 700px) { .demo-banner { padding: 10px 16px; } }
+
+  /* ---- demo look: Space Grotesk, steam mint / green-black / neon red ---- */
+  :root {
+    --paper: #dde7da; --ink: #14211a; --muted: #4d6151; --rule: #8fa894; --accent: #c0261f;
+    --bloom: #f5f8f2; --shelf: #d2ddcf;
+    --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --headline: var(--display); --ui: var(--display);
+  }
+  body { font-size: 15px; }
+  .kicker, .terms button, .years button, .demo-banner b, section.term > h2, section.year > h2, .thumb .flag {
+    font-variation-settings: normal; letter-spacing: 0; text-transform: none; }
+  .kicker { font-weight: 500; font-size: 14px; }
+  .mast { border-bottom-width: 1px; }
+  .mast .pre { color: var(--accent); }
+  h1 { font-weight: 700; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.025em; text-transform: none; line-height: 1; }
+  h1 .l2 { display: inline; padding-left: 0; }
+  h1 .l2::before { content: " "; }
+  .who .kicker { font-size: 13px; }
+  section.term > h2, section.year > h2 { font-weight: 700; font-size: 22px; letter-spacing: -0.015em; }
+  .card h3 { font-weight: 600; letter-spacing: -0.01em; }
+  .player h2.title, .upload h2.title { font-weight: 400; letter-spacing: -0.02em; }
+  .rbar .info b { font-weight: 500; }
+  .thumb .ph, .cover .ph { font-weight: 600; letter-spacing: -0.01em; }
+
+  /* pills: neon-red outline on steam white, solid red when on */
+  .search input { border: 1px solid var(--ink); border-radius: 999px; background: var(--bloom); padding-left: 36px; }
+  .terms button, .years button, .versions button, .ctl button, .who .add, .go .primary, .go .secondary, .modes label {
+    border: 1px solid var(--accent); border-radius: 999px; background: var(--bloom); color: var(--accent);
+    font-weight: 500; font-size: 13px; }
+  .terms button:hover, .years button:hover, .versions button:hover, .ctl button:hover, .who .add:hover, .go .secondary:hover {
+    border-color: var(--accent); background: var(--accent); color: var(--bloom); }
+  .terms button.on, .years button.on, .versions button.on, .ctl button.on, .go .primary {
+    background: var(--accent); border-color: var(--accent); color: var(--bloom); }
+  .modes label:has(input:checked) { background: var(--accent); color: var(--bloom); }
+  .tags span { border-radius: 999px; border-color: var(--rule); padding: 2px 10px; }
+  .field input, .field select, .field textarea, .version input[type=text], .ctl .num input, .coverpick .ctl input {
+    border-width: 1px; background: var(--bloom); }
+  .drop { border-width: 1px; border-radius: 14px; }
+  .drop.over, .search input:focus { background: #fff; }
+  .back:hover, .links a:hover, .file button:hover { color: var(--accent); }
+  .speed button.on { color: var(--accent); }
+  .thumb .len { background: var(--paper); }
+  .bar i { background: var(--accent); }
+  .reader { background: #14211a; }
+  .demo-banner { background: var(--ink); }
+  .demo-banner b { color: #e9a19c; }
+</style>
+</head>
+<body>
+<div class="demo-banner" role="note"><b>Demo</b><span>Public-domain films standing in for recorded sessions.</span><span class="sp"></span><span><a href="../">All demos</a> · <a href="../credits.html">Credits</a> · <a href="admin.html">See the admin view</a></span></div>
+<header>
+  <div class="mast">
+    <div>
+      <div class="kicker pre">Archive viewer · demo</div>
+      <h1>Video<span class="l2">Archive</span></h1>
+    </div>
+    <div class="who"><span class="kicker" id="stats"></span>Guest<div id="adminbar"></div></div>
+  </div>
+  <div class="tools" id="tools">
+    <label class="search">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
+      <input id="q" type="search" placeholder="Search titles, people, tags" aria-label="Search the archive">
+    </label>
+    <div class="terms" id="terms" role="group" aria-label="Filter by term"></div>
+  </div>
+</header>
+<main id="main"></main>
+
+<script type="application/json" id="data">{"sessions": [{"id": "2024_Fall/20241009_Design for Dreaming", "title": "Design for Dreaming", "path": ["2024_Fall", "20241009_Design for Dreaming"], "date": "2024-10-09", "description": "General Motors, 1956. Set at the 1956 General Motors Motorama, this is one of the key Populuxe films of the 1950s, showing futuristic dream cars and Frigidaire's \"Kitchen of the Future.\"", "tags": "industrial design, automobiles", "term": "2024_Fall", "hidden": false, "minutes": 9, "thumb": "_viewer/thumbs/3374374757a6b93c.jpg", "videos": [{"key": "2024_Fall/20241009_Design for Dreaming/Design for Dreaming.mp4", "label": "full quality", "size": 58000000, "format": "mp4", "primary": true, "hidden": false, "name": "Design for Dreaming.mp4"}, {"key": "2024_Fall/20241009_Design for Dreaming/Design for Dreaming (small).mp4", "label": "small (phones)", "size": 39000000, "format": "mp4", "primary": false, "hidden": false, "name": "Design for Dreaming (small).mp4"}], "captions": [{"key": "2024_Fall/20241009_Design for Dreaming/Design for Dreaming.vtt", "label": "captions (machine-made)", "hidden": false, "name": "Design for Dreaming.vtt"}]}, {"id": "2024_Fall/20241106_American Look", "title": "American Look", "path": ["2024_Fall", "20241106_American Look"], "date": "2024-11-06", "description": "Chevrolet Division, General Motors Corporation, 1958. The definitive Populuxe film on 1950s automotive, industrial, interior and architectural design. (6383_American_Look_M04199_01_22_19_00)", "tags": "industrial design, styling", "term": "2024_Fall", "hidden": false, "minutes": 8, "thumb": "_viewer/thumbs/6c484dda051b565b.jpg", "videos": [{"key": "2024_Fall/20241106_American Look/American Look.mp4", "label": "full quality", "size": 51000000, "format": "mp4", "primary": true, "hidden": false, "name": "American Look.mp4"}, {"key": "2024_Fall/20241106_American Look/American Look (small).mp4", "label": "small (phones)", "size": 35000000, "format": "mp4", "primary": false, "hidden": false, "name": "American Look (small).mp4"}], "captions": [{"key": "2024_Fall/20241106_American Look/American Look.vtt", "label": "captions (machine-made)", "hidden": false, "name": "American Look.vtt"}]}, {"id": "2024_Fall/20241204_Streamlines", "title": "Streamlines", "path": ["2024_Fall", "20241204_Streamlines"], "date": "2024-12-04", "description": "Chevrolet Division, General Motors Corporation, 1936. Streamlines are not just beautiful, but also safer, cheaper and more comfortable.", "tags": "streamlining, animation", "term": "2024_Fall", "hidden": false, "minutes": 7, "thumb": "_viewer/thumbs/35d4f51d0712ba6c.jpg", "videos": [{"key": "2024_Fall/20241204_Streamlines/Streamlines.mp4", "label": "full quality", "size": 43000000, "format": "mp4", "primary": true, "hidden": false, "name": "Streamlines.mp4"}, {"key": "2024_Fall/20241204_Streamlines/Streamlines (small).mp4", "label": "small (phones)", "size": 29000000, "format": "mp4", "primary": false, "hidden": false, "name": "Streamlines (small).mp4"}], "captions": [{"key": "2024_Fall/20241204_Streamlines/Streamlines.vtt", "label": "captions (machine-made)", "hidden": false, "name": "Streamlines.vtt"}]}, {"id": "2025_Fall/20251008_Styling and the Experimental Car", "title": "Styling and the Experimental Car", "path": ["2025_Fall", "20251008_Styling and the Experimental Car"], "date": "2025-10-08", "description": "Ford Motor Company, 1964. Illustrates the design process involving in making a new car - the Mustang.", "tags": "industrial design, process", "term": "2025_Fall", "hidden": false, "minutes": 17, "thumb": "_viewer/thumbs/4eed0e8921f4e8d7.jpg", "videos": [{"key": "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car.mp4", "label": "full quality", "size": 104000000, "format": "mp4", "primary": true, "hidden": false, "name": "Styling and the Experimental Car.mp4"}, {"key": "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car (small).mp4", "label": "small (phones)", "size": 72000000, "format": "mp4", "primary": false, "hidden": false, "name": "Styling and the Experimental Car (small).mp4"}], "captions": [{"key": "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car.vtt", "label": "captions (machine-made)", "hidden": false, "name": "Styling and the Experimental Car.vtt"}]}, {"id": "2025_Fall/20251203_Olds Minute Movies", "title": "Olds Minute Movies", "path": ["2025_Fall", "20251203_Olds Minute Movies"], "date": "2025-12-03", "description": "Oldsmobile Division, General Motors Corporation, 1948. Theater advertisements for the first all-new automobile to be placed on the market after World War II, the Oldsmobile Futuramic.", "tags": "advertising, styling", "term": "2025_Fall", "hidden": false, "minutes": 3, "thumb": "_viewer/thumbs/9f8d86ddb2e06120.jpg", "videos": [{"key": "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies.mp4", "label": "full quality", "size": 22000000, "format": "mp4", "primary": true, "hidden": false, "name": "Olds Minute Movies.mp4"}, {"key": "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies (small).mp4", "label": "small (phones)", "size": 15000000, "format": "mp4", "primary": false, "hidden": false, "name": "Olds Minute Movies (small).mp4"}], "captions": [{"key": "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies.vtt", "label": "captions (machine-made)", "hidden": false, "name": "Olds Minute Movies.vtt"}]}, {"id": "2025_Spring/20250212_Printing", "title": "Printing", "path": ["2025_Spring", "20250212_Printing"], "date": "2025-02-12", "description": "Vocational Guidance Films, Inc., 1947. Printing occupations, opportunities and technologies before electronics and computers changed the world.", "tags": "printing, typography, production", "term": "2025_Spring", "hidden": false, "minutes": 11, "thumb": "_viewer/thumbs/0ef88ff256056a48.jpg", "videos": [{"key": "2025_Spring/20250212_Printing/Printing.mp4", "label": "full quality", "size": 67000000, "format": "mp4", "primary": true, "hidden": false, "name": "Printing.mp4"}, {"key": "2025_Spring/20250212_Printing/Printing (small).mp4", "label": "small (phones)", "size": 45000000, "format": "mp4", "primary": false, "hidden": false, "name": "Printing (small).mp4"}], "captions": [{"key": "2025_Spring/20250212_Printing/Printing.vtt", "label": "captions (machine-made)", "hidden": false, "name": "Printing.vtt"}]}, {"id": "2025_Spring/20250312_Color Keying in Art and Living", "title": "Color Keying in Art and Living", "path": ["2025_Spring", "20250312_Color Keying in Art and Living"], "date": "2025-03-12", "description": "1950. How color relationships and coordination are applied to art, hair styling, eyes, complexion, dress and home decoration. Narrator: James A. Brill. Educational Collaborator: Eliot O'Hara, N.A.", "tags": "color", "term": "2025_Spring", "hidden": false, "minutes": 10, "thumb": "_viewer/thumbs/8179cdfca59f9e08.jpg", "videos": [{"key": "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living.mp4", "label": "full quality", "size": 62000000, "format": "mp4", "primary": true, "hidden": false, "name": "Color Keying in Art and Living.mp4"}, {"key": "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living (small).mp4", "label": "small (phones)", "size": 42000000, "format": "mp4", "primary": false, "hidden": false, "name": "Color Keying in Art and Living (small).mp4"}], "captions": [{"key": "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living.vtt", "label": "captions (machine-made)", "hidden": false, "name": "Color Keying in Art and Living.vtt"}]}, {"id": "2025_Spring/20250409_Color Harmony for Your Home", "title": "Color Harmony for Your Home", "path": ["2025_Spring", "20250409_Color Harmony for Your Home"], "date": "2025-04-09", "description": "Colorizer Associates, 1956. The Colorizer system of paint matching and mixing, with a tribute to the role color consciousness plays in everyday life and modern design.", "tags": "color, interiors", "term": "2025_Spring", "hidden": false, "minutes": 20, "thumb": "_viewer/thumbs/c090bbc165e12203.jpg", "videos": [{"key": "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home.mp4", "label": "full quality", "size": 128000000, "format": "mp4", "primary": true, "hidden": false, "name": "Color Harmony for Your Home.mp4"}, {"key": "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home (small).mp4", "label": "small (phones)", "size": 87000000, "format": "mp4", "primary": false, "hidden": false, "name": "Color Harmony for Your Home (small).mp4"}], "captions": [{"key": "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home.vtt", "label": "captions (machine-made)", "hidden": false, "name": "Color Harmony for Your Home.vtt"}]}]}</script>
+<script>
+const APP_URL = "./";
+const IS_ADMIN = false;
+const SEASONS = {winter: 0, spring: 1, summer: 2, fall: 3};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmtSize = b => b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : b >= 1e6 ? Math.round(b / 1e6) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB";
+const fmtLen = m => !m ? "" : m < 60 ? m + " min" : Math.floor(m / 60) + " h " + String(m % 60).padStart(2, "0");
+const fmtDate = d => {
+  if (!d) return "";
+  const [y, mo, da] = d.split("-").map(Number);
+  return new Date(y, mo - 1, da).toLocaleDateString("en-US", {month: "short", day: "numeric", year: "numeric"});
+};
+
+// The sheet's Term column decides the group ("2022_Fall" or "Fall 2022" → Fall 2022, ranked by date);
+// without one, a top folder named like a term still counts. Anything else keeps its own name, after the dated terms.
+function termOf(s) {
+  const raw = (s.term || s.path[0] || "").trim();
+  const m = raw.match(/^(\d{4})[_ -]?(winter|spring|summer|fall)$/i) || raw.match(/^(winter|spring|summer|fall)[_ -]?(\d{4})$/i);
+  if (m) {
+    const [year, season] = /^\d/.test(m[1]) ? [m[1], m[2]] : [m[2], m[1]];
+    return {label: season[0].toUpperCase() + season.slice(1).toLowerCase() + " " + year, rank: +year * 10 + SEASONS[season.toLowerCase()]};
+  }
+  if (!s.term) return {label: "Other", rank: -2};
+  const label = raw.replace(/^\d+\s+/, "").replace(/_/g, " ").replace(/\.$/, "").trim();
+  return {label: label[0].toUpperCase() + label.slice(1), rank: -1};
+}
+
+const sessions = JSON.parse(document.getElementById("data").textContent).sessions;
+const byTerm = new Map();
+// Session objects arrive with the sheet's raw Term text; this adds the display term and search text.
+function prepare(s) {
+  s.termRaw = s.term;
+  s.term = termOf(s);
+  s.search = [s.title, s.path.join(" "), s.description, s.tags, s.term.label].join(" ").toLowerCase();
+  return s;
+}
+function regroup() {
+  byTerm.clear();
+  sessions
+    .sort((a, b) => b.term.rank - a.term.rank || a.term.label.localeCompare(b.term.label) ||
+      (a.date || "9").localeCompare(b.date || "9") || a.title.localeCompare(b.title))
+    .forEach(s => { if (!byTerm.has(s.term.label)) byTerm.set(s.term.label, []); byTerm.get(s.term.label).push(s); });
+}
+sessions.forEach(prepare);
+regroup();
+
+let termFilter = null, current = null, token = 0;
+document.getElementById("stats").textContent =
+  `${sessions.length} sessions · ${Math.round(sessions.reduce((t, s) => t + s.minutes, 0) / 60)} hours`;
+
+// ---- server calls ----
+const call = (fn, ...args) => new Promise((ok, fail) =>
+  google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](...args));
+const urlCache = {}, captionCache = {};
+const videoUrl = key => urlCache[key] || (urlCache[key] = call("getVideoUrl", key));
+const captionUrl = key => captionCache[key] || (captionCache[key] =
+  call("getCaption", key).then(t => URL.createObjectURL(new Blob([t], {type: "text/vtt"}))));
+
+// Thumbnails: sign them in batches as cards scroll into view.
+const thumbUrls = {}, thumbWaiting = new Set();
+let thumbTimer = null;
+const thumbObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    thumbObserver.unobserve(e.target);
+    const key = e.target.dataset.thumb;
+    if (thumbUrls[key]) show(e.target, thumbUrls[key]); else thumbWaiting.add(e.target);
+  });
+  clearTimeout(thumbTimer);
+  thumbTimer = setTimeout(flushThumbs, 80);
+}, {rootMargin: "400px"});
+function flushThumbs() {
+  const els = [...thumbWaiting];
+  thumbWaiting.clear();
+  const keys = [...new Set(els.map(el => el.dataset.thumb))];
+  if (!keys.length) return;
+  call("getThumbUrls", keys).then(urls => {
+    Object.assign(thumbUrls, urls);
+    els.forEach(el => urls[el.dataset.thumb] && show(el, urls[el.dataset.thumb]));
+  }).catch(() => {});
+}
+function show(el, src) {
+  const img = new Image();
+  img.alt = "";
+  img.onload = () => { img.classList.add("ready"); el.querySelector(".ph")?.remove(); };
+  img.src = src;
+  el.prepend(img);
+}
+
+function cardHtml(s, extra = "") {
+  return `<button class="card${extra}" data-id="${esc(s.id)}">
+    <div class="thumb"${s.thumb ? ` data-thumb="${esc(s.thumb)}"` : ""}>
+      <div class="ph">${esc(s.title)}</div>
+      ${s.hidden ? `<span class="flag">Hidden</span>` : ""}
+      ${s.minutes ? `<span class="len">${fmtLen(s.minutes)}</span>` : ""}
+    </div>
+    <h3>${esc(s.title)}</h3>
+    <div class="meta">${[fmtDate(s.date), s.captions.length ? "Captions" : "", s.videos.length > 1 ? s.videos.length + " versions" : ""].filter(Boolean).join(" · ")}</div>
+  </button>`;
+}
+function watchThumbs(root) { root.querySelectorAll(".thumb[data-thumb]").forEach(el => thumbObserver.observe(el)); }
+
+// ---- home: sections by term ----
+function renderTerms() {
+  document.getElementById("terms").innerHTML =
+    `<button class="${termFilter ? "" : "on"}" data-term="">All</button>` +
+    [...byTerm.keys()].map(t => `<button class="${termFilter === t ? "on" : ""}" data-term="${esc(t)}">${esc(t)}</button>`).join("");
+}
+
+function renderHome() {
+  const q = document.getElementById("q").value.trim().toLowerCase();
+  const words = q.split(/\s+/).filter(Boolean);
+  let html = "", shown = 0;
+  for (const [term, list] of byTerm) {
+    if (termFilter && term !== termFilter) continue;
+    const hits = list.filter(s => words.every(w => s.search.includes(w)));
+    if (!hits.length) continue;
+    shown += hits.length;
+    html += `<section class="term"><h2 class="kicker">${esc(term)}<span class="count">${hits.length}</span></h2>
+      <div class="grid">${hits.map(s => cardHtml(s)).join("")}</div></section>`;
+  }
+  const main = document.getElementById("main");
+  main.innerHTML = html || `<p class="empty">Nothing matches “${esc(q)}”.</p>`;
+  watchThumbs(main);
+  return shown;
+}
+
+function goHome() {
+  current = null; token++;
+  google.script.history.replace(null, {});
+  document.getElementById("tools").hidden = false;
+  renderTerms();
+  renderHome();
+  window.scrollTo(0, 0);
+}
+
+// ---- player ----
+async function open(s, vi = 0, startAt = 0) {
+  if (!s) return;
+  const mine = ++token;
+  const fresh = current !== s;
+  current = s;
+  google.script.history.replace(null, {s: s.id});
+  document.getElementById("tools").hidden = true;
+  const v = s.videos[vi];
+  const siblings = byTerm.get(s.term.label);
+  document.getElementById("main").innerHTML = `
+    <div class="player">
+      <button class="back kicker" id="back">← All sessions</button>
+      <div class="layout">
+        <div>
+          <div class="stage" id="stage">Loading…</div>
+          <div class="kicker" style="margin-top:22px">${esc(s.term.label)}${s.hidden ? ` · <span style="color:var(--accent)">Hidden from viewers</span>` : ""}</div>
+          <h2 class="title">${esc(s.title)}</h2>
+          <div class="facts">${[fmtDate(s.date), fmtLen(s.minutes), s.path.join(" / ")].filter(Boolean).map((x, i) => i < 2 ? `<b>${esc(x)}</b>` : esc(x)).join("")}</div>
+          ${s.description ? `<p class="desc">${esc(s.description)}</p>` : ""}
+          ${s.tags ? `<div class="tags">${s.tags.split(",").map(t => t.trim()).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+          <div class="row">
+            ${s.videos.length > 1 ? `<div class="versions">${s.videos.map((x, i) =>
+              `<button data-vi="${i}" class="${i === vi ? "on" : ""}">${esc(x.label)} · ${fmtSize(x.size)}${x.hidden ? " · hidden" : ""}</button>`).join("")}</div>` : ""}
+            <div class="speed" id="speed" aria-label="Playback speed">${[1, 1.25, 1.5, 2].map(r =>
+              `<button data-rate="${r}" class="${r === 1 ? "on" : ""}">${r}×</button>`).join("")}</div>
+            <div class="links"><a href="#" id="file">Open file</a><a href="#" id="copy">Copy link</a>${IS_ADMIN ? `<a href="#" id="edit">Edit details</a>` : ""}</div>
+          </div>
+          <div class="error" id="err"></div>
+          <p class="keys"><kbd>space</kbd> play/pause · <kbd>←</kbd><kbd>→</kbd> 10 s · <kbd>j</kbd><kbd>k</kbd> next/previous · <kbd>esc</kbd> back</p>
+        </div>
+        <aside class="next">
+          <h3 class="kicker">More from ${esc(s.term.label)}</h3>
+          ${siblings.slice(Math.max(0, siblings.indexOf(s) - 1), siblings.indexOf(s) + 9).map(x => cardHtml(x, x === s ? " current" : "")).join("")}
+        </aside>
+      </div>
+    </div>`;
+  if (fresh) window.scrollTo(0, 0);
+  watchThumbs(document.getElementById("main"));
+  document.getElementById("back").onclick = goHome;
+  if (IS_ADMIN) document.getElementById("edit").onclick = e => { e.preventDefault(); openEditor(s); };
+  document.querySelectorAll(".versions button").forEach(b => b.onclick = () => {
+    const vid = document.querySelector("video");
+    open(s, +b.dataset.vi, vid ? vid.currentTime : 0);
+  });
+  document.getElementById("copy").onclick = e => {
+    e.preventDefault();
+    const link = APP_URL + "?s=" + encodeURIComponent(s.id);
+    navigator.clipboard.writeText(link).then(() => e.target.textContent = "Copied", () => prompt("Copy this link:", link));
+  };
+
+  try {
+    const [src, tracks] = await Promise.all([
+      videoUrl(v.key),
+      Promise.all(s.captions.map(c => captionUrl(c.key).then(u => ({...c, u})).catch(() => null)))
+    ]);
+    if (mine !== token) return;
+    document.getElementById("file").href = src;
+    document.getElementById("file").target = "_blank";
+    const vid = document.createElement("video");
+    Object.assign(vid, {controls: true, autoplay: true, preload: "metadata", src});
+    tracks.filter(Boolean).forEach((c, i) => {
+      const t = document.createElement("track");
+      Object.assign(t, {kind: "subtitles", label: c.label, src: c.u, srclang: "en", default: i === 0});
+      vid.appendChild(t);
+    });
+    if (startAt) vid.addEventListener("loadedmetadata", () => vid.currentTime = startAt, {once: true});
+    // Signed links expire after a few hours; fetch a fresh one once on failure.
+    vid.addEventListener("error", () => {
+      if (vid.dataset.retried) return;
+      vid.dataset.retried = 1;
+      delete urlCache[v.key];
+      videoUrl(v.key).then(u => { vid.src = u; });
+    });
+    document.querySelectorAll("#speed button").forEach(b => b.onclick = () => {
+      vid.playbackRate = +b.dataset.rate;
+      document.querySelectorAll("#speed button").forEach(x => x.classList.toggle("on", x === b));
+    });
+    document.getElementById("stage").replaceChildren(vid);
+  } catch (err) {
+    if (mine !== token) return;
+    document.getElementById("stage").textContent = "Couldn't load this video.";
+    document.getElementById("err").textContent = err.message || String(err);
+  }
+}
+
+// ---- upload (admins) ----
+const VIDEO_RE = /\.(mp4|mov|m4v|webm)$/i, CAPTION_RE = /\.vtt$/i;
+const up = {files: [], probe: null, plan: null, xhrs: new Set(), busy: false, cancelled: false};
+
+if (IS_ADMIN) {
+  document.getElementById("adminbar").innerHTML = `<button class="add kicker" id="addbtn">+ Upload</button>`;
+  document.getElementById("addbtn").onclick = openUpload;
+}
+window.addEventListener("beforeunload", e => { if (up.busy) { e.preventDefault(); e.returnValue = ""; } });
+
+function termOptions() {
+  const raw = [...new Set(sessions.map(s => s.termRaw).filter(Boolean))];
+  const dated = raw.filter(t => termOf({term: t, path: []}).rank > 0)
+    .sort((a, b) => termOf({term: b, path: []}).rank - termOf({term: a, path: []}).rank);
+  const other = raw.filter(t => !dated.includes(t)).sort();
+  return [...dated, ...other];
+}
+function nextTermGuess() {
+  const now = new Date(), m = now.getMonth();
+  return now.getFullYear() + "_" + (m < 2 ? "Winter" : m < 5 ? "Spring" : m < 8 ? "Summer" : "Fall");
+}
+
+function openUpload() {
+  if (up.busy) return;
+  current = null; token++;
+  google.script.history.replace(null, {upload: "1"});
+  document.getElementById("tools").hidden = true;
+  up.files = []; up.probe = null; up.plan = null; up.cancelled = false;
+  const guess = nextTermGuess(), opts = termOptions();
+  const today = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  document.getElementById("main").innerHTML = `
+    <div class="upload">
+      <button class="back kicker" id="back">← All sessions</button>
+      <div class="kicker">Admin</div>
+      <h2 class="title">Add a session</h2>
+      <form class="uform" id="uform" autocomplete="off">
+        <div>
+          <label class="field"><span class="kicker">Term</span>
+            <select id="u-term">
+              ${[...new Set([guess, ...opts])].map(t => `<option value="${esc(t)}">${esc(termOf({term: t, path: []}).label)}${t === guess && !opts.includes(t) ? " (new)" : ""}</option>`).join("")}
+              <option value="__new">Another term…</option>
+            </select>
+          </label>
+          <div class="pair" id="u-newterm" hidden>
+            <label class="field"><span class="kicker">Season</span>
+              <select id="u-season">${["Winter", "Spring", "Summer", "Fall"].map(x => `<option>${x}</option>`).join("")}</select></label>
+            <label class="field"><span class="kicker">Year</span>
+              <input type="number" id="u-year" min="2000" max="2100" value="${new Date().getFullYear()}"></label>
+          </div>
+          <div class="pair">
+            <label class="field"><span class="kicker">Date</span><input type="date" id="u-date" value="${today}" required></label>
+            <label class="field"><span class="kicker">Length</span><input type="text" id="u-len" value="" placeholder="Read from the video" disabled></label>
+          </div>
+          <label class="field"><span class="kicker">Title</span><input type="text" id="u-title" maxlength="120" required placeholder="Visiting Designer Lecture with …"></label>
+          <label class="field"><span class="kicker">Description</span><textarea id="u-desc" placeholder="Optional"></textarea></label>
+          <label class="field"><span class="kicker">Tags</span><input type="text" id="u-tags" placeholder="Comma separated, optional"></label>
+          <label class="check"><input type="checkbox" id="u-visible" checked> Visible to everyone with access</label>
+        </div>
+        <div>
+          <label class="drop" id="drop">
+            <input type="file" id="u-files" multiple accept=".mp4,.mov,.m4v,.webm,.vtt,video/*">
+            <div><b>Drop videos and .vtt captions here</b><br>or click to choose. Several versions of one recording can go together.</div>
+          </label>
+          <div class="files" id="u-list"></div>
+          <div class="dest" id="u-dest"></div>
+          <div class="go">
+            <button type="submit" class="primary kicker" id="u-go" disabled>Upload</button>
+            <button type="button" class="secondary" id="u-cancel" hidden>Cancel</button>
+          </div>
+          <div class="bar" id="u-bar" hidden><i></i></div>
+          <div class="ustatus" id="u-status"></div>
+        </div>
+      </form>
+    </div>`;
+  window.scrollTo(0, 0);
+  const $ = id => document.getElementById(id);
+  $("back").onclick = () => { if (!up.busy || confirm("Stop the upload?")) { cancelUpload(); goHome(); } };
+  $("u-term").onchange = () => { $("u-newterm").hidden = $("u-term").value !== "__new"; refreshUpload(); };
+  ["u-season", "u-year", "u-date", "u-title"].forEach(id => $(id).addEventListener("input", refreshUpload));
+  $("u-files").onchange = e => addFiles(e.target.files);
+  const drop = $("drop");
+  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
+  drop.ondragleave = () => drop.classList.remove("over");
+  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); };
+  $("uform").onsubmit = e => { e.preventDefault(); runUpload(); };
+  $("u-cancel").onclick = () => { if (confirm("Cancel this upload? Parts already sent are discarded.")) cancelUpload(); };
+  refreshUpload();
+}
+
+function uploadTerm() {
+  const t = document.getElementById("u-term").value;
+  return t === "__new" ? document.getElementById("u-year").value + "_" + document.getElementById("u-season").value : t;
+}
+function cleanName(s) { return String(s).replace(/[\/\\]/g, "-").replace(/[\u0000-\u001f\u007f]/g, "").replace(/\s+/g, " ").trim(); }
+
+function addFiles(list) {
+  for (const f of list) {
+    if (f.name.startsWith("._") || f.name === ".DS_Store") continue;
+    if (!VIDEO_RE.test(f.name) && !CAPTION_RE.test(f.name)) { setStatus(`Skipped ${f.name}: only videos and .vtt captions.`, "bad"); continue; }
+    if (up.files.some(x => x.name === f.name)) continue;
+    up.files.push(f);
+  }
+  up.files.sort((a, b) => VIDEO_RE.test(b.name) - VIDEO_RE.test(a.name) || b.size - a.size);
+  const main = up.files.find(f => VIDEO_RE.test(f.name));
+  if (main && (!up.probe || up.probe.file !== main)) {
+    up.probe = {file: main, pending: true};
+    probeVideo(main).then(r => { if (up.probe && up.probe.file === main) { up.probe = {file: main, ...r}; refreshUpload(); } });
+  }
+  refreshUpload();
+}
+
+// Read the running time and a frame (15% in) from a local video file.
+function probeVideo(file) {
+  return new Promise(resolve => {
+    const v = document.createElement("video"), url = URL.createObjectURL(file);
+    let seconds = 0;
+    const done = thumb => { URL.revokeObjectURL(url); clearTimeout(timer); resolve({seconds, thumb}); };
+    const timer = setTimeout(() => done(null), 20000);
+    v.muted = true; v.preload = "metadata"; v.playsInline = true;
+    v.onloadedmetadata = () => { seconds = isFinite(v.duration) ? v.duration : 0; v.currentTime = seconds * 0.15; };
+    v.onseeked = () => {
+      try {
+        const w = 640, h = Math.round(w * (v.videoHeight || 9) / (v.videoWidth || 16));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        c.getContext("2d").drawImage(v, 0, 0, w, h);
+        c.toBlob(b => done(b), "image/jpeg", 0.72);
+      } catch (e) { done(null); }
+    };
+    v.onerror = () => done(null);
+    v.src = url;
+  });
+}
+
+function refreshUpload() {
+  const $ = id => document.getElementById(id);
+  if (!$("u-list")) return;
+  const p = up.probe;
+  $("u-list").innerHTML = up.files.map((f, i) => {
+    const isMain = p && p.file === f, video = VIDEO_RE.test(f.name);
+    const pic = isMain && p.thumb ? ` style="background-image:url(${p.thumbUrl || (p.thumbUrl = URL.createObjectURL(p.thumb))})"` : "";
+    const sub = [fmtSize(f.size), video ? (isMain ? "main version" : "other version") : "captions",
+      isMain && p.pending ? "reading…" : isMain && p.seconds ? fmtLen(Math.round(p.seconds / 60)) : "",
+      isMain && !p.pending && !p.thumb ? "no preview (this browser can't decode it; that's fine)" : ""].filter(Boolean).join(" · ");
+    return `<div class="file"><div class="pic${video ? "" : " cap"}"${pic}>${video ? "" : "VTT"}</div>
+      <div><div class="name">${esc(f.name)}</div><div class="sub">${esc(sub)}</div></div>
+      ${up.busy ? "<span></span>" : `<button type="button" data-rm="${i}" aria-label="Remove ${esc(f.name)}">✕</button>`}</div>`;
+  }).join("");
+  $("u-list").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => {
+    const f = up.files.splice(+b.dataset.rm, 1)[0];
+    if (up.probe && up.probe.file === f) up.probe = null;
+    addFiles([]);
+  });
+  $("u-len").value = p && p.seconds ? fmtLen(Math.round(p.seconds / 60)) : "";
+  const title = cleanName($("u-title").value), date = $("u-date").value.replace(/-/g, "");
+  const ready = up.files.some(f => VIDEO_RE.test(f.name)) && title && date && uploadTerm() && !up.busy;
+  $("u-dest").innerHTML = title && date ? `Saved as <code>${esc(uploadTerm() + "/" + date + "_" + title)}/</code>` : "";
+  $("u-go").disabled = !ready;
+}
+
+function setStatus(text, cls = "") {
+  const el = document.getElementById("u-status");
+  if (el) { el.textContent = text; el.className = "ustatus " + cls; }
+}
+
+function putPart(url, body, onProgress) {
+  return new Promise((ok, fail) => {
+    const x = new XMLHttpRequest();
+    up.xhrs.add(x);
+    x.open("PUT", url);
+    x.upload.onprogress = e => onProgress(e.loaded);
+    x.onload = () => {
+      up.xhrs.delete(x);
+      const etag = x.getResponseHeader("ETag");
+      if (x.status !== 200) return fail(new Error(`S3 refused a part (${x.status})`));
+      if (!etag) return fail(new Error("S3 accepted the part but the browser can't read its ETag. The bucket's CORS rule must expose ETag."));
+      ok(etag);
+    };
+    x.onerror = () => { up.xhrs.delete(x); fail(new Error("Network error, or the bucket's CORS rule doesn't allow uploads from this page.")); };
+    x.onabort = () => { up.xhrs.delete(x); fail(new Error("cancelled")); };
+    x.send(body);
+  });
+}
+
+async function runUpload() {
+  const $ = id => document.getElementById(id);
+  const files = up.files.slice();
+  const meta = {
+    term: uploadTerm(), date: $("u-date").value, title: $("u-title").value.trim(),
+    description: $("u-desc").value, tags: $("u-tags").value, visible: $("u-visible").checked,
+    minutes: up.probe && up.probe.seconds ? Math.round(up.probe.seconds / 60) : 0
+  };
+  up.busy = true; up.cancelled = false;
+  document.querySelectorAll("#uform input, #uform select, #uform textarea").forEach(el => el.disabled = true);
+  $("u-cancel").hidden = false; $("u-bar").hidden = false;
+  refreshUpload();
+  setStatus("Starting…");
+  try {
+    up.plan = await call("startUpload", {term: meta.term, date: meta.date, title: meta.title,
+      files: files.map(f => ({name: f.name, size: f.size}))});
+    const total = files.reduce((t, f) => t + f.size, 0);
+    const sent = new Map();
+    const tasks = [];
+    up.plan.uploads.forEach((u, i) => {
+      u.parts = [];
+      u.urls.forEach((url, j) => tasks.push({u, file: files[i], n: j + 1, url}));
+    });
+    const started = Date.now();
+    const report = () => {
+      const bytes = [...sent.values()].reduce((a, b) => a + b, 0);
+      const secs = (Date.now() - started) / 1000, rate = bytes / Math.max(secs, 1);
+      $("u-bar").firstElementChild.style.width = (100 * bytes / total).toFixed(1) + "%";
+      const left = rate > 0 ? Math.round((total - bytes) / rate / 60) : 0;
+      setStatus(`${fmtSize(bytes)} of ${fmtSize(total)} · ${(rate / 1e6).toFixed(1)} MB/s${bytes < total && left ? ` · about ${left || "<1"} min left` : ""}`);
+    };
+    // Four parts in flight at a time; each part retries three times.
+    let next = 0;
+    const worker = async () => {
+      while (next < tasks.length && !up.cancelled) {
+        const t = tasks[next++];
+        const body = t.file.slice((t.n - 1) * t.u.partSize, t.n * t.u.partSize);
+        const id = t.u.key + "#" + t.n;
+        for (let attempt = 1; ; attempt++) {
+          try {
+            const etag = await putPart(t.url, body, loaded => { sent.set(id, loaded); report(); });
+            sent.set(id, body.size); report();
+            t.u.parts.push({n: t.n, etag});
+            break;
+          } catch (err) {
+            if (up.cancelled || attempt >= 3) throw err;
+            sent.set(id, 0);
+            await new Promise(r => setTimeout(r, 1500 * attempt));
+          }
+        }
+      }
+    };
+    await Promise.all([1, 2, 3, 4].map(worker));
+    if (up.cancelled) throw new Error("cancelled");
+    if (up.probe && up.probe.thumb) {
+      setStatus("Saving the preview image…");
+      await fetch(up.plan.thumbUrl, {method: "PUT", body: up.probe.thumb, headers: {"Content-Type": "image/jpeg"}}).catch(() => {});
+    }
+    setStatus("Finishing and adding it to the sheet…");
+    const res = await call("finishUpload", {folder: up.plan.folder,
+      uploads: up.plan.uploads.map(u => ({key: u.key, uploadId: u.uploadId, parts: u.parts})), meta});
+    up.busy = false;
+    $("u-cancel").hidden = true;
+    setStatus("", "ok");
+    $("u-status").innerHTML = `Uploaded. <a href="${esc(APP_URL + "?s=" + encodeURIComponent(res.id))}" target="_top">Open the new session</a> (reloads the archive).`;
+  } catch (err) {
+    const cancelled = up.cancelled || /cancelled/.test(err.message || "");
+    if (up.plan) call("abortUpload", up.plan.uploads.map(u => ({key: u.key, uploadId: u.uploadId}))).catch(() => {});
+    up.busy = false; up.plan = null;
+    if (!document.getElementById("uform")) return;  // left the page while uploading
+    document.querySelectorAll("#uform input, #uform select, #uform textarea").forEach(el => el.disabled = el.id === "u-len");
+    $("u-cancel").hidden = true;
+    refreshUpload();
+    setStatus(cancelled ? "Upload cancelled. Nothing was saved." : "Upload failed: " + (err.message || err), cancelled ? "" : "bad");
+  }
+}
+
+function cancelUpload() {
+  up.cancelled = true;
+  up.xhrs.forEach(x => x.abort());
+}
+
+// ---- edit details (admins) ----
+function openEditor(s) {
+  current = s; token++;
+  google.script.history.replace(null, {s: s.id, edit: "1"});
+  document.getElementById("tools").hidden = true;
+  const opts = termOptions();
+  const inList = opts.includes(s.termRaw);
+  const versions = [...s.videos.map(v => ({...v, kind: "video"})), ...s.captions.map(c => ({...c, kind: "caption"}))];
+  document.getElementById("main").innerHTML = `
+    <div class="upload">
+      <button class="back kicker" id="back">← Back to the session</button>
+      <div class="kicker">Admin</div>
+      <h2 class="title">Edit details</h2>
+      <form class="uform" id="eform" autocomplete="off">
+        <div>
+          <label class="field"><span class="kicker">Term</span>
+            <select id="e-term">
+              <option value="">No term (shown under Other)</option>
+              ${opts.map(t => `<option value="${esc(t)}"${t === s.termRaw ? " selected" : ""}>${esc(termOf({term: t, path: []}).label)}  (${esc(t)})</option>`).join("")}
+              <option value="__new"${s.termRaw && !inList ? " selected" : ""}>Another term…</option>
+            </select>
+          </label>
+          <label class="field" id="e-newterm" ${s.termRaw && !inList ? "" : "hidden"}><span class="kicker">New term</span>
+            <input type="text" id="e-termtext" value="${esc(inList ? "" : s.termRaw)}" placeholder="2025_Fall, or any group name"></label>
+          <label class="field"><span class="kicker">Date</span><input type="date" id="e-date" value="${esc(s.date)}"></label>
+          <label class="field"><span class="kicker">Title</span><input type="text" id="e-title" maxlength="200" required value="${esc(s.title)}"></label>
+          <label class="field"><span class="kicker">Description</span><textarea id="e-desc" placeholder="Optional">${esc(s.description)}</textarea></label>
+          <label class="field"><span class="kicker">Tags</span><input type="text" id="e-tags" value="${esc(s.tags)}" placeholder="Comma separated, optional"></label>
+          <label class="check"><input type="checkbox" id="e-visible"${s.hidden ? "" : " checked"}> Visible to everyone with access</label>
+        </div>
+        <div>
+          <div class="editthumb">${cardHtml(s).replace('<button class="card"', '<div class="card"').replace(/<\/button>$/, "</div>")}</div>
+          <div class="kicker">Versions</div>
+          <div id="e-versions">${versions.map((v, i) => `
+            <div class="version${v.hidden ? " off" : ""}" data-i="${i}">
+              <div class="name">${esc(v.name || v.key.split("/").pop())}</div><div></div>
+              <div class="sub">${v.kind === "video" ? fmtSize(v.size) + " · " + esc(v.format) : "captions"}</div>
+              <input type="text" class="e-label" value="${esc(v.label)}" aria-label="Label for ${esc(v.name || "")}">
+              <div class="opts">
+                ${v.kind === "video" ? `<label><input type="radio" name="e-primary" value="${esc(v.key)}"${v.primary ? " checked" : ""}> Plays first</label>` : ""}
+                <label><input type="checkbox" class="e-vis"${v.hidden ? "" : " checked"}> Visible</label>
+              </div>
+            </div>`).join("")}
+          </div>
+          <div class="dest">Saved to the Sessions and Files tabs of the archive sheet. The S3 folder stays <code>${esc(s.id)}/</code>.</div>
+          <div class="go">
+            <button type="submit" class="primary kicker" id="e-save">Save</button>
+            <button type="button" class="secondary" id="e-cancel">Cancel</button>
+          </div>
+          <div class="ustatus" id="e-status"></div>
+        </div>
+      </form>
+    </div>`;
+  window.scrollTo(0, 0);
+  watchThumbs(document.getElementById("main"));
+  const $ = id => document.getElementById(id);
+  // At least one version stays visible and checked as primary is always visible.
+  if (!document.querySelector('input[name="e-primary"]:checked')) document.querySelector('input[name="e-primary"]')?.click();
+  $("back").onclick = $("e-cancel").onclick = () => open(s);
+  $("e-term").onchange = () => { $("e-newterm").hidden = $("e-term").value !== "__new"; };
+  document.querySelectorAll("#e-versions .e-vis").forEach(cb => cb.onchange = () =>
+    cb.closest(".version").classList.toggle("off", !cb.checked));
+  $("eform").onsubmit = async e => {
+    e.preventDefault();
+    const rows = [...document.querySelectorAll("#e-versions .version")];
+    const termSel = $("e-term").value;
+    const edit = {
+      title: $("e-title").value, date: $("e-date").value, description: $("e-desc").value, tags: $("e-tags").value,
+      term: termSel === "__new" ? $("e-termtext").value.trim() : termSel,
+      visible: $("e-visible").checked,
+      primary: document.querySelector('input[name="e-primary"]:checked')?.value,
+      files: rows.map(r => ({key: versions[+r.dataset.i].key, label: r.querySelector(".e-label").value,
+                             visible: r.querySelector(".e-vis").checked}))
+    };
+    const primaryRow = rows.find(r => versions[+r.dataset.i].key === edit.primary);
+    const status = (t, cls = "") => { $("e-status").textContent = t; $("e-status").className = "ustatus " + cls; };
+    if (!edit.title.trim()) return status("Add a title.", "bad");
+    if (/[\/\\]/.test(edit.term)) return status("Terms can't contain slashes.", "bad");
+    if (primaryRow && !primaryRow.querySelector(".e-vis").checked) return status("The version that plays first has to be visible.", "bad");
+    $("e-save").disabled = true;
+    status("Saving…");
+    try {
+      const updated = prepare(await call("saveSession", s.id, edit));
+      sessions.splice(sessions.indexOf(s), 1, updated);
+      regroup();
+      open(updated);
+    } catch (err) {
+      $("e-save").disabled = false;
+      status("Not saved: " + (err.message || err), "bad");
+    }
+  };
+}
+
+// ---- events ----
+document.getElementById("main").addEventListener("click", e => {
+  const card = e.target.closest(".card");
+  if (card) open(sessions.find(s => s.id === card.dataset.id));
+});
+document.getElementById("terms").addEventListener("click", e => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  termFilter = b.dataset.term || null;
+  renderTerms();
+  renderHome();
+});
+document.getElementById("q").addEventListener("input", () => renderHome());
+document.addEventListener("keydown", e => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) { if (e.key === "Escape") e.target.blur(); return; }
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const vid = document.querySelector("video");
+  if (e.key === "/" && !current) { e.preventDefault(); document.getElementById("q").focus(); }
+  else if (e.key === "Escape" && current) goHome();
+  else if (current && (e.key === "j" || e.key === "k")) {
+    const list = byTerm.get(current.term.label), i = list.indexOf(current) + (e.key === "j" ? 1 : -1);
+    if (list[i]) open(list[i]);
+  }
+  else if (vid && e.target === document.body && e.key === " ") { e.preventDefault(); vid.paused ? vid.play() : vid.pause(); }
+  else if (vid && e.target === document.body && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    e.preventDefault(); vid.currentTime += e.key === "ArrowRight" ? 10 : -10;
+  }
+});
+
+renderTerms();
+renderHome();
+google.script.url.getLocation(loc => {
+  const id = loc.parameter.s;
+  const found = id && sessions.find(s => s.id === id);
+  if (found && loc.parameter.edit && IS_ADMIN) openEditor(found);
+  else if (found) open(found);
+  else if (loc.parameter.upload && IS_ADMIN) openUpload();
+});
+</script>
+</body>
+</html>

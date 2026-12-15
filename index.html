@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archive viewers · demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<style>
+  /* Palette from steam over a hot-spring town: mint-grey steam, green film shadows, one red neon sign */
+  :root {
+    --paper: #dde7da; --ink: #14211a; --soft: #4d6151; --red: #c0261f; --rule: #8fa894; --bloom: #f5f8f2;
+    --sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --pad: clamp(18px, 3vw, 32px);
+  }
+  * { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; color: var(--ink); font: 400 17px/1.45 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  .bar { display: flex; flex-wrap: wrap; gap: 10px 24px; align-items: center; justify-content: space-between;
+         padding: 16px var(--pad); border-bottom: 1px solid var(--ink); }
+  .name { font: 500 17px/1 var(--sans); color: var(--red); text-decoration: none; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .pill { display: inline-block; padding: 5px 13px 6px; border: 1px solid currentColor; border-radius: 999px;
+          background: var(--bloom); font: 500 14px/1.2 var(--sans); color: var(--red); text-decoration: none; white-space: nowrap; }
+  .pill:hover { background: var(--red); color: var(--bloom); border-color: var(--red); }
+  .pill.off { color: var(--soft); border-style: dashed; background: none; }
+
+  main { padding: 0 var(--pad); max-width: 1180px; }
+  .statement { font: 400 clamp(26px, 3.4vw, 40px)/1.18 var(--sans); letter-spacing: -0.02em;
+               margin: clamp(40px, 8vw, 96px) 0 0; max-width: 24em; text-wrap: pretty; }
+  .intro { font: 400 18px/1.5 var(--sans); color: var(--soft); max-width: 36em; margin: 28px 0 0; text-wrap: pretty; }
+
+  .archives { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 0 var(--pad);
+              margin-top: clamp(48px, 8vw, 104px); }
+  .archive { border-top: 1px solid var(--rule); padding: 22px 0 40px; }
+  .num { display: inline-block; padding: 1px 9px 2px; border: 1px solid var(--red); border-radius: 999px;
+         font: 500 13px/1.3 var(--sans); color: var(--bloom); background: var(--red); }
+  h1 { font: 700 clamp(30px, 3.4vw, 40px)/1 var(--sans); letter-spacing: -0.025em; margin: clamp(40px, 6vw, 72px) 0 0; }
+  h2 { font: 700 clamp(30px, 3.4vw, 40px)/1 var(--sans); letter-spacing: -0.025em; margin: 14px 0 0; }
+  .archive p { font: 400 18px/1.5 var(--sans); margin: 14px 0 0; max-width: 28em; text-wrap: pretty; }
+  .archive .pills { margin-top: 22px; }
+
+  table { border-collapse: collapse; width: 100%; margin: 32px 0 56px; font-size: 15px; }
+  th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-weight: 500; color: var(--soft); }
+  td a { color: var(--red); }
+
+  footer { display: grid; grid-template-columns: 1fr auto auto; gap: 8px 32px; align-items: baseline;
+           margin-top: 24px; padding: 14px var(--pad) 18px; border-top: 1px solid var(--ink);
+           font: 400 13px/1.4 var(--sans); color: var(--soft); }
+  footer a { color: var(--ink); }
+  @media (max-width: 640px) { footer { grid-template-columns: 1fr; } }
+</style></head>
+<body>
+
+<header class="bar">
+  <a class="name" href="./">Archive viewers</a>
+  <ul class="pills">
+    <li><a class="pill" href="./#video">Video archive</a></li>
+    <li><a class="pill" href="./#thesis">Thesis archive</a></li>
+    <li><a class="pill" href="credits.html">Credits</a></li>
+  </ul>
+</header>
+
+<main>
+
+  <p class="statement">Two web viewers built for a graduate design program's archives: recorded sessions and
+  thesis books, managed from Google Sheets and served from private cloud storage.</p>
+
+  <p class="intro">Explore the different access levels of the demos below. Each demo runs the same viewer page
+  design, structure and functionality of the existing internal archives. To protect student and program
+  information these demos have been populated with public-domain stand-ins (9 films from the Prelinger Archives
+  and 10 design books published 1902–1919) so they can be shown outside the program. No real student work, names
+  or recordings are included.</p>
+
+  <div class="archives">
+    <section class="archive" id="video">
+      <span class="num">01</span>
+      <h2>Video archive</h2>
+      <p>Below are links to three levels of demo access. First, a live demo for viewing and navigating the archive.
+      Second, a demo of the admin editing capabilities within the viewer site. Third, a demo of the Google Sheets
+      data management.</p>
+      <ul class="pills">
+        <li><a class="pill" href="video/">Viewer</a></li>
+        <li><a class="pill" href="video/admin.html">Admin view</a></li>
+        <li><a class="pill" href="https://docs.google.com/spreadsheets/d/1PrZc6a9V6L1VU7N7BuOZDlVWiyL-pWlhRb9cGYxKBrA/edit?usp=sharing" target="_blank" rel="noopener">Google Sheet CMS ↗</a></li>
+      </ul>
+    </section>
+    <section class="archive" id="thesis">
+      <span class="num">02</span>
+      <h2>Thesis archive</h2>
+      <p>An online program archive of past MFA theses with in-app reading capabilities.</p>
+      <ul class="pills">
+        <li><a class="pill" href="thesis/">Viewer</a></li>
+        <li><a class="pill" href="thesis/admin.html">Admin view</a></li>
+        <li><a class="pill" href="https://docs.google.com/spreadsheets/d/1byX1Ln5gxDN2kbSp9Z08X9S2QmIcm2UWn426dUK8mTk/edit?usp=sharing" target="_blank" rel="noopener">Google Sheet CMS ↗</a></li>
+      </ul>
+    </section>
+  </div>
+
+</main>
+
+<footer>
+  <span>Sample media is public domain and plays from the Internet Archive and Wikimedia Commons.</span>
+  <a href="credits.html">Credits</a>
+  <span>Case study · 2026</span>
+</footer>
+
+</body></html>
