@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Archive viewers · demo</title>
+<title>Archive viewers · a template for artists and researchers</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
@@ -40,6 +40,19 @@
   .archive p { font: 400 18px/1.5 var(--sans); margin: 14px 0 0; max-width: 28em; text-wrap: pretty; }
   .archive .pills { margin-top: 22px; }
 
+  .how { border-top: 1px solid var(--ink); margin-top: 8px; padding: 22px 0 48px; }
+  .how > p { font: 400 18px/1.5 var(--sans); margin: 14px 0 0; max-width: 36em; text-wrap: pretty; }
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 14px; align-items: stretch;
+          margin: 32px 0 0; padding: 0; list-style: none; }
+  .step { background: var(--bloom); border: 1px solid var(--ink); border-radius: 14px; padding: 18px 20px 20px; }
+  .step h3 { font: 700 21px/1.15 var(--sans); letter-spacing: -0.01em; margin: 12px 0 0; }
+  .step p { font: 400 15px/1.45 var(--sans); margin: 8px 0 0; color: var(--soft); text-wrap: pretty; }
+  .arrow { align-self: center; font: 500 26px/1 var(--sans); color: var(--red); }
+  .note { margin-top: 28px; padding: 14px 18px; border: 1px dashed var(--soft); border-radius: 14px;
+          font: 400 15px/1.5 var(--sans); color: var(--soft); max-width: 46em; }
+  .note b { color: var(--ink); font-weight: 500; }
+  @media (max-width: 860px) { .flow { grid-template-columns: 1fr; } .arrow { justify-self: center; transform: rotate(90deg); } }
+
   table { border-collapse: collapse; width: 100%; margin: 32px 0 56px; font-size: 15px; }
   th, td { text-align: left; padding: 9px 14px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   th { font-weight: 500; color: var(--soft); }
@@ -58,20 +71,20 @@
   <ul class="pills">
     <li><a class="pill" href="./#video">Video archive</a></li>
     <li><a class="pill" href="./#thesis">Thesis archive</a></li>
+    <li><a class="pill" href="./#how">How it works</a></li>
     <li><a class="pill" href="credits.html">Credits</a></li>
   </ul>
 </header>
 
 <main>
 
-  <p class="statement">Two web viewers built for a graduate design program's archives: recorded sessions and
-  thesis books, managed from Google Sheets and served from private cloud storage.</p>
+  <p class="statement">A simple, well-set system for publishing archives of talks, recordings, theses and
+  artist books, made for artists, researchers and small arts organizations.</p>
 
-  <p class="intro">Explore the different access levels of the demos below. Each demo runs the same viewer page
-  design, structure and functionality of the existing internal archives. To protect student and program
-  information these demos have been populated with public-domain stand-ins (9 films from the Prelinger Archives
-  and 10 design books published 1902–1919) so they can be shown outside the program. No real student work, names
-  or recordings are included.</p>
+  <p class="intro">Everything is managed from a Google Sheet, so there's no CMS to learn and no server to run. The
+  viewers put the work first: a calm reading and viewing layout, careful typography, search, captions and
+  in-browser reading of long PDFs. The demos below are filled with public-domain stand-ins (9 films from the
+  Prelinger Archives and 10 design books published 1902–1919) and can be explored as a guest or as an admin.</p>
 
   <div class="archives">
     <section class="archive" id="video">
@@ -89,7 +102,8 @@
     <section class="archive" id="thesis">
       <span class="num">02</span>
       <h2>Thesis archive</h2>
-      <p>An online program archive of past MFA theses with in-app reading capabilities.</p>
+      <p>An archive of theses, catalogues and artist books, read page by page in the browser. Below are the same three
+      levels of access: the viewer, the admin view and the Google Sheet behind it.</p>
       <ul class="pills">
         <li><a class="pill" href="thesis/">Viewer</a></li>
         <li><a class="pill" href="thesis/admin.html">Admin view</a></li>
@@ -98,12 +112,35 @@
     </section>
   </div>
 
+  <section class="how" id="how">
+    <span class="num">03</span>
+    <h2>How it works</h2>
+    <p>Both archives share one architecture: a spreadsheet anyone can edit, a small web app
+    that turns it into a viewer, and private storage for the files.</p>
+    <ol class="flow" aria-label="How the archive viewers fit together">
+      <li class="step"><span class="num">A</span><h3>Google Sheet</h3>
+        <p>The inventory. One row per recording or book: title, date, term, description, tags and whether it's
+        visible. Editors manage the archive by editing rows.</p></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li class="step"><span class="num">B</span><h3>Viewer web app</h3>
+        <p>A Google Apps Script web app reads the sheet and serves the viewer. The visitor's account sets the role:
+        guests see published items; admins also see hidden ones, edit details and upload.</p></li>
+      <li class="arrow" aria-hidden="true">→</li>
+      <li class="step"><span class="num">C</span><h3>Private cloud storage</h3>
+        <p>Videos, captions and PDFs sit in a private bucket. The viewer hands out short-lived signed links to play
+        or read a file, and admins upload large files straight from the browser.</p></li>
+    </ol>
+    <p class="note"><b>In this demo:</b> the sheet data is built into each page, files play from the Internet
+    Archive and Wikimedia Commons instead of a private bucket, there is no sign-in, admin edits are lost on reload,
+    and uploads are turned off.</p>
+  </section>
+
 </main>
 
 <footer>
   <span>Sample media is public domain and plays from the Internet Archive and Wikimedia Commons.</span>
   <a href="credits.html">Credits</a>
-  <span>Case study · 2026</span>
+  <span>Template · 2026</span>
 </footer>
 
 </body></html>
