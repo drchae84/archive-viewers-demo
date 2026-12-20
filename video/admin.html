@@ -270,28 +270,31 @@ window.google = {script: {
   .reader { background: #14211a; }
   .demo-banner { background: var(--ink); }
   .demo-banner b { color: #e9a19c; }
-  /* ---- Future Design Workshop look: near-black, neon chartreuse, mid grey ---- */
+  /* ---- Future Design Workshop look: white ground, black type, chartreuse fills ---- */
   :root {
-    --paper: #161415; --ink: #eef0e8; --muted: #9a9d9b; --rule: #3d3a3b; --accent: #d4ff00;
-    --bloom: #1f1c1d; --shelf: #242122;
+    --paper: #ffffff; --ink: #121111; --muted: #6b6e6c; --rule: #dcdcd7; --accent: #121111;
+    --bloom: #ffffff; --shelf: #f2f2ee; --lime: #d4ff00;
   }
   h1 { font-weight: 800; letter-spacing: -0.04em; }
-  .mast { border-bottom-color: var(--rule); }
-  .drop.over, .search input:focus { background: #262324; }
-  .search input { border-color: var(--rule); color: var(--ink); }
-  .search input:focus { border-color: var(--accent); }
-  .thumb .flag { color: #0f0e0e; }
-  .thumb .len { background: var(--accent); color: #0f0e0e; }
-  .reader { background: #0f0e0e; }
-  .demo-banner { background: #0f0e0e; color: var(--ink); border-bottom: 1px solid var(--rule); }
-  .demo-banner b { color: var(--accent); }
-  section.term > h2, section.year > h2 { border-bottom-color: var(--rule); }
-  body { background-image: linear-gradient(rgba(238,240,232,.035) 1px, transparent 1px),
-                           linear-gradient(90deg, rgba(238,240,232,.035) 1px, transparent 1px);
-         background-size: 48px 48px; }
-  .thumb { background: #2a2728; }
+  .mast { border-bottom-color: var(--ink); }
+  .search input { border-color: var(--ink); color: var(--ink); background: #fff; }
+  .drop.over, .search input:focus { background: #fafaf7; }
+  .terms button, .years button, .versions button, .ctl button, .who .add, .go .secondary, .modes label {
+    border-color: var(--ink); color: var(--ink); background: #fff; }
+  .terms button:hover, .years button:hover, .versions button:hover, .ctl button:hover, .who .add:hover, .go .secondary:hover,
+  .terms button.on, .years button.on, .versions button.on, .ctl button.on, .go .primary, .modes label:has(input:checked) {
+    background: var(--lime); border-color: var(--ink); color: var(--ink); }
+  .thumb .flag { background: var(--lime); color: var(--ink); }
+  .thumb .len { background: var(--lime); color: var(--ink); }
+  .bar i { background: var(--lime); }
+  .reader { background: #121111; }
+  .demo-banner { background: #121111; color: #f2f2ee; }
+  .demo-banner b { color: var(--lime); }
+  .mast .pre { display: inline-block; background: var(--lime); color: var(--ink); padding: 2px 6px; }
+  section.term > h2, section.year > h2 { border-bottom-color: var(--ink); }
+  .thumb { background: #ecece7; }
   .thumb .ph { color: var(--muted); }
-  .cover .ph { background: #2a2728; color: var(--muted); }
+  .cover .ph { background: #ecece7; color: var(--muted); }
 </style>
 </head>
 <body>

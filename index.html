@@ -7,7 +7,7 @@
 <style>
   /* Future Design Workshop: near-black ground, neon chartreuse, mid grey */
   :root {
-    --paper: #161415; --ink: #eef0e8; --soft: #9a9d9b; --red: #d4ff00; --rule: #3d3a3b; --bloom: #1f1c1d;
+    --paper: #ffffff; --ink: #121111; --soft: #6b6e6c; --red: #121111; --rule: #dcdcd7; --bloom: #f5f5f2;
     --lime: #d4ff00; --black: #0f0e0e;
     --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
     --pad: clamp(18px, 3vw, 32px);
@@ -99,6 +99,32 @@
            font: 400 13px/1.4 var(--sans); color: var(--soft); }
   footer a { color: var(--ink); }
   @media (max-width: 640px) { footer { grid-template-columns: 1fr; } }
+
+  /* ---- white ground: black type, chartreuse as fill only (it's unreadable as text on white) ---- */
+  .bar { background: var(--black); border-bottom-color: var(--black); }
+  .bar .name { color: var(--lime); }
+  .bar .pill { background: none; color: var(--lime); }
+  .bar .pill:hover { background: var(--lime); color: var(--black); border-color: var(--lime); }
+  .pill { background: var(--paper); color: var(--ink); }
+  .pill:hover { background: var(--lime); color: var(--black); border-color: var(--black); }
+  .num { background: var(--lime); color: var(--black); border-color: var(--black); }
+  .history h2 { display: inline-block; background: var(--lime); color: var(--black); padding: 3px 7px; }
+  .themes li { background: var(--lime); border-color: var(--black); color: var(--black); }
+  .step { border-color: var(--ink); }
+  .hero { background-color: var(--paper);
+          background-image: linear-gradient(rgba(18,17,17,.07) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(18,17,17,.07) 1px, transparent 1px);
+          border-bottom-color: var(--black); }
+  .hero .plus, .hero .title { position: relative; z-index: 1; }
+  .hero .dates { z-index: 1; }
+  @media (max-width: 720px) { .hero .dates { position: relative; right: auto; bottom: auto; } }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .hero .side { z-index: 2; }
+  .hero .title .ko { opacity: 1; color: var(--black); }
+  .hero .plus, .hero .dates { justify-self: start; }
+  .hero .plus span, .hero .dates span { background: var(--paper); padding: 2px 6px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  footer { border-top-color: var(--black); }
 </style></head>
 <body>
 
@@ -113,10 +139,11 @@
 </header>
 
 <section class="hero" aria-label="Future Design Workshop">
-  <p class="plus">+ Future + Design + Workshop +</p>
+  <p class="plus"><span>+ Future + Design + Workshop +</span></p>
   <h1 class="title">The Evolution of the Hand<span class="ko" lang="ko">손의 발전</span></h1>
-  <p class="dates">2019 exhibition<br>2020 online edition<br>2025–26 proof of concept</p>
+  <p class="dates"><span>2019 exhibition<br>2020 online edition<br>2025–26 proof of concept</span></p>
   <div class="side" aria-hidden="true">Future Design Workshop<span>FDW</span></div>
+  <canvas id="bursts" aria-hidden="true"></canvas>
 </section>
 
 <main>
@@ -198,4 +225,101 @@
   <span>Proof of concept · 2025–26</span>
 </footer>
 
+
+<script>
+// Sunburst field: spoked discs in chartreuse and grey drifting along a diagonal, each turning slowly.
+(() => {
+  const cv = document.getElementById("bursts");
+  if (!cv || !cv.getContext) return;
+  const ctx = cv.getContext("2d");
+  const COLORS = ["#d4ff00", "#d4ff00", "#c6ef00", "#b9d400", "#8d908e", "#a4a7a5"];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let W = 0, H = 0, dpr = 1, discs = [], running = false, visible = true, last = 0;
+
+  const rand = (a, b) => a + Math.random() * (b - a);
+  // Gaussian-ish offset so discs cluster along the band but some stray.
+  const spread = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
+
+  function make(t) {
+    const r = rand(0.024, 0.036) * Math.max(W, 640);
+    const band = Math.hypot(W, H);
+    return {
+      t,                                   // position along the diagonal, 0..1
+      off: spread() * band * 0.15,         // distance across the diagonal
+      r, spokes: 24,
+      color: COLORS[(Math.random() * COLORS.length) | 0],
+      alpha: rand(0.72, 0.95),
+      rot: rand(0, Math.PI * 2),
+      spin: rand(0.08, 0.32) * (Math.random() < 0.5 ? -1 : 1), // radians per second
+      drift: rand(0.004, 0.012)            // diagonal lengths per second
+    };
+  }
+
+  function resize() {
+    const box = cv.getBoundingClientRect();
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = box.width; H = box.height;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const n = Math.round(Math.min(110, Math.max(32, (W * H) / 9000)));
+    discs = Array.from({length: n}, (_, i) => make(i / n));
+  }
+
+  function burst(x, y, d) {
+    const step = (Math.PI * 2) / d.spokes;
+    ctx.globalAlpha = d.alpha;
+    ctx.fillStyle = d.color;
+    ctx.beginPath();
+    for (let i = 0; i < d.spokes; i++) {
+      const a = d.rot + i * step;
+      ctx.moveTo(x, y);
+      ctx.arc(x, y, d.r, a, a + step * 0.5);
+      ctx.closePath();
+    }
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#121111";
+    ctx.beginPath(); ctx.arc(x, y, Math.max(1.6, d.r * 0.06), 0, Math.PI * 2); ctx.fill();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+    // diagonal from the top edge (right of the title) to the bottom-right corner, with its unit normal
+    const x0 = W < 720 ? W * 0.45 : W * 0.34;
+    const dx = W - x0, len = Math.hypot(dx, H), ux = dx / len, uy = H / len, nx = -uy, ny = ux;
+    ctx.strokeStyle = "#b9d400"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x0 - ux * len * 0.2, -uy * len * 0.2); ctx.lineTo(W + ux * len * 0.2, H + uy * len * 0.2); ctx.stroke();
+    for (const d of discs) {
+      const s = (d.t * 1.4 - 0.2) * len;    // run past both ends so wrapping happens off-screen
+      burst(x0 + ux * s + nx * d.off, uy * s + ny * d.off, d);
+    }
+  }
+
+  function tick(now) {
+    if (!running) return;
+    const dt = Math.min(0.05, (now - (last || now)) / 1000);
+    last = now;
+    for (const d of discs) {
+      d.rot += d.spin * dt;
+      d.t += d.drift * dt;
+      if (d.t > 1) { Object.assign(d, make(0)); }
+    }
+    draw();
+    requestAnimationFrame(tick);
+  }
+
+  function update() {
+    const want = visible && !document.hidden && !reduce.matches;
+    if (want && !running) { running = true; last = 0; requestAnimationFrame(tick); }
+    if (!want) { running = false; draw(); }
+  }
+
+  resize(); draw();
+  new ResizeObserver(() => { resize(); draw(); }).observe(cv);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; update(); }).observe(cv);
+  document.addEventListener("visibilitychange", update);
+  reduce.addEventListener?.("change", update);
+  update();
+})();
+</script>
 </body></html>

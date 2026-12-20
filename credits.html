@@ -7,7 +7,7 @@
 <style>
   /* Future Design Workshop: near-black ground, neon chartreuse, mid grey */
   :root {
-    --paper: #161415; --ink: #eef0e8; --soft: #9a9d9b; --red: #d4ff00; --rule: #3d3a3b; --bloom: #1f1c1d;
+    --paper: #ffffff; --ink: #121111; --soft: #6b6e6c; --red: #121111; --rule: #dcdcd7; --bloom: #f5f5f2;
     --lime: #d4ff00; --black: #0f0e0e;
     --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
     --pad: clamp(18px, 3vw, 32px);
@@ -51,6 +51,27 @@
            font: 400 13px/1.4 var(--sans); color: var(--soft); }
   footer a { color: var(--ink); }
   @media (max-width: 640px) { footer { grid-template-columns: 1fr; } }
+
+  /* ---- white ground: black type, chartreuse as fill only (it's unreadable as text on white) ---- */
+  .bar { background: var(--black); border-bottom-color: var(--black); }
+  .bar .name { color: var(--lime); }
+  .bar .pill { background: none; color: var(--lime); }
+  .bar .pill:hover { background: var(--lime); color: var(--black); border-color: var(--lime); }
+  .pill { background: var(--paper); color: var(--ink); }
+  .pill:hover { background: var(--lime); color: var(--black); border-color: var(--black); }
+  .num { background: var(--lime); color: var(--black); border-color: var(--black); }
+  .history h2 { display: inline-block; background: var(--lime); color: var(--black); padding: 3px 7px; }
+  .themes li { background: var(--lime); border-color: var(--black); color: var(--black); }
+  .step { border-color: var(--ink); }
+  .hero { background-color: var(--paper);
+          background-image: linear-gradient(rgba(18,17,17,.07) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(18,17,17,.07) 1px, transparent 1px);
+          border-bottom-color: var(--black); }
+  .hero > *:not(canvas):not(.side) { position: relative; z-index: 1; }
+  .hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+  .hero .side { z-index: 2; }
+  .hero .title .ko { opacity: 1; color: var(--black); }
+  footer { border-top-color: var(--black); }
 </style></head>
 <body>
 
