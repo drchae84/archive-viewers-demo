@@ -1,14 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Archive viewers · a template for artists and researchers</title>
+<title>Future Design Workshop · The Evolution of the Hand (online edition demo)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  /* Palette from steam over a hot-spring town: mint-grey steam, green film shadows, one red neon sign */
+  /* Future Design Workshop: near-black ground, neon chartreuse, mid grey */
   :root {
-    --paper: #dde7da; --ink: #14211a; --soft: #4d6151; --red: #c0261f; --rule: #8fa894; --bloom: #f5f8f2;
-    --sans: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --paper: #161415; --ink: #eef0e8; --soft: #9a9d9b; --red: #d4ff00; --rule: #3d3a3b; --bloom: #1f1c1d;
+    --lime: #d4ff00; --black: #0f0e0e;
+    --sans: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
     --pad: clamp(18px, 3vw, 32px);
   }
   * { box-sizing: border-box; }
@@ -22,7 +23,7 @@
   .pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
   .pill { display: inline-block; padding: 5px 13px 6px; border: 1px solid currentColor; border-radius: 999px;
           background: var(--bloom); font: 500 14px/1.2 var(--sans); color: var(--red); text-decoration: none; white-space: nowrap; }
-  .pill:hover { background: var(--red); color: var(--bloom); border-color: var(--red); }
+  .pill:hover { background: var(--red); color: var(--black); border-color: var(--red); }
   .pill.off { color: var(--soft); border-style: dashed; background: none; }
 
   main { padding: 0 var(--pad); max-width: 1180px; }
@@ -34,11 +35,46 @@
               margin-top: clamp(48px, 8vw, 104px); }
   .archive { border-top: 1px solid var(--rule); padding: 22px 0 40px; }
   .num { display: inline-block; padding: 1px 9px 2px; border: 1px solid var(--red); border-radius: 999px;
-         font: 500 13px/1.3 var(--sans); color: var(--bloom); background: var(--red); }
+         font: 500 13px/1.3 var(--sans); color: var(--black); background: var(--red); }
   h1 { font: 700 clamp(30px, 3.4vw, 40px)/1 var(--sans); letter-spacing: -0.025em; margin: clamp(40px, 6vw, 72px) 0 0; }
   h2 { font: 700 clamp(30px, 3.4vw, 40px)/1 var(--sans); letter-spacing: -0.025em; margin: 14px 0 0; }
   .archive p { font: 400 18px/1.5 var(--sans); margin: 14px 0 0; max-width: 28em; text-wrap: pretty; }
   .archive .pills { margin-top: 22px; }
+
+  .ko { font-family: "Noto Sans KR", var(--sans); font-weight: 400; letter-spacing: 0; }
+  .plus { font: 500 17px/1.2 var(--sans); margin: clamp(40px, 8vw, 96px) 0 0; }
+  .title { font: 800 clamp(48px, 8.4vw, 124px)/0.94 var(--sans); letter-spacing: -0.03em; margin: 18px 0 0; }
+  .title .ko { display: block; font-size: 0.5em; line-height: 1.3; margin-top: 10px; color: var(--soft); }
+  .history { margin: 40px 0 0; padding: 18px 0 0; border-top: 1px solid var(--rule); max-width: 46em; }
+  .history h2 { font: 500 14px/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--red); margin: 0; }
+  .history ol { margin: 14px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+  .history li { display: grid; grid-template-columns: 6.5em 1fr; gap: 16px; font: 400 17px/1.45 var(--sans); }
+  .history li b { font-weight: 500; color: var(--red); }
+  .themes { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+  .themes li { padding: 5px 13px 6px; border: 1px solid var(--ink); border-radius: 999px; font: 500 14px/1.2 var(--sans); }
+
+  /* hero: chartreuse field, black grid, vertical type (from the 2019 posters) */
+  .hero { position: relative; overflow: hidden; background-color: var(--lime); color: var(--black);
+          background-image: linear-gradient(rgba(15,14,14,.22) 1px, transparent 1px),
+                            linear-gradient(90deg, rgba(15,14,14,.22) 1px, transparent 1px);
+          background-size: 48px 48px; background-position: -1px -1px;
+          padding: clamp(28px, 5vw, 56px) calc(var(--pad) + 64px) clamp(36px, 6vw, 72px) var(--pad);
+          border-bottom: 1px solid var(--black); }
+  .hero .plus { margin: 0; color: var(--black); }
+  .hero .title { color: var(--black); margin-top: clamp(56px, 10vw, 140px); }
+  .hero .title .ko { color: var(--black); opacity: .72; font-weight: 500; }
+  .hero .side { position: absolute; top: 0; right: 0; bottom: 0; width: 64px; display: flex; justify-content: center;
+                padding: 18px 0; border-left: 1px solid var(--black); background: var(--black); color: var(--lime);
+                writing-mode: vertical-rl; font: 800 22px/1 var(--sans); letter-spacing: -0.01em; white-space: nowrap; }
+  .hero .side span { opacity: .5; margin-top: 18px; font-weight: 500; }
+  .hero .dates { position: absolute; right: calc(64px + var(--pad)); bottom: clamp(36px, 6vw, 72px); text-align: right;
+                 font: 800 clamp(18px, 2.2vw, 28px)/1.05 var(--sans); letter-spacing: -0.02em; }
+  @media (max-width: 720px) { .hero .dates { position: static; text-align: left; margin-top: 28px; } }
+  .statement { color: var(--ink); }
+  .step { border-color: var(--rule); }
+  .themes li { border-color: var(--lime); color: var(--lime); }
+  .bar { border-bottom-color: var(--rule); background: var(--black); }
+  footer { border-top-color: var(--rule); }
 
   .how { border-top: 1px solid var(--ink); margin-top: 8px; padding: 22px 0 48px; }
   .how > p { font: 400 18px/1.5 var(--sans); margin: 14px 0 0; max-width: 36em; text-wrap: pretty; }
@@ -67,32 +103,51 @@
 <body>
 
 <header class="bar">
-  <a class="name" href="./">Archive viewers</a>
+  <a class="name" href="./">Future Design Workshop</a>
   <ul class="pills">
-    <li><a class="pill" href="./#video">Video archive</a></li>
-    <li><a class="pill" href="./#thesis">Thesis archive</a></li>
+    <li><a class="pill" href="./#video">Talks</a></li>
+    <li><a class="pill" href="./#thesis">Research</a></li>
     <li><a class="pill" href="./#how">How it works</a></li>
     <li><a class="pill" href="credits.html">Credits</a></li>
   </ul>
 </header>
 
+<section class="hero" aria-label="Future Design Workshop">
+  <p class="plus">+ Future + Design + Workshop +</p>
+  <h1 class="title">The Evolution of the Hand<span class="ko" lang="ko">손의 발전</span></h1>
+  <p class="dates">2019 exhibition<br>2020 online edition<br>2025–26 proof of concept</p>
+  <div class="side" aria-hidden="true">Future Design Workshop<span>FDW</span></div>
+</section>
+
 <main>
 
-  <p class="statement">A simple, well-set system for publishing archives of talks, recordings, theses and
-  artist books, made for artists, researchers and small arts organizations.</p>
+  <p class="statement">An exhibition and forum on how the hand keeps working in cooperation, opposition
+  and harmony with the tools designers use, now as an online edition.</p>
 
-  <p class="intro">Everything is managed from a Google Sheet, so there's no CMS to learn and no server to run. The
-  viewers put the work first: a calm reading and viewing layout, careful typography, search, captions and
-  in-browser reading of long PDFs. The demos below are filled with public-domain stand-ins (9 films from the
-  Prelinger Archives and 10 design books published 1902–1919) and can be explored as a guest or as an admin.</p>
+  <section class="history" aria-labelledby="hist">
+    <h2 id="hist">About this edition</h2>
+    <ol>
+      <li><b>2019</b><span>Future Design Workshop opens in Seoul as an exhibition and forum, with designers
+      working in four curated themes.</span></li>
+      <li><b>2020</b><span>With Covid-19 closing venues, the exhibition is developed into an online edition,
+      so its talks and research can be reached from anywhere.</span></li>
+      <li><b>2025–26</b><span>This demo revives the exhibition merely as a proof of concept, rebuilt with
+      new tools: a Google Sheet as the inventory, a lightweight web viewer and private cloud storage.</span></li>
+    </ol>
+  </section>
+
+  <p class="intro">To keep the focus on the system rather than the work, the demo is filled with
+  public-domain stand-ins (9 films from the Prelinger Archives and 10 design books published 1902–1919),
+  arranged under the workshop's four themes. It can be explored as a guest or as an admin.</p>
+  <ul class="themes" aria-label="Curated themes">
+    <li>Hybrid Hand</li><li>Hand and Surface</li><li>Hand and Print</li><li>Hand and Space / Media</li>
+  </ul>
 
   <div class="archives">
     <section class="archive" id="video">
       <span class="num">01</span>
-      <h2>Video archive</h2>
-      <p>Below are links to three levels of demo access. First, a live demo for viewing and navigating the archive.
-      Second, a demo of the admin editing capabilities within the viewer site. Third, a demo of the Google Sheets
-      data management.</p>
+      <h2>Talks</h2>
+      <p>The forum, online: recorded talks where designers discuss their techniques, discoveries and processes, with captions and search. Three levels of access: the viewer, the admin view and the Google Sheet behind it.</p>
       <ul class="pills">
         <li><a class="pill" href="video/">Viewer</a></li>
         <li><a class="pill" href="video/admin.html">Admin view</a></li>
@@ -101,9 +156,8 @@
     </section>
     <section class="archive" id="thesis">
       <span class="num">02</span>
-      <h2>Thesis archive</h2>
-      <p>An archive of theses, catalogues and artist books, read page by page in the browser. Below are the same three
-      levels of access: the viewer, the admin view and the Google Sheet behind it.</p>
+      <h2>Research</h2>
+      <p>The research period, kept: process work, packets and books read page by page in the browser. The same three levels of access.</p>
       <ul class="pills">
         <li><a class="pill" href="thesis/">Viewer</a></li>
         <li><a class="pill" href="thesis/admin.html">Admin view</a></li>
@@ -115,8 +169,9 @@
   <section class="how" id="how">
     <span class="num">03</span>
     <h2>How it works</h2>
-    <p>Both archives share one architecture: a spreadsheet anyone can edit, a small web app
-    that turns it into a viewer, and private storage for the files.</p>
+    <p>The online edition needs what the exhibition had: talks, research and someone keeping track of it all.
+    Both archives share one architecture: a spreadsheet anyone can edit, a small web app that turns it into a
+    viewer, and private storage for the files.</p>
     <ol class="flow" aria-label="How the archive viewers fit together">
       <li class="step"><span class="num">A</span><h3>Google Sheet</h3>
         <p>The inventory. One row per recording or book: title, date, term, description, tags and whether it's
@@ -140,7 +195,7 @@
 <footer>
   <span>Sample media is public domain and plays from the Internet Archive and Wikimedia Commons.</span>
   <a href="credits.html">Credits</a>
-  <span>Template · 2026</span>
+  <span>Proof of concept · 2025–26</span>
 </footer>
 
 </body></html>

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thesis Archive (demo) · admin</title>
+<title>Research Archive · Future Design Workshop (demo) · admin</title>
 <script>
 const DEMO_FILES = {"2024_Fall/20241009_Design for Dreaming/Design for Dreaming.mp4": "https://archive.org/download/Designfo1956/Designfo1956.mp4", "2024_Fall/20241009_Design for Dreaming/Design for Dreaming (small).mp4": "https://archive.org/download/Designfo1956/Designfo1956_512kb.mp4", "2024_Fall/20241009_Design for Dreaming/Design for Dreaming.vtt": "https://archive.org/download/Designfo1956/Designfo1956.asr.vtt", "_viewer/thumbs/3374374757a6b93c.jpg": "https://archive.org/download/Designfo1956/Designfo1956.thumbs/Designfo1956_000180.jpg", "2024_Fall/20241106_American Look/American Look.mp4": "https://archive.org/download/American1958/American1958.mp4", "2024_Fall/20241106_American Look/American Look (small).mp4": "https://archive.org/download/American1958/American1958_512kb.mp4", "2024_Fall/20241106_American Look/American Look.vtt": "https://archive.org/download/American1958/American1958.asr.vtt", "_viewer/thumbs/6c484dda051b565b.jpg": "https://archive.org/download/American1958/American1958.thumbs/American1958_000150.jpg", "2024_Fall/20241204_Streamlines/Streamlines.mp4": "https://archive.org/download/Streamli1936/Streamli1936.mp4", "2024_Fall/20241204_Streamlines/Streamlines (small).mp4": "https://archive.org/download/Streamli1936/Streamli1936_512kb.mp4", "2024_Fall/20241204_Streamlines/Streamlines.vtt": "https://archive.org/download/Streamli1936/Streamli1936.asr.vtt", "_viewer/thumbs/35d4f51d0712ba6c.jpg": "https://archive.org/download/Streamli1936/Streamli1936.thumbs/Streamli1936_000120.jpg", "2025_Spring/20250212_Printing/Printing.mp4": "https://archive.org/download/Printing1947/Printing1947.mp4", "2025_Spring/20250212_Printing/Printing (small).mp4": "https://archive.org/download/Printing1947/Printing1947_512kb.mp4", "2025_Spring/20250212_Printing/Printing.vtt": "https://archive.org/download/Printing1947/Printing1947.asr.vtt", "_viewer/thumbs/0ef88ff256056a48.jpg": "https://archive.org/download/Printing1947/Printing1947.thumbs/Printing1947_000210.jpg", "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living.mp4": "https://archive.org/download/ColorKey1950/ColorKey1950.mp4", "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living (small).mp4": "https://archive.org/download/ColorKey1950/ColorKey1950_512kb.mp4", "2025_Spring/20250312_Color Keying in Art and Living/Color Keying in Art and Living.vtt": "https://archive.org/download/ColorKey1950/ColorKey1950.asr.vtt", "_viewer/thumbs/8179cdfca59f9e08.jpg": "https://archive.org/download/ColorKey1950/ColorKey1950.thumbs/ColorKey1950_000180.jpg", "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home.mp4": "https://archive.org/download/ColorHar1956/ColorHar1956.mp4", "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home (small).mp4": "https://archive.org/download/ColorHar1956/ColorHar1956_512kb.mp4", "2025_Spring/20250409_Color Harmony for Your Home/Color Harmony for Your Home.vtt": "https://archive.org/download/ColorHar1956/ColorHar1956.asr.vtt", "_viewer/thumbs/c090bbc165e12203.jpg": "https://archive.org/download/ColorHar1956/ColorHar1956.thumbs/ColorHar1956_000420.jpg", "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car.mp4": "https://archive.org/download/styling_and_the_experimental_car/styling_and_the_experimental_car.mp4", "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car (small).mp4": "https://archive.org/download/styling_and_the_experimental_car/styling_and_the_experimental_car_512kb.mp4", "2025_Fall/20251008_Styling and the Experimental Car/Styling and the Experimental Car.vtt": "https://archive.org/download/styling_and_the_experimental_car/styling_and_the_experimental_car.asr.vtt", "_viewer/thumbs/4eed0e8921f4e8d7.jpg": "https://archive.org/download/styling_and_the_experimental_car/styling_and_the_experimental_car.thumbs/styling_and_the_experimental_car_000300.jpg", "2025_Fall/20251105_Chevrolet Advertising Rings the Bell/Chevrolet Advertising Rings the Bell.mp4": "https://archive.org/download/chevrolet_advertising_rings_the_bell/chevrolet_advertising_rings_the_bell.mp4", "2025_Fall/20251105_Chevrolet Advertising Rings the Bell/Chevrolet Advertising Rings the Bell (small).mp4": "https://archive.org/download/chevrolet_advertising_rings_the_bell/chevrolet_advertising_rings_the_bell_512kb.mp4", "_viewer/thumbs/bcf94d9e9d5e6b25.jpg": "https://archive.org/download/chevrolet_advertising_rings_the_bell/chevrolet_advertising_rings_the_bell.thumbs/chevrolet_advertising_rings_the_bell_000240.jpg", "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies.mp4": "https://archive.org/download/OldsMinu1948/OldsMinu1948.mp4", "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies (small).mp4": "https://archive.org/download/OldsMinu1948/OldsMinu1948_512kb.mp4", "2025_Fall/20251203_Olds Minute Movies/Olds Minute Movies.vtt": "https://archive.org/download/OldsMinu1948/OldsMinu1948.asr.vtt", "_viewer/thumbs/9f8d86ddb2e06120.jpg": "https://archive.org/download/OldsMinu1948/OldsMinu1948.thumbs/OldsMinu1948_000060.jpg", "thesis/1902_Brown.Letters.pdf": "https://upload.wikimedia.org/wikipedia/commons/0/06/Letters_%26_lettering%3B_a_treatise_with_200_examples_%28IA_letterslettering00browiala%29.pdf", "_viewer/thesis-thumbs/9b9013342752c71b.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Letters_%26_lettering%3B_a_treatise_with_200_examples_%28IA_letterslettering00browiala%29.pdf/page7-500px-Letters_%26_lettering%3B_a_treatise_with_200_examples_%28IA_letterslettering00browiala%29.pdf.jpg", "thesis/1902_Day.Lettering.pdf": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Lettering_in_ornament%3B_an_enquiry_into_the_decorative_use_of_lettering%2C_past%2C_present%2C_and_possible_%28IA_letteringinornam00daylrich%29.pdf", "_viewer/thesis-thumbs/e51dedec849cae6c.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Lettering_in_ornament%3B_an_enquiry_into_the_decorative_use_of_lettering%2C_past%2C_present%2C_and_possible_%28IA_letteringinornam00daylrich%29.pdf/page1-500px-Lettering_in_ornament%3B_an_enquiry_into_the_decorative_use_of_lettering%2C_past%2C_present%2C_and_possible_%28IA_letteringinornam00daylrich%29.pdf.jpg", "thesis/1906_Johnston.Writing.pdf": "https://upload.wikimedia.org/wikipedia/commons/5/51/Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf", "_viewer/thesis-thumbs/759635a895fc4546.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf/page1-500px-Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf.jpg", "thesis/1903_Day.Pattern.pdf": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf", "_viewer/thesis-thumbs/2fc7e49b545462ae.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf/page9-500px-Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf.jpg", "thesis/1912_Chappell.Hand.pdf": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Hand_lettering_%28IA_handlettering00chap%29.pdf", "_viewer/thesis-thumbs/7d650b4b513eb34b.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hand_lettering_%28IA_handlettering00chap%29.pdf/page5-500px-Hand_lettering_%28IA_handlettering00chap%29.pdf.jpg", "thesis/1912_French.essentials.pdf": "https://upload.wikimedia.org/wikipedia/commons/6/67/The_essentials_of_lettering%3B_a_manual_for_students_and_designers_%28IA_essentialsoflett00fren%29.pdf", "_viewer/thesis-thumbs/8db87eccfeb9c84c.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/The_essentials_of_lettering%3B_a_manual_for_students_and_designers_%28IA_essentialsoflett00fren%29.pdf/page1-960px-The_essentials_of_lettering%3B_a_manual_for_students_and_designers_%28IA_essentialsoflett00fren%29.pdf.jpg", "thesis/1913_Dow.Composition.pdf": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf", "_viewer/thesis-thumbs/73aea2a6527b88ac.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf/page1-960px-Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf.jpg", "thesis/1916_Hamlin.history.pdf": "https://upload.wikimedia.org/wikipedia/commons/2/2d/A_history_of_ornament_%28IA_historyofornamen01haml%29.pdf", "_viewer/thesis-thumbs/83fa610e1a9a2ca5.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/A_history_of_ornament_%28IA_historyofornamen01haml%29.pdf/page1-960px-A_history_of_ornament_%28IA_historyofornamen01haml%29.pdf.jpg", "thesis/1903_Wilson.Freehand.pdf": "https://upload.wikimedia.org/wikipedia/commons/4/40/Free-hand_lettering._Being_a_treatise_on_plain_lettering_from_the_practical_standpoint_for_use_in_engineering_schools_and_colleges._By_Victor_T._Wilson.._%28IA_cu31924021896802%29.pdf", "_viewer/thesis-thumbs/144b99d5458ecd4b.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Free-hand_lettering._Being_a_treatise_on_plain_lettering_from_the_practical_standpoint_for_use_in_engineering_schools_and_colleges._By_Victor_T._Wilson.._%28IA_cu31924021896802%29.pdf/page1-500px-thumbnail.pdf.jpg", "thesis/1919_Jacobi.Printing.pdf": "https://upload.wikimedia.org/wikipedia/commons/1/13/Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf", "_viewer/thesis-thumbs/6d87217037eeeb5e.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf/page1-500px-Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf.jpg"};
 const DEMO_ADMIN = true;
@@ -117,7 +117,7 @@ window.google = {script: {
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
   
@@ -129,9 +129,9 @@ window.google = {script: {
     --muted: #6d7a99;
     --shelf: #eeece5;
     --m: 40px;
-    --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-    --headline: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
-    --ui: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --headline: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+    --ui: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--paper); color: var(--ink); font: 15px/1.4 var(--ui); min-height: 100vh; }
@@ -297,7 +297,7 @@ window.google = {script: {
   :root {
     --paper: #dde7da; --ink: #14211a; --muted: #4d6151; --rule: #8fa894; --accent: #c0261f;
     --bloom: #f5f8f2; --shelf: #d2ddcf;
-    --display: "Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
     --headline: var(--display); --ui: var(--display);
   }
   body { font-size: 15px; }
@@ -338,6 +338,28 @@ window.google = {script: {
   .reader { background: #14211a; }
   .demo-banner { background: var(--ink); }
   .demo-banner b { color: #e9a19c; }
+  /* ---- Future Design Workshop look: near-black, neon chartreuse, mid grey ---- */
+  :root {
+    --paper: #161415; --ink: #eef0e8; --muted: #9a9d9b; --rule: #3d3a3b; --accent: #d4ff00;
+    --bloom: #1f1c1d; --shelf: #242122;
+  }
+  h1 { font-weight: 800; letter-spacing: -0.04em; }
+  .mast { border-bottom-color: var(--rule); }
+  .drop.over, .search input:focus { background: #262324; }
+  .search input { border-color: var(--rule); color: var(--ink); }
+  .search input:focus { border-color: var(--accent); }
+  .thumb .flag { color: #0f0e0e; }
+  .thumb .len { background: var(--accent); color: #0f0e0e; }
+  .reader { background: #0f0e0e; }
+  .demo-banner { background: #0f0e0e; color: var(--ink); border-bottom: 1px solid var(--rule); }
+  .demo-banner b { color: var(--accent); }
+  section.term > h2, section.year > h2 { border-bottom-color: var(--rule); }
+  body { background-image: linear-gradient(rgba(238,240,232,.035) 1px, transparent 1px),
+                           linear-gradient(90deg, rgba(238,240,232,.035) 1px, transparent 1px);
+         background-size: 48px 48px; }
+  .thumb { background: #2a2728; }
+  .thumb .ph { color: var(--muted); }
+  .cover .ph { background: #2a2728; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -345,8 +367,8 @@ window.google = {script: {
 <header>
   <div class="mast">
     <div>
-      <div class="kicker pre">Archive viewer · demo</div>
-      <h1>Thesis<span class="l2">Archive</span></h1>
+      <div class="kicker pre">Future Design Workshop · demo</div>
+      <h1>Research<span class="l2">Archive</span></h1>
     </div>
     <div class="who"><span class="kicker" id="stats"></span>Demo admin (admin)
       <div id="adminbar"></div></div>
