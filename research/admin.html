@@ -45,7 +45,7 @@
   .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;
     border-bottom: 2px solid var(--ink); padding-bottom: 28px; }
   .head h1 { margin: 12px 0 14px; font-size: clamp(48px, 7.5vw, 88px); line-height: .92; font-weight: 800; letter-spacing: -0.04em; }
-  .head p { margin: 0; max-width: 640px; font-size: 19px; line-height: 1.45; color: var(--body); }
+  .head p { margin: 0; max-width: 720px; font-size: 19px; line-height: 1.45; color: var(--body); }
   .stats { display: grid; grid-template-columns: repeat(4, auto); gap: 2px 28px; margin: 0; }
   .stats dt { font-size: 13px; color: var(--soft); grid-row: 1; }
   .stats dd { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; grid-row: 2; }
@@ -61,10 +61,10 @@
   .strip .line { display: flex; align-items: center; gap: 8px; }
   .strip .line i { flex: 1; height: 1px; background: var(--ink); }
   .frame { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--shelf); }
-  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .frame .badges { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px; font-size: 11px; }
   .frame .badges span { background: var(--ink); color: #fff; padding: 2px 6px; }
-  .frame .badges span + span { background: #fff; color: var(--ink); }
+  .frame .badges span + span, .frame .badges span.img { background: #fff; color: var(--ink); }
   a.frame:hover, a.frame:focus-visible { outline: 3px solid var(--lime); outline-offset: 0; }
   .strip .t { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
   .hidden-mark { font-size: 11px; font-weight: 700; border: 1px dashed var(--ink); padding: 1px 6px; }
@@ -80,14 +80,16 @@
     background: var(--paper); text-align: left; text-decoration: none; cursor: pointer; }
   .rail .it:hover { border-color: var(--ink); }
   .rail .it[aria-current] { background: var(--lime); border-color: var(--ink); }
-  .rail .it img { width: 64px; height: 48px; object-fit: cover; filter: grayscale(1); flex: none; background: var(--shelf); }
+  .rail .it img { width: 64px; height: 48px; object-fit: cover; flex: none; background: var(--shelf); }
   .rail .it b { display: block; font-size: 12px; }
   .rail .it span span { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; }
   .rail label.vis { display: flex; gap: 6px; align-items: center; font-size: 12px; padding: 0 8px 6px; }
   .stage { flex: 999 1 560px; min-width: 0; padding: 24px 28px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
     display: flex; flex-direction: column; gap: 18px; }
   .player { position: relative; background: var(--ink); }
-  .player video { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; background: var(--ink); }
+  .player video, .player .still { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; background: var(--ink); object-fit: contain; }
+  .player button.still { padding: 0; border: 0; cursor: zoom-in; }
+  .player button.still img { width: 100%; height: 100%; object-fit: contain; display: block; }
   .player .flash { position: absolute; top: 12px; left: 12px; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 700;
     padding: 4px 9px; pointer-events: none; opacity: 0; transition: opacity .25s; }
   .player .flash.on { opacity: 1; }
@@ -123,9 +125,9 @@
   .pickers b { width: 18px; font-size: 13px; }
   .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
   .pair section { display: flex; flex-direction: column; gap: 12px; }
-  .pair video { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--ink); }
+  .pair video, .pair .still { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--ink); object-fit: contain; }
   .pair .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-  .pair .three img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; filter: grayscale(1); }
+  .pair .three img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
 
   dialog { border: 0; padding: 0; background: var(--ink); max-width: min(1000px, 94vw); }
   dialog::backdrop { background: rgba(15, 14, 14, .86); }
@@ -151,7 +153,7 @@
 </style>
 </head>
 <body>
-<div class="demo-banner" role="note"><b>Demo</b><span>Admin view: public-domain process films standing in for artists' and researchers' process videos and screenshots.</span><span class="sp"></span><span><a href="../">All demos</a> · <a href="../credits.html">Credits</a> · <a href="./">See the guest view</a></span><span class="prov">All sample content is public domain. Iteration dates and project groupings are for demonstration only.</span></div>
+<div class="demo-banner" role="note"><b>Demo</b><span>Admin view: Sample process images and videos from the first edition of Future Design Workshop, standing in for artists' uploads.</span><span class="sp"></span><span><a href="../">All demos</a> · <a href="../credits.html">Credits</a> · <a href="./">See the guest view</a></span><span class="prov">Artist names, project descriptions and iteration dates are placeholders for the demo.</span></div>
 <header class="top">
   <a class="name" href="../">Future Design Workshop</a>
   <nav aria-label="Archives"><a href="../video/">Talks</a><a href="./" aria-current="page">Research</a><a href="../credits.html">Credits</a></nav>
@@ -160,7 +162,7 @@
 <div aria-live="polite" class="vh" id="live"></div>
 <dialog id="zoom" aria-label="Screenshot"><img alt=""><div class="bar"><span></span><button class="pill" type="button" value="close" onclick="this.closest('dialog').close()">Close</button></div></dialog>
 
-<script type="application/json" id="data">{"projects": [{"id": "master-hands", "title": "Master hands", "theme": "Hybrid Hand", "blurb": "Gauging, machining and casting: the hand inside mass production.", "source": {"title": "Master Hands", "year": 1936, "ia": "MasterHa1936"}, "iterations": [{"n": "01", "title": "Gauging", "date": "30 Sep", "note": "Parts checked by hand and by eye against gauges: the measure every later stage has to meet.", "video": "media/master-hands/01.mp4", "len": "0:30", "hidden": false, "shots": [{"src": "media/master-hands/01-a.jpg", "t": 6.0}, {"src": "media/master-hands/01-b.jpg", "t": 15.0}, {"src": "media/master-hands/01-c.jpg", "t": 24.0}], "source": {"start": 86, "end": 116}}, {"n": "02", "title": "Machining", "date": "7 Oct", "note": "Lathes and grinders shape the part; the operator's hand stays on the wheel and the micrometer.", "video": "media/master-hands/02.mp4", "len": "0:34", "hidden": false, "shots": [{"src": "media/master-hands/02-a.jpg", "t": 6.8}, {"src": "media/master-hands/02-b.jpg", "t": 17.0}, {"src": "media/master-hands/02-c.jpg", "t": 27.2}], "source": {"start": 118, "end": 152}}, {"n": "03", "title": "Casting", "date": "14 Oct", "note": "Molten iron poured into sand moulds: the hottest, most physical step in the sequence.", "video": "media/master-hands/03.mp4", "len": "0:34", "hidden": false, "shots": [{"src": "media/master-hands/03-a.jpg", "t": 6.8}, {"src": "media/master-hands/03-b.jpg", "t": 17.0}, {"src": "media/master-hands/03-c.jpg", "t": 27.2}], "source": {"start": 170, "end": 204}}, {"n": "04", "title": "Running the line", "date": "21 Oct", "note": "Machines take over the repetition, and the hand moves to starting, feeding and watching.", "video": "media/master-hands/04.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/master-hands/04-a.jpg", "t": 7.2}, {"src": "media/master-hands/04-b.jpg", "t": 18.0}, {"src": "media/master-hands/04-c.jpg", "t": 28.8}], "source": {"start": 240, "end": 276}}]}, {"id": "drawing-to-film", "title": "From drawing to film", "theme": "Hand and Surface", "blurb": "A sketch becomes key drawings, inked cels and a finished cartoon.", "source": {"title": "Drawing Account", "year": 1941, "ia": "DrawingA1941"}, "iterations": [{"n": "01", "title": "Story sketch", "date": "2 Oct", "note": "The idea pitched as rough sketches on paper, passed between the client and the studio.", "video": "media/drawing-to-film/01.mp4", "len": "0:30", "hidden": false, "shots": [{"src": "media/drawing-to-film/01-a.jpg", "t": 6.0}, {"src": "media/drawing-to-film/01-b.jpg", "t": 15.0}, {"src": "media/drawing-to-film/01-c.jpg", "t": 24.0}], "source": {"start": 70, "end": 100}}, {"n": "02", "title": "Key drawings", "date": "9 Oct", "note": "Timing worked out on the exposure sheet, then each pose drawn on pegs over a light table.", "video": "media/drawing-to-film/02.mp4", "len": "0:32", "hidden": false, "shots": [{"src": "media/drawing-to-film/02-a.jpg", "t": 6.4}, {"src": "media/drawing-to-film/02-b.jpg", "t": 16.0}, {"src": "media/drawing-to-film/02-c.jpg", "t": 25.6}], "source": {"start": 372, "end": 404}}, {"n": "03", "title": "Ink and paint", "date": "16 Oct", "note": "Drawings traced onto cels in ink and filled with paint, desk after desk.", "video": "media/drawing-to-film/03.mp4", "len": "0:34", "hidden": false, "shots": [{"src": "media/drawing-to-film/03-a.jpg", "t": 6.8}, {"src": "media/drawing-to-film/03-b.jpg", "t": 17.0}, {"src": "media/drawing-to-film/03-c.jpg", "t": 27.2}], "source": {"start": 422, "end": 456}}, {"n": "04", "title": "On screen", "date": "23 Oct", "note": "Cels shot frame by frame under the camera: the finished cartoon.", "video": "media/drawing-to-film/04.mp4", "len": "0:30", "hidden": false, "shots": [{"src": "media/drawing-to-film/04-a.jpg", "t": 6.0}, {"src": "media/drawing-to-film/04-b.jpg", "t": 15.0}, {"src": "media/drawing-to-film/04-c.jpg", "t": 24.0}], "source": {"start": 500, "end": 530}}]}, {"id": "setting-type", "title": "Setting type", "theme": "Hand and Print", "blurb": "Hand composition, from the type case to a justified line.", "source": {"title": "Learning to Set Type", "year": 1959, "ia": "Learning1959"}, "iterations": [{"n": "01", "title": "The case", "date": "24 Sep", "note": "Where every letter lives: the cabinet, the case pulled out onto the stand, and the first reach into its compartments.", "video": "media/setting-type/01.mp4", "len": "0:32", "hidden": false, "shots": [{"src": "media/setting-type/01-a.jpg", "t": 6.4}, {"src": "media/setting-type/01-b.jpg", "t": 16.0}, {"src": "media/setting-type/01-c.jpg", "t": 25.6}], "source": {"start": 30, "end": 62}}, {"n": "02", "title": "Reading in reverse", "date": "1 Oct", "note": "Type is cast as a mirror image, so the compositor learns to read it upside down and from left to right.", "video": "media/setting-type/02.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/setting-type/02-a.jpg", "t": 7.2}, {"src": "media/setting-type/02-b.jpg", "t": 18.0}, {"src": "media/setting-type/02-c.jpg", "t": 28.8}], "source": {"start": 112, "end": 148}}, {"n": "03", "title": "Picking letters", "date": "8 Oct", "note": "Letters lifted one at a time and set nick-up in the composing stick. The hand finds each compartment without looking.", "video": "media/setting-type/03.mp4", "len": "0:38", "hidden": false, "shots": [{"src": "media/setting-type/03-a.jpg", "t": 7.6}, {"src": "media/setting-type/03-b.jpg", "t": 19.0}, {"src": "media/setting-type/03-c.jpg", "t": 30.4}], "source": {"start": 160, "end": 198}}, {"n": "04", "title": "Spacing the line", "date": "15 Oct", "note": "Spaces of different widths go between the words until the line is tight and even: justified by hand.", "video": "media/setting-type/04.mp4", "len": "0:38", "hidden": false, "shots": [{"src": "media/setting-type/04-a.jpg", "t": 7.6}, {"src": "media/setting-type/04-b.jpg", "t": 19.0}, {"src": "media/setting-type/04-c.jpg", "t": 30.4}], "source": {"start": 340, "end": 378}}]}, {"id": "copy-to-press", "title": "Copy to press", "theme": "Hand and Space / Media", "blurb": "Marked-up copy, machine composition, plates and the press run.", "source": {"title": "Printing", "year": 1947, "ia": "Printing1947"}, "iterations": [{"n": "01", "title": "Copy and proofs", "date": "7 Oct", "note": "Copy marked up by hand and checked against proofs before anything is set.", "video": "media/copy-to-press/01.mp4", "len": "0:32", "hidden": false, "shots": [{"src": "media/copy-to-press/01-a.jpg", "t": 6.4}, {"src": "media/copy-to-press/01-b.jpg", "t": 16.0}, {"src": "media/copy-to-press/01-c.jpg", "t": 25.6}], "source": {"start": 40, "end": 72}}, {"n": "02", "title": "Machine composition", "date": "14 Oct", "note": "Keyboard operators set the copy as metal lines, reading from the marked-up sheet.", "video": "media/copy-to-press/02.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/copy-to-press/02-a.jpg", "t": 7.2}, {"src": "media/copy-to-press/02-b.jpg", "t": 18.0}, {"src": "media/copy-to-press/02-c.jpg", "t": 28.8}], "source": {"start": 150, "end": 186}}, {"n": "03", "title": "Plates and lockup", "date": "21 Oct", "note": "Type and plates locked into forms and proofed again before they go to press.", "video": "media/copy-to-press/03.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/copy-to-press/03-a.jpg", "t": 7.2}, {"src": "media/copy-to-press/03-b.jpg", "t": 18.0}, {"src": "media/copy-to-press/03-c.jpg", "t": 28.8}], "source": {"start": 250, "end": 286}}, {"n": "04", "title": "On the press", "date": "28 Oct", "note": "Sheets run through the presses: the page leaves the shop as a printed object.", "video": "media/copy-to-press/04.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/copy-to-press/04-a.jpg", "t": 7.2}, {"src": "media/copy-to-press/04-b.jpg", "t": 18.0}, {"src": "media/copy-to-press/04-c.jpg", "t": 28.8}], "source": {"start": 330, "end": 366}}]}]}</script>
+<script type="application/json" id="data">{"projects": [{"id": "work-a", "title": "Work A", "theme": "Hand and Print", "artist": "Artist Name", "span": "2020-03-03 to 2020-04-01", "blurb": "Project description from artist", "iterations": [{"n": "01", "title": "Iteration 1", "date": "3 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-a/01.jpg", "hidden": false}, {"n": "02", "title": "Iteration 2", "date": "13 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-a/02.jpg", "hidden": false}, {"n": "03", "title": "Iteration 3", "date": "23 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-a/03.jpg", "hidden": false}, {"n": "04", "title": "Iteration 4", "date": "1 Apr", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "video": "media/work-a/04.mp4", "len": "0:10", "hidden": false, "shots": [{"src": "media/work-a/04-a.jpg", "t": 2}, {"src": "media/work-a/04-b.jpg", "t": 5}, {"src": "media/work-a/04-c.jpg", "t": 8}]}]}, {"id": "work-b", "title": "Work B", "theme": "Hand and Surface", "artist": "Artist Name", "span": "2020-03-10 to 2020-04-08", "blurb": "Project description from artist", "iterations": [{"n": "01", "title": "Iteration 1", "date": "10 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-b/01.jpg", "hidden": false}, {"n": "02", "title": "Iteration 2", "date": "20 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-b/02.jpg", "hidden": false}, {"n": "03", "title": "Iteration 3", "date": "30 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-b/03.jpg", "hidden": false}, {"n": "04", "title": "Iteration 4", "date": "8 Apr", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "video": "media/work-b/04.mp4", "len": "0:10", "hidden": false, "shots": [{"src": "media/work-b/04-a.jpg", "t": 1}, {"src": "media/work-b/04-b.jpg", "t": 1.5}, {"src": "media/work-b/04-c.jpg", "t": 9.5}]}]}, {"id": "work-c", "title": "Work C", "theme": "Hand and Space / Media", "artist": "Artist Name", "span": "2020-03-17 to 2020-04-15", "blurb": "Project description from artist", "iterations": [{"n": "01", "title": "Iteration 1", "date": "17 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-c/01.jpg", "hidden": false}, {"n": "02", "title": "Iteration 2", "date": "27 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-c/02.jpg", "hidden": false}, {"n": "03", "title": "Iteration 3", "date": "6 Apr", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-c/03.jpg", "hidden": false}, {"n": "04", "title": "Iteration 4", "date": "15 Apr", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "video": "media/work-c/04.mp4", "len": "0:10", "hidden": false, "shots": [{"src": "media/work-c/04-a.jpg", "t": 2}, {"src": "media/work-c/04-b.jpg", "t": 5}, {"src": "media/work-c/04-c.jpg", "t": 8}]}]}, {"id": "work-d", "title": "Work D", "theme": "Hybrid Hand", "artist": "Artist Name", "span": "2020-03-24 to 2020-04-22", "blurb": "Project description from artist", "iterations": [{"n": "01", "title": "Iteration 1", "date": "24 Mar", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-d/01.jpg", "hidden": false}, {"n": "02", "title": "Iteration 2", "date": "3 Apr", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-d/02.jpg", "hidden": false}, {"n": "03", "title": "Iteration 3", "date": "13 Apr", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "image": "media/work-d/03.jpg", "hidden": false}, {"n": "04", "title": "Iteration 4", "date": "22 Apr", "note": "Artist note on this iteration: what was tried, and what changed since the last upload.", "video": "media/work-d/04.mp4", "len": "0:10", "hidden": false, "shots": [{"src": "media/work-d/04-a.jpg", "t": 2}, {"src": "media/work-d/04-b.jpg", "t": 5}, {"src": "media/work-d/04-c.jpg", "t": 8}]}]}]}</script>
 <script>
 const ADMIN = true;
 const DATA = JSON.parse(document.getElementById("data").textContent);
@@ -175,6 +177,8 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const HID = new Set(JSON.parse(sessionStorage.getItem("research-hidden") || "null") ?? DATA.projects.flatMap(p => p.iterations.filter(i => i.hidden).map(i => p.id + "/" + i.n)));
 const visible = p => p.iterations.filter(i => ADMIN || !HID.has(p.id + "/" + i.n));
 const project = id => DATA.projects.find(p => p.id === id);
+const thumb = i => i.video ? i.shots[1].src : i.image;
+const kind = i => i.video ? "video " + i.len : "image";
 
 // Frames captured on pause, per tab. Each: {id, p, n, t, src}
 let caps = [];
@@ -206,14 +210,12 @@ function render() {
 function renderIndex(theme) {
   document.title = "Research Archive · Future Design Workshop (demo)" + (ADMIN ? " · admin" : "");
   const ps = DATA.projects.filter(p => theme === "All" || p.theme === theme);
-  const all = DATA.projects.map(visible), nIt = all.reduce((a, x) => a + x.length, 0);
   app.innerHTML = `<main class="wrap">
     <div class="head"><div>
       <span class="tag">Research archive · demo${ADMIN ? " · admin" : ""}</span>
-      <h1>Process, in iterations</h1>
-      <p>Process videos and screenshots, kept in the order they were made. Each project reads left to right, from the first iteration to the latest.</p>
-    </div>
-    <dl class="stats"><dt>Projects</dt><dd>${DATA.projects.length}</dd><dt>Iterations</dt><dd>${nIt}</dd><dt>Videos</dt><dd>${nIt}</dd><dt>Screenshots</dt><dd>${nIt * 3}</dd></dl></div>
+      <h1>Research, in iterations</h1>
+      <p>The Research Viewer for Future Design Workshop becomes an interactive tool to explore the iterative process of the contributing artists. For this demo, samples of artist process works from the first edition have been placed.</p>
+    </div></div>
     ${ADMIN ? `<p class="admin-note" style="margin-top:20px"><b>Admin view.</b> Hidden iterations show here with a dashed mark; open a project to hide or show one. <button class="pill" type="button" data-upload>+ Add an iteration</button></p>` : ""}
     <div class="filters" role="group" aria-label="Filter by theme">
       ${["All", ...THEMES].map(t => `<a class="pill" href="${t === "All" ? "#/" : "#/theme=" + encodeURIComponent(t)}" aria-pressed="${t === theme}">${esc(t)}</a>`).join("")}
@@ -223,20 +225,20 @@ function renderIndex(theme) {
         <span class="meta" style="font-weight:600">${esc(p.theme)}</span>
         <h2 id="h-${p.id}">${esc(p.title)}</h2>
         <p>${esc(p.blurb)}</p>
-        <span class="meta">From ${esc(p.source.title)} (${p.source.year}) · ${esc(its[0].date)} – ${esc(last.date)} 2019</span>
-        <a class="pill on" style="font-weight:600" href="${link(p.id, last.n)}">Open latest · ${esc(last.title)}</a>
+        <span class="meta">${esc(p.artist)} and duration of research ${esc(p.span)}</span>
+        <a class="pill on" style="font-weight:600" href="${link(p.id, last.n)}">Open latest · ${esc(p.title)}</a>
       </div>
       <ol class="strip" aria-label="${esc(p.title)}: iterations, oldest first">
         ${its.map((i, k) => `<li>
           <div class="line"><span class="num${k === its.length - 1 ? " latest" : ""}">${i.n}</span><i></i><span class="meta" style="font-size:12px">${esc(i.date)}</span></div>
           <a class="frame" href="${link(p.id, i.n)}" aria-label="Open iteration ${i.n}: ${esc(i.title)}">
-            <img src="${esc(i.shots[1].src)}" alt="" loading="lazy">
-            <span class="badges"><span>▶ ${esc(i.len)}</span><span>3 screenshots</span></span></a>
+            <img src="${esc(thumb(i))}" alt="" loading="lazy">
+            <span class="badges">${i.video ? `<span>▶ ${esc(i.len)}</span><span>3 screenshots</span>` : `<span class="img">Image</span>`}</span></a>
           <a class="t" href="${link(p.id, i.n)}">${esc(i.title)}</a>
           ${HID.has(p.id + "/" + i.n) ? `<span class="hidden-mark">Hidden from viewers</span>` : ""}
         </li>`).join("")}
       </ol></section>`; }).join("") || `<p class="empty" style="margin-top:24px">No projects in this theme yet.</p>`}
-    <p class="foot">Footage: public-domain films from the Prelinger Archives, cut into stages. Iteration dates are invented for the demo. <a href="../credits.html">Credits</a></p>
+    <p class="foot">Sample process images and videos from the first edition, grouped by theme. Artist names and iteration dates are placeholders for the demo. <a href="../credits.html">Credits</a></p>
   </main>`;
 }
 
@@ -246,37 +248,39 @@ function renderFile({p, it, t}) {
   app.innerHTML = `<div class="filehead">
       <a class="pill" href="#/">← All projects</a>
       <h1>${esc(p.title)}</h1>
-      <span class="meta" style="font-size:14px">${esc(p.theme)} · ${its.length} iterations · from ${esc(p.source.title)} (${p.source.year})</span>
-      <span class="acts"><a class="pill" href="${link(p.id, "compare", its[0].n, it.n)}">Compare iterations</a></span>
+      <span class="meta" style="font-size:14px">${esc(p.theme)} · ${esc(p.artist)} · research ${esc(p.span)} · ${its.length} iterations</span>
+      <span class="acts"><a class="pill" href="${link(p.id, "compare", its[0].n, its[its.length - 1].n)}">Compare iterations</a></span>
+      <p class="note" style="flex-basis:100%;margin-top:4px">${esc(p.blurb)}</p>
     </div>
     <div class="cols">
       <nav class="rail" aria-label="Iterations, oldest first">
         <p class="label">Iterations, oldest first</p>
         ${its.map(i => `<div>
           <a class="it" href="${link(p.id, i.n)}"${i === it ? ` aria-current="step"` : ""}>
-            <img src="${esc(i.shots[1].src)}" alt="">
+            <img src="${esc(thumb(i))}" alt="">
             <span><b>${i.n} · ${esc(i.date)}</b><span>${esc(i.title)}</span></span></a>
           ${ADMIN ? `<label class="vis"><input type="checkbox" data-vis="${p.id}/${i.n}" ${HID.has(p.id + "/" + i.n) ? "" : "checked"}> Visible to viewers</label>` : ""}
         </div>`).join("")}
         ${ADMIN ? `<button class="pill" type="button" data-upload style="margin-top:6px">+ Add an iteration</button>` : ""}
       </nav>
       <section class="stage" aria-labelledby="it-title">
-        <div class="player">
-          <video id="v" controls playsinline preload="metadata" poster="${esc(it.shots[0].src)}" src="${esc(it.video)}" aria-label="Process video, iteration ${it.n}: ${esc(it.title)}"></video>
+        <div class="player">${it.video
+          ? `<video id="v" controls playsinline preload="metadata" poster="${esc(it.shots[0].src)}" src="${esc(it.video)}" aria-label="Process video, iteration ${it.n}: ${esc(it.title)}"></video>`
+          : `<button class="still" type="button" data-zoomimg aria-label="Enlarge image, iteration ${it.n}"><img src="${esc(it.image)}" alt="${esc(p.title)}, iteration ${it.n}: process image"></button>`}
           <span class="flash" id="flash" aria-hidden="true"></span>
         </div>
-        <p class="hint">Pause the video to capture the frame on screen into the gallery.</p>
+        <p class="hint">${it.video ? "Pause the video to capture the frame on screen into the gallery." : "Image upload. Open a video iteration to capture frames."}</p>
         <div class="ithead">
           <span class="tag">Iteration ${it.n}</span>
           <h2 id="it-title">${esc(it.title)}</h2>
-          <span class="meta" style="font-size:14px">${esc(it.date)} 2019 · video ${esc(it.len)}</span>
+          <span class="meta" style="font-size:14px">${esc(it.date)} 2020 · ${kind(it)} · uploaded by ${esc(p.artist)}</span>
         </div>
         <p class="note">${esc(it.note)}</p>
-        <div><p class="label">Screenshots in this iteration</p>
+        ${it.video ? `<div><p class="label">Screenshots in this iteration</p>
           <ul class="shots">${it.shots.map((s, k) => `<li><button type="button" data-zoom="${k}" aria-label="Enlarge screenshot ${k + 1}, ${["first", "middle", "last"][k]} frame at ${fmt(s.t)}">
             <img src="${esc(s.src)}" alt="${esc(it.title)}, ${["first", "middle", "last"][k]} frame"></button>
             <span>${["First", "Middle", "Last"][k]} · ${fmt(s.t)}</span></li>`).join("")}</ul>
-        </div>
+        </div>` : ""}
       </section>
       <aside class="caps" aria-labelledby="caps-h">
         <h2 id="caps-h">Captured frames <span class="num" id="capn">0</span></h2>
@@ -287,12 +291,16 @@ function renderFile({p, it, t}) {
     </div>`;
 
   const v = document.getElementById("v"), flash = document.getElementById("flash");
+  const zi = app.querySelector("[data-zoomimg]");
+  if (zi) zi.onclick = () => zoom(it.image, `${it.n} · ${it.title}`);
+  if (v) {
   if (t) v.addEventListener("loadedmetadata", () => { v.currentTime = Math.min(t, v.duration - 0.05); }, {once: true});
   v.addEventListener("pause", () => {
     if (v.ended || v.seeking || v.readyState < 2) return;
     capture(p, it, v, flash);
   });
-  app.querySelectorAll("[data-zoom]").forEach(b => b.onclick = () => zoom(it.shots[+b.dataset.zoom].src, `${it.n} · ${it.title} · ${fmt(it.shots[+b.dataset.zoom].t)}`));
+  }
+  if (it.video) app.querySelectorAll("[data-zoom]").forEach(b => b.onclick = () => zoom(it.shots[+b.dataset.zoom].src, `${it.n} · ${it.title} · ${fmt(it.shots[+b.dataset.zoom].t)}`));
   document.getElementById("saveall").onclick = () => {
     const mine = caps.filter(c => c.p === p.id);
     if (!mine.length) return say("No captured frames to save yet.");
@@ -331,7 +339,7 @@ function drawCaps(p, fresh) {
   list.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { caps = caps.filter(c => c.id !== b.dataset.del); saveCaps(); drawCaps(p); say("Capture removed."); });
   list.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => {
     const c = caps.find(x => x.id === b.dataset.jump), v = document.getElementById("v");
-    if (route().it.n === c.n && v) { v.currentTime = c.t; v.focus(); } else location.hash = link(c.p, c.n, c.t.toFixed(2));
+    if (route().it && route().it.n === c.n && v) { v.currentTime = c.t; v.focus(); } else location.hash = link(c.p, c.n, c.t.toFixed(2));
   });
 }
 
@@ -354,18 +362,19 @@ function renderCompare({p, a, b}) {
   const pick = (side, cur) => `<div role="group" aria-label="Iteration ${side}"><b>${side}</b>${its.map(i =>
     `<a class="pill" aria-pressed="${i === cur}" href="${link(p.id, "compare", side === "A" ? i.n : a.n, side === "B" ? i.n : b.n)}">${i.n} ${esc(i.title)}</a>`).join("")}</div>`;
   const side = (s, i) => `<section aria-labelledby="c-${s}">
-      <div class="ithead"><span class="num${s === "B" ? " latest" : ""}">${s} · ${i.n}</span><h2 id="c-${s}">${esc(i.title)}</h2><span class="meta">${esc(i.date)} 2019 · video ${esc(i.len)}</span></div>
-      <video controls playsinline preload="metadata" poster="${esc(i.shots[1].src)}" src="${esc(i.video)}" aria-label="Process video, iteration ${i.n}: ${esc(i.title)}"></video>
-      <div class="three">${i.shots.map((x, k) => `<img src="${esc(x.src)}" alt="${esc(i.title)}, ${["first", "middle", "last"][k]} frame">`).join("")}</div>
+      <div class="ithead"><span class="num${s === "B" ? " latest" : ""}">${s} · ${i.n}</span><h2 id="c-${s}">${esc(i.title)}</h2><span class="meta">${esc(i.date)} 2020 · ${kind(i)}</span></div>
+      ${i.video ? `<video controls playsinline preload="metadata" poster="${esc(i.shots[1].src)}" src="${esc(i.video)}" aria-label="Process video, iteration ${i.n}: ${esc(i.title)}"></video>
+      <div class="three">${i.shots.map((x, k) => `<img src="${esc(x.src)}" alt="${esc(i.title)}, ${["first", "middle", "last"][k]} frame">`).join("")}</div>`
+      : `<img class="still" src="${esc(i.image)}" alt="${esc(p.title)}, iteration ${i.n}: process image">`}
       <p class="note">${esc(i.note)}</p></section>`;
   app.innerHTML = `<main class="wrap" style="padding-top:22px">
     <div class="filehead" style="padding:0 0 18px">
       <a class="pill" href="${link(p.id, b.n)}">← Back to file</a>
-      <h1>Compare iterations</h1><span class="meta" style="font-size:14px">${esc(p.title)} · ${esc(p.theme)}</span>
+      <h1>Compare iterations</h1><span class="meta" style="font-size:14px">${esc(p.title)} · ${esc(p.artist)} · ${esc(p.theme)}</span>
     </div>
     <div class="pickers">${pick("A", a)}${pick("B", b)}</div>
     <div class="pair">${side("A", a)}${side("B", b)}</div>
-    <p class="foot">Screenshot rows line up by position: the first, middle and last frame of each iteration's video.</p></main>`;
+    <p class="foot">Image iterations show the uploaded image. Video iterations add their first, middle and last frames underneath.</p></main>`;
 }
 
 app.addEventListener("change", e => {
@@ -377,7 +386,7 @@ app.addEventListener("change", e => {
 app.addEventListener("click", e => {
   if (!e.target.closest("[data-upload]")) return;
   const n = document.createElement("div"); n.className = "toast"; n.setAttribute("role", "status");
-  n.textContent = "Uploading is turned off in this demo. In the real archive, a new iteration's video and screenshots go straight to the program's private storage.";
+  n.textContent = "Uploading is turned off in this demo. In the real archive, a new iteration's images or video go straight to the program's private storage.";
   document.body.appendChild(n); setTimeout(() => n.remove(), 5000);
 });
 addEventListener("hashchange", render);
