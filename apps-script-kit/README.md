@@ -2,7 +2,10 @@
 
 The connectors can't edit Apps Script projects, so these are the changes to paste into the
 real web apps (Extensions → Apps Script in each sheet). The same changes are already in the
-demo pages on GitHub (`video/index.html`, `thesis/index.html`), which you can compare against.
+demo pages on GitHub (`video/index.html`, `research/index.html`), which you can compare against.
+
+The demo's Research viewer has since been redesigned for process videos and screenshots, so step 2's
+styles match the older book reader in the Apps Script project, not `research/index.html`.
 
 Do this in the viewer's HTML file in **each** project (Talks sheet and Research sheet):
 
@@ -18,7 +21,7 @@ Do this in the viewer's HTML file in **each** project (Talks sheet and Research 
 2. **Colours and buttons.** Paste all of `fdw-theme.css` just before `</style>`.
 
 3. **Header text.** Change the small kicker above the title to `Future Design Workshop`, and the
-   page `<title>` / `<h1>` to `Talks Archive` (video) or `Research Archive` (thesis).
+   page `<title>` / `<h1>` to `Talks Archive` (video) or `Research Archive` (research).
 
 4. **Talks only: theme order.** Replace the `termOf` function with `termOf.js`. With it, a
    Term of `1 Hybrid Hand` sorts first and shows as "Hybrid Hand".

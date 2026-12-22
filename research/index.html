@@ -1,942 +1,387 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Research Archive · Future Design Workshop (demo)</title>
-<script>
-const DEMO_FILES = {"2019_Fall/20191024_Master Hands (Part I)/Master Hands (Part I).mp4": "https://archive.org/download/MasterHa1936/MasterHa1936.mp4", "2019_Fall/20191024_Master Hands (Part I)/Master Hands (Part I) (small).mp4": "https://archive.org/download/MasterHa1936/MasterHa1936_512kb.mp4", "2019_Fall/20191024_Master Hands (Part I)/Master Hands (Part I).vtt": "https://archive.org/download/MasterHa1936/MasterHa1936.asr.vtt", "_viewer/thumbs/81850d32415b5b15.jpg": "https://archive.org/download/MasterHa1936/MasterHa1936.thumbs/MasterHa1936_000090.jpg", "2019_Fall/20191025_Machine Master or Slave/Machine Master or Slave.mp4": "https://archive.org/download/machine-master_or_slave/machine-master_or_slave.mp4", "2019_Fall/20191025_Machine Master or Slave/Machine Master or Slave (small).mp4": "https://archive.org/download/machine-master_or_slave/machine-master_or_slave_512kb.mp4", "2019_Fall/20191025_Machine Master or Slave/Machine Master or Slave.vtt": "https://archive.org/download/machine-master_or_slave/machine-master_or_slave.asr.vtt", "_viewer/thumbs/d45518b3d3655739.jpg": "https://archive.org/download/machine-master_or_slave/machine-master_or_slave.thumbs/machine-master_or_slave_000300.jpg", "2019_Fall/20191026_The Information Machine/The Information Machine.mp4": "https://archive.org/download/InformationM/InformationM.mp4", "2019_Fall/20191026_The Information Machine/The Information Machine (small).mp4": "https://archive.org/download/InformationM/InformationM_512kb.mp4", "2019_Fall/20191026_The Information Machine/The Information Machine.vtt": "https://archive.org/download/InformationM/InformationM.asr.vtt", "_viewer/thumbs/9fe6b810a18ef611.jpg": "https://archive.org/download/InformationM/InformationM.thumbs/InformationM_000180.jpg", "2019_Fall/20191028_Hands/Hands.mp4": "https://archive.org/download/Hands1944/Hands1944.mp4", "2019_Fall/20191028_Hands/Hands (small).mp4": "https://archive.org/download/Hands1944/Hands1944_512kb.mp4", "2019_Fall/20191028_Hands/Hands.vtt": "https://archive.org/download/Hands1944/Hands1944.asr.vtt", "_viewer/thumbs/8de6ef135af86878.jpg": "https://archive.org/download/Hands1944/Hands1944.thumbs/Hands1944_000030.jpg", "2019_Fall/20191029_Drawing Account/Drawing Account.mp4": "https://archive.org/download/DrawingA1941/DrawingA1941.mp4", "2019_Fall/20191029_Drawing Account/Drawing Account (small).mp4": "https://archive.org/download/DrawingA1941/DrawingA1941_512kb.mp4", "2019_Fall/20191029_Drawing Account/Drawing Account.vtt": "https://archive.org/download/DrawingA1941/DrawingA1941.asr.vtt", "_viewer/thumbs/0c510e7551bf4ef1.jpg": "https://archive.org/download/DrawingA1941/DrawingA1941.thumbs/DrawingA1941_000180.jpg", "2019_Fall/20191030_Color Keying in Art and Living/Color Keying in Art and Living.mp4": "https://archive.org/download/ColorKey1950/ColorKey1950.mp4", "2019_Fall/20191030_Color Keying in Art and Living/Color Keying in Art and Living (small).mp4": "https://archive.org/download/ColorKey1950/ColorKey1950_512kb.mp4", "2019_Fall/20191030_Color Keying in Art and Living/Color Keying in Art and Living.vtt": "https://archive.org/download/ColorKey1950/ColorKey1950.asr.vtt", "_viewer/thumbs/8482bc305b7e8646.jpg": "https://archive.org/download/ColorKey1950/ColorKey1950.thumbs/ColorKey1950_000180.jpg", "2019_Fall/20191031_Printing/Printing.mp4": "https://archive.org/download/Printing1947/Printing1947.mp4", "2019_Fall/20191031_Printing/Printing (small).mp4": "https://archive.org/download/Printing1947/Printing1947_512kb.mp4", "2019_Fall/20191031_Printing/Printing.vtt": "https://archive.org/download/Printing1947/Printing1947.asr.vtt", "_viewer/thumbs/8f98ef320b912b82.jpg": "https://archive.org/download/Printing1947/Printing1947.thumbs/Printing1947_000210.jpg", "2019_Fall/20191101_Learning to Set Type/Learning to Set Type.mp4": "https://archive.org/download/Learning1959/Learning1959.mp4", "2019_Fall/20191101_Learning to Set Type/Learning to Set Type (small).mp4": "https://archive.org/download/Learning1959/Learning1959_512kb.mp4", "2019_Fall/20191101_Learning to Set Type/Learning to Set Type.vtt": "https://archive.org/download/Learning1959/Learning1959.asr.vtt", "_viewer/thumbs/a2501f021f9c4dad.jpg": "https://archive.org/download/Learning1959/Learning1959.thumbs/Learning1959_000210.jpg", "2019_Fall/20191104_Design for Dreaming/Design for Dreaming.mp4": "https://archive.org/download/Designfo1956/Designfo1956.mp4", "2019_Fall/20191104_Design for Dreaming/Design for Dreaming (small).mp4": "https://archive.org/download/Designfo1956/Designfo1956_512kb.mp4", "2019_Fall/20191104_Design for Dreaming/Design for Dreaming.vtt": "https://archive.org/download/Designfo1956/Designfo1956.asr.vtt", "_viewer/thumbs/ae5956a8efb159ee.jpg": "https://archive.org/download/Designfo1956/Designfo1956.thumbs/Designfo1956_000180.jpg", "2019_Fall/20191106_Dial D for Design (Part 1)/Dial D for Design (Part 1).mp4": "https://archive.org/download/DialDForDesi/DialDForDesi.mp4", "2019_Fall/20191106_Dial D for Design (Part 1)/Dial D for Design (Part 1) (small).mp4": "https://archive.org/download/DialDForDesi/DialDForDesi_512kb.mp4", "2019_Fall/20191106_Dial D for Design (Part 1)/Dial D for Design (Part 1).vtt": "https://archive.org/download/DialDForDesi/DialDForDesi.asr.vtt", "_viewer/thumbs/564ee62412e4aaa2.jpg": "https://archive.org/download/DialDForDesi/DialDForDesi.thumbs/DialDForDesi_000240.jpg", "thesis/1852_Bell.Hand.pdf": "https://upload.wikimedia.org/wikipedia/commons/7/73/The_hand%2C_its_mechanism_and_vital_endowments_as_evincing_design_%28IA_handitsmechanism00bell_1%29.pdf", "_viewer/thesis-thumbs/16d474affa88b213.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/The_hand%2C_its_mechanism_and_vital_endowments_as_evincing_design_%28IA_handitsmechanism00bell_1%29.pdf/page1-500px-The_hand%2C_its_mechanism_and_vital_endowments_as_evincing_design_%28IA_handitsmechanism00bell_1%29.pdf.jpg", "thesis/1918_Worst.Foot-power.pdf": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Foot-power_loom_weaving_%28IA_footpowerloomwea01wors%29.pdf", "_viewer/thesis-thumbs/9af8c6aa2f24d3d6.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Foot-power_loom_weaving_%28IA_footpowerloomwea01wors%29.pdf/page1-500px-Foot-power_loom_weaving_%28IA_footpowerloomwea01wors%29.pdf.jpg", "thesis/1903_Day.Pattern.pdf": "https://upload.wikimedia.org/wikipedia/commons/d/d3/Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf", "_viewer/thesis-thumbs/2fc7e49b545462ae.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf/page9-500px-Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf.jpg", "thesis/1920_Hooper.Hand-loom.pdf": "https://upload.wikimedia.org/wikipedia/commons/3/31/Hand-loom_weaving%2C_plain_%26_ornamental_%28IA_handloomweavingp00hooprich%29.pdf", "_viewer/thesis-thumbs/8bca76ca5aeabc9d.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hand-loom_weaving%2C_plain_%26_ornamental_%28IA_handloomweavingp00hooprich%29.pdf/page1-500px-Hand-loom_weaving%2C_plain_%26_ornamental_%28IA_handloomweavingp00hooprich%29.pdf.jpg", "thesis/1905_Kendrick.Embroidery.pdf": "https://upload.wikimedia.org/wikipedia/commons/8/8d/English_embroidery_%28IA_englishembroider00kendiala%29.pdf", "_viewer/thesis-thumbs/83eb1368542082cd.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/English_embroidery_%28IA_englishembroider00kendiala%29.pdf/page1-500px-English_embroidery_%28IA_englishembroider00kendiala%29.pdf.jpg", "thesis/1906_Johnston.Writing.pdf": "https://upload.wikimedia.org/wikipedia/commons/5/51/Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf", "_viewer/thesis-thumbs/759635a895fc4546.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf/page1-500px-Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf.jpg", "thesis/1912_Chappell.Hand.pdf": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Hand_lettering_%28IA_handlettering00chap%29.pdf", "_viewer/thesis-thumbs/7d650b4b513eb34b.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hand_lettering_%28IA_handlettering00chap%29.pdf/page5-500px-Hand_lettering_%28IA_handlettering00chap%29.pdf.jpg", "thesis/1919_Jacobi.Printing.pdf": "https://upload.wikimedia.org/wikipedia/commons/1/13/Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf", "_viewer/thesis-thumbs/6d87217037eeeb5e.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf/page1-500px-Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf.jpg", "thesis/1913_Dow.Composition.pdf": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf", "_viewer/thesis-thumbs/73aea2a6527b88ac.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf/page1-960px-Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf.jpg", "thesis/1867_Rogers.Wood.pdf": "https://upload.wikimedia.org/wikipedia/commons/3/32/The_art_of_wood_carving_-_practical_hints_to_amateurs_and_a_short_history_of_the_art_%28IA_artofwoodcarving00roge%29.pdf", "_viewer/thesis-thumbs/544d7e78ba019359.jpg": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/The_art_of_wood_carving_-_practical_hints_to_amateurs_and_a_short_history_of_the_art_%28IA_artofwoodcarving00roge%29.pdf/page1-500px-The_art_of_wood_carving_-_practical_hints_to_amateurs_and_a_short_history_of_the_art_%28IA_artofwoodcarving00roge%29.pdf.jpg"};
-const DEMO_ADMIN = false;
-const nope = what => Promise.reject(new Error(what + " is turned off in this demo. In the real archive, files go straight from the browser to the program's private storage."));
-const SERVER = {
-  getVideoUrl: k => DEMO_FILES[k] || nope("This file"),
-  getThumbUrls: keys => Object.fromEntries(keys.filter(k => DEMO_FILES[k]).map(k => [k, DEMO_FILES[k]])),
-  // Captions need a same-site copy (the Internet Archive doesn't allow cross-site reads): captions/<name>.vtt
-  getCaption: k => fetch("captions/" + encodeURIComponent(k.split("/").slice(-2, -1)[0]) + ".vtt")
-    .then(r => r.ok ? r.text() : Promise.reject(new Error("no captions copy"))),
-  getPdfUrl: k => DEMO_FILES[k] || nope("This file"),
-  // Admin tour: edits change this page only, like a save that is thrown away on reload.
-  saveSession: (id, edit) => {
-    const s = JSON.parse(document.getElementById("data").textContent).sessions.find(x => x.id === id);
-    Object.assign(s, {title: edit.title.trim(), term: edit.term, date: edit.date, description: edit.description.trim(),
-      tags: edit.tags.trim(), hidden: !edit.visible});
-    const byKey = Object.fromEntries((edit.files || []).map(f => [f.key, f]));
-    [...s.videos, ...s.captions].forEach(v => { const f = byKey[v.key]; if (f) { v.label = f.label; v.hidden = !f.visible; } });
-    s.videos.forEach(v => v.primary = v.key === edit.primary);
-    s.videos.sort((a, b) => b.primary - a.primary);
-    return new Promise(ok => setTimeout(() => ok(s), 400));
-  },
-  startUpload: () => nope("Uploading"),
-  startThesisUpload: () => nope("Uploading"),
-  finishUpload: () => nope("Uploading"), abortUpload: () => {},
-};
-window.google = {script: {
-  run: (function make(ok, fail) {
-    return new Proxy({}, {get: (_, name) =>
-      name === "withSuccessHandler" ? f => make(f, fail) :
-      name === "withFailureHandler" ? f => make(ok, f) :
-      (...a) => Promise.resolve().then(() => SERVER[name](...a)).then(ok, fail)});
-  })(() => {}, () => {}),
-  history: {
-    replace: (s, p) => history.replaceState(null, "", "?" + new URLSearchParams(p || {})),
-    push: (s, p) => history.pushState(s, "", "?" + new URLSearchParams(p || {})),
-    setChangeHandler: f => addEventListener("popstate", () => f({location: {parameter: Object.fromEntries(new URLSearchParams(location.search))}})),
-  },
-  url: {getLocation: cb => cb({parameter: Object.fromEntries(new URLSearchParams(location.search))})},
-}};
-</script>
-<base target="_top">
-<meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-  
-  :root {
-    --ink: #2a4d9c;
-    --paper: #faf9f5;
-    --rule: #dcdad4;
-    --accent: #e4572e;
-    --muted: #6d7a99;
-    --shelf: #eeece5;
-    --m: 40px;
-    --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-    --headline: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-    --ui: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: var(--paper); color: var(--ink); font: 15px/1.4 var(--ui); min-height: 100vh; }
-  button, input { font: inherit; color: inherit; }
-  [hidden] { display: none !important; }
+  :root { --ink: #121111; --paper: #ffffff; --soft: #5d605e; --body: #3a3b3a; --rule: #dcdcd7; --lime: #d4ff00;
+    --black: #0f0e0e; --shelf: #ecece7; --m: clamp(16px, 3.2vw, 40px);
+    --ui: "Inter Tight", "Helvetica Neue", Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.5 var(--ui); }
+  a { color: inherit; }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  .kicker { font-family: var(--display); font-variation-settings: "wdth" 112; font-weight: 700;
-            font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
-
-  /* ---- masthead ---- */
-  header { padding: 28px var(--m) 0; }
-  .mast { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 18px 40px;
-          padding-bottom: 22px; border-bottom: 1.5px solid var(--ink); }
-  .mast .pre { margin-bottom: 6px; }
-  h1 { font-family: var(--headline); font-weight: 400; font-size: clamp(34px, 5.4vw, 64px); line-height: 1;
-       letter-spacing: .14em; text-transform: uppercase; }
-  h1 .l2 { display: block; padding-left: 1.4em; }
-  .who { text-align: right; font-size: 12px; color: var(--muted); }
-  .who .kicker { color: var(--ink); font-size: 12px; display: block; margin-bottom: 2px; }
-
-  .tools { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; padding: 16px 0 6px; }
-  .search { flex: 1 1 260px; max-width: 420px; position: relative; }
-  .search input { width: 100%; padding: 9px 12px 9px 34px; border: 1.5px solid var(--ink); border-radius: 0;
-                  background: transparent; outline: none; }
-  .search input::placeholder { color: var(--muted); }
-  .search input:focus { background: #fff; }
-  .search svg { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); }
-  .years { display: flex; flex-wrap: wrap; gap: 6px; }
-  .years button { background: none; border: 1.5px solid var(--rule); padding: 4px 10px; cursor: pointer;
-                  font-family: var(--display); font-variation-settings: "wdth" 112; font-weight: 600;
-                  font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
-  .years button:hover { border-color: var(--ink); }
-  .years button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-
-  /* ---- grid ---- */
-  main { padding: 10px var(--m) 80px; }
-  section.year { margin-top: 34px; }
-  section.year > h2 { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 8px; margin-bottom: 20px;
-                      border-bottom: 1px solid var(--rule); font-size: 15px; }
-  section.year > h2 .sub, .count { font-family: var(--ui); letter-spacing: 0; text-transform: none; font-weight: 400;
-                                   font-size: 12px; color: var(--muted); }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 34px 22px; }
-
-  .card { display: block; text-align: left; background: none; border: 0; cursor: pointer; min-width: 0; }
-  .cover { position: relative; aspect-ratio: 4 / 5; background: var(--shelf); overflow: hidden;
-           display: grid; place-items: center; padding: 10px; }
-  .cover img { max-width: 100%; max-height: 100%; display: block; box-shadow: 0 1px 3px rgba(42, 77, 156, .25);
-               opacity: 0; transition: opacity .3s; -webkit-user-drag: none; user-select: none; }
-  .cover img.ready { opacity: 1; position: relative; z-index: 1; }
-  .cover.has-img .ph { display: none; }
-  .cover .ph { position: absolute; inset: 10px; background: var(--ink); color: var(--paper); padding: 14px;
-               display: flex; align-items: flex-end; font-family: var(--headline); font-size: 17px; line-height: 1.15;
-               overflow: hidden; }
-  .cover .parts { position: absolute; right: 0; bottom: 0; background: var(--paper); padding: 2px 7px; font-size: 11px; font-weight: 600; }
-  .card:hover .cover, .card:focus-visible .cover { outline: 3px solid var(--ink); outline-offset: 3px; }
-  .card:focus { outline: none; }
-  .card h3 { font-family: var(--display); font-weight: 600; font-size: 17px; line-height: 1.15; margin-top: 10px;
-             display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .card .meta { margin-top: 4px; font-size: 12.5px; color: var(--muted); }
-  .empty { padding: 60px 0; color: var(--muted); }
-
-  /* ---- reader ---- */
-  .reader { position: fixed; inset: 0; background: #23262d; color: #e9e7e1; display: flex; flex-direction: column; z-index: 10; }
-  .rbar { display: flex; align-items: center; gap: 10px 18px; flex-wrap: wrap; padding: 10px 16px;
-          background: var(--paper); color: var(--ink); border-bottom: 1.5px solid var(--ink); }
-  .rbar .back { background: none; border: 0; cursor: pointer; padding: 4px 0; }
-  .rbar .back:hover { color: var(--accent); }
-  .rbar .info { flex: 1 1 260px; min-width: 0; }
-  .rbar .info b { display: block; font-family: var(--headline); font-weight: 400; font-size: 19px; line-height: 1.15;
-                  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .rbar .info span { font-size: 12.5px; color: var(--muted); }
-  .ctl { display: flex; align-items: center; gap: 4px; }
-  .ctl button { background: none; border: 1.5px solid var(--rule); min-width: 32px; height: 30px; padding: 0 8px; cursor: pointer; font-size: 13px; }
-  .ctl button:hover { border-color: var(--ink); }
-  .ctl button.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .ctl button:disabled { opacity: .35; cursor: default; }
-  .ctl .num { font-size: 13px; font-variant-numeric: tabular-nums; min-width: 70px; text-align: center; }
-  .ctl .num input { width: 44px; text-align: right; border: 1.5px solid var(--rule); padding: 3px 4px; background: #fff; }
-  /* position: relative so a row's offsetTop is measured from here, not from the reader bar above */
-  .pages { flex: 1; overflow: auto; padding: 24px 16px 60px; outline: none; position: relative; }
-  .pages.empty-state { display: grid; place-items: center; }
-  .row { display: flex; justify-content: center; gap: 0; margin: 0 auto 18px; }
-  .page { position: relative; background: #3a3e47; flex: none; user-select: none; -webkit-user-select: none; }
-  .page canvas { display: block; width: 100%; height: 100%; }
-  .page .n { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #8a8f9c; font-size: 13px; }
-  .page canvas + .n { display: none; }
-  .msg { color: #c9c6be; font-size: 14px; text-align: center; max-width: 40ch; }
-  .msg .bar { width: 220px; height: 4px; background: #3a3e47; margin: 14px auto 0; }
-  .msg .bar i { display: block; height: 100%; width: 0; background: #e9e7e1; transition: width .2s; }
-  .msg.bad { color: #ff9d80; }
-
-  /* ---- upload (admins) ---- */
-  .who .handbook { display: block; margin-top: 10px; color: var(--ink); font-size: 12px; text-decoration: none;
-                   border-bottom: 1.5px solid var(--ink); width: fit-content; margin-left: auto; padding-bottom: 1px; }
-  .who .handbook:hover { color: var(--accent); border-color: var(--accent); }
-  .who .add { margin-top: 10px; background: none; border: 1.5px solid var(--ink); padding: 5px 12px; cursor: pointer; }
-  .who .add:hover { background: var(--ink); color: var(--paper); }
-  .upload { padding-top: 22px; }
-  .upload .back { background: none; border: 0; cursor: pointer; padding: 4px 0; }
-  .upload .back:hover { color: var(--accent); }
-  .upload h2.title { font-family: var(--headline); font-weight: 400; font-size: clamp(26px, 3vw, 38px); margin: 6px 0 24px; }
-  .uform { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px 48px; }
-  .field { display: block; margin-bottom: 16px; }
-  .field > span { display: block; margin-bottom: 6px; font-size: 12px; }
-  .field input[type=text], .field select, .field textarea {
-    width: 100%; padding: 8px 10px; border: 1.5px solid var(--rule); background: #fff; border-radius: 0; outline: none; }
-  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); }
-  .field textarea { min-height: 64px; resize: vertical; }
-  .field .hint { font-size: 12px; color: var(--muted); margin-top: 5px; }
-  .modes { display: flex; gap: 6px; margin-bottom: 16px; }
-  .modes label { flex: 1; border: 1.5px solid var(--rule); padding: 8px 10px; cursor: pointer; font-size: 13px; display: flex; gap: 8px; align-items: center; }
-  .modes label:has(input:checked) { border-color: var(--ink); background: #fff; }
-  .drop { display: grid; place-items: center; text-align: center; min-height: 120px; padding: 20px; border: 1.5px dashed var(--ink);
-          cursor: pointer; color: var(--muted); }
-  .drop.over { background: #fff; color: var(--ink); }
-  .drop b { color: var(--ink); font-weight: 600; }
-  .drop input { display: none; }
-  .file { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: center; padding: 10px 0;
-          border-bottom: 1px solid var(--rule); font-size: 13px; }
-  .file .name { font-weight: 600; word-break: break-all; }
-  .file .sub { color: var(--muted); grid-column: 1; }
-  .file .btns { grid-row: 1 / span 2; grid-column: 2; display: flex; gap: 2px; }
-  .file button { background: none; border: 0; cursor: pointer; color: var(--muted); padding: 4px 6px; }
-  .file button:hover { color: var(--accent); }
-  .coverpick { display: grid; grid-template-columns: 150px 1fr; gap: 16px; align-items: start; margin-top: 18px; }
-  .coverpick .cover { width: 150px; }
-  .coverpick .ctl input { width: 52px; text-align: right; border: 1.5px solid var(--rule); padding: 4px; background: #fff; }
-  .coverpick p { font-size: 12px; color: var(--muted); margin-top: 8px; }
-  .dest { margin-top: 18px; font-size: 13px; color: var(--muted); word-break: break-all; }
-  .dest code { color: var(--ink); font: 600 13px var(--ui); }
-  .go { margin-top: 18px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .go .primary { background: var(--ink); color: var(--paper); border: 0; padding: 10px 22px; cursor: pointer; }
-  .go .primary:disabled { opacity: .4; cursor: default; }
-  .go .secondary { background: none; border: 1.5px solid var(--rule); padding: 8px 16px; cursor: pointer; }
-  .bar { height: 6px; background: var(--rule); margin-top: 16px; }
-  .bar i { display: block; height: 100%; width: 0; background: var(--ink); transition: width .2s; }
-  .ustatus { margin-top: 8px; font-size: 13px; font-variant-numeric: tabular-nums; }
-  .ustatus.ok { color: var(--ink); font-weight: 600; }
-  .ustatus.bad { color: var(--accent); }
-  .ustatus a { color: inherit; }
-
-  @media (max-width: 760px) {
-    .uform { grid-template-columns: 1fr; }
-    :root { --m: 16px; }
-    .who { text-align: left; }
-    .grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 26px 14px; }
-    .rbar .info { flex-basis: 100%; order: -1; }
-    .hide-sm { display: none !important; }
-  }
-  /* The archive is for reading in the browser only. */
-  @media print { body { display: none !important; } }
-
-  .demo-banner { background: var(--ink); color: var(--paper); font: 13px/1.45 var(--ui); padding: 10px var(--m);
-                 display: flex; gap: 6px 18px; flex-wrap: wrap; align-items: baseline; }
-  .demo-banner b { font-family: var(--display); font-variation-settings: "wdth" 112; letter-spacing: .14em;
-                   text-transform: uppercase; font-size: 12px; }
-  .demo-banner a { color: inherit; }
+  .demo-banner { background: var(--black); color: #f2f2ee; font-size: 13px; padding: 10px var(--m);
+    display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; }
+  .demo-banner b { color: var(--lime); font-weight: 700; }
   .demo-banner .sp { flex: 1; }
   .demo-banner .prov { flex-basis: 100%; opacity: .78; }
-  @media (max-width: 700px) { .demo-banner { padding: 10px 16px; } }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding: 14px var(--m);
+    border-bottom: 1px solid #2b2a2a; background: var(--black); }
+  .top .name { color: var(--lime); font-weight: 800; text-decoration: none; letter-spacing: -0.01em; }
+  .top nav { display: flex; flex-wrap: wrap; gap: 8px; margin-left: auto; }
+  .top nav a { color: var(--lime); border: 1px solid var(--lime); border-radius: 999px; padding: 5px 13px; font-size: 13px; text-decoration: none; }
+  .top nav a[aria-current] { background: var(--lime); color: var(--black); }
 
-  /* ---- demo look: Space Grotesk, steam mint / green-black / neon red ---- */
-  :root {
-    --paper: #dde7da; --ink: #14211a; --muted: #4d6151; --rule: #8fa894; --accent: #c0261f;
-    --bloom: #f5f8f2; --shelf: #d2ddcf;
-    --display: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
-    --headline: var(--display); --ui: var(--display);
-  }
-  body { font-size: 15px; }
-  .kicker, .terms button, .years button, .demo-banner b, section.term > h2, section.year > h2, .thumb .flag {
-    font-variation-settings: normal; letter-spacing: 0; text-transform: none; }
-  .kicker { font-weight: 500; font-size: 14px; }
-  .mast { border-bottom-width: 1px; }
-  .mast .pre { color: var(--accent); }
-  h1 { font-weight: 700; font-size: clamp(30px, 4vw, 48px); letter-spacing: -0.025em; text-transform: none; line-height: 1; }
-  h1 .l2 { display: inline; padding-left: 0; }
-  h1 .l2::before { content: " "; }
-  .who .kicker { font-size: 13px; }
-  section.term > h2, section.year > h2 { font-weight: 700; font-size: 22px; letter-spacing: -0.015em; }
-  .card h3 { font-weight: 600; letter-spacing: -0.01em; }
-  .player h2.title, .upload h2.title { font-weight: 400; letter-spacing: -0.02em; }
-  .rbar .info b { font-weight: 500; }
-  .thumb .ph, .cover .ph { font-weight: 600; letter-spacing: -0.01em; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; border: 1px solid var(--ink); border-radius: 999px;
+    padding: 7px 15px; background: var(--paper); font-size: 14px; text-decoration: none; cursor: pointer; }
+  .pill:hover, .pill[aria-pressed="true"], .pill.on { background: var(--lime); }
+  .pill.dark { background: var(--ink); color: var(--lime); font-weight: 600; }
+  .pill.dark:hover { background: #2b2a2a; }
+  .tag { display: inline-block; background: var(--lime); padding: 3px 8px; font-size: 13px; font-weight: 600; }
+  .num { display: inline-block; border: 1px solid var(--ink); border-radius: 999px; padding: 1px 8px; font-size: 12px; font-weight: 700; background: var(--paper); }
+  .num.latest { background: var(--lime); }
+  .meta { font-size: 13px; color: var(--soft); }
 
-  /* pills: neon-red outline on steam white, solid red when on */
-  .search input { border: 1px solid var(--ink); border-radius: 999px; background: var(--bloom); padding-left: 36px; }
-  .terms button, .years button, .versions button, .ctl button, .who .add, .go .primary, .go .secondary, .modes label {
-    border: 1px solid var(--accent); border-radius: 999px; background: var(--bloom); color: var(--accent);
-    font-weight: 500; font-size: 13px; }
-  .terms button:hover, .years button:hover, .versions button:hover, .ctl button:hover, .who .add:hover, .go .secondary:hover {
-    border-color: var(--accent); background: var(--accent); color: var(--bloom); }
-  .terms button.on, .years button.on, .versions button.on, .ctl button.on, .go .primary {
-    background: var(--accent); border-color: var(--accent); color: var(--bloom); }
-  .modes label:has(input:checked) { background: var(--accent); color: var(--bloom); }
-  .tags span { border-radius: 999px; border-color: var(--rule); padding: 2px 10px; }
-  .field input, .field select, .field textarea, .version input[type=text], .ctl .num input, .coverpick .ctl input {
-    border-width: 1px; background: var(--bloom); }
-  .drop { border-width: 1px; border-radius: 14px; }
-  .drop.over, .search input:focus { background: #fff; }
-  .back:hover, .links a:hover, .file button:hover { color: var(--accent); }
-  .speed button.on { color: var(--accent); }
-  .thumb .len { background: var(--paper); }
-  .bar i { background: var(--accent); }
-  .reader { background: #14211a; }
-  .demo-banner { background: var(--ink); }
-  .demo-banner b { color: #e9a19c; }
-  /* ---- Future Design Workshop look: white ground, black type, chartreuse fills ---- */
-  :root {
-    --paper: #ffffff; --ink: #121111; --muted: #6b6e6c; --rule: #dcdcd7; --accent: #121111;
-    --bloom: #ffffff; --shelf: #f2f2ee; --lime: #d4ff00;
+  main.wrap { max-width: 1280px; margin: 0 auto; padding: 40px var(--m) 64px; }
+  .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px;
+    border-bottom: 2px solid var(--ink); padding-bottom: 28px; }
+  .head h1 { margin: 12px 0 14px; font-size: clamp(48px, 7.5vw, 88px); line-height: .92; font-weight: 800; letter-spacing: -0.04em; }
+  .head p { margin: 0; max-width: 640px; font-size: 19px; line-height: 1.45; color: var(--body); }
+  .stats { display: grid; grid-template-columns: repeat(4, auto); gap: 2px 28px; margin: 0; }
+  .stats dt { font-size: 13px; color: var(--soft); grid-row: 1; }
+  .stats dd { margin: 0; font-size: 40px; font-weight: 800; letter-spacing: -0.03em; grid-row: 2; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 8px; }
+
+  .project { display: flex; flex-wrap: wrap; gap: 24px 32px; padding: 32px 0; border-bottom: 1px solid var(--rule); }
+  .project .about { flex: 1 1 240px; max-width: 300px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .project h2 { margin: 0; font-size: 34px; line-height: 1; font-weight: 800; letter-spacing: -0.03em; }
+  .project p { margin: 0; font-size: 15px; line-height: 1.45; color: var(--body); }
+  .strip { flex: 999 1 600px; min-width: 0; list-style: none; margin: 0; padding: 0; display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; }
+  .strip li { display: flex; flex-direction: column; gap: 8px; }
+  .strip .line { display: flex; align-items: center; gap: 8px; }
+  .strip .line i { flex: 1; height: 1px; background: var(--ink); }
+  .frame { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--shelf); }
+  .frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(1) contrast(1.05); }
+  .frame .badges { position: absolute; left: 8px; bottom: 8px; display: flex; gap: 4px; font-size: 11px; }
+  .frame .badges span { background: var(--ink); color: #fff; padding: 2px 6px; }
+  .frame .badges span + span { background: #fff; color: var(--ink); }
+  a.frame:hover, a.frame:focus-visible { outline: 3px solid var(--lime); outline-offset: 0; }
+  .strip .t { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+  .hidden-mark { font-size: 11px; font-weight: 700; border: 1px dashed var(--ink); padding: 1px 6px; }
+  .foot { margin-top: 28px; font-size: 13px; color: var(--soft); }
+
+  /* file view */
+  .filehead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 20px; padding: 22px var(--m) 18px; border-bottom: 2px solid var(--ink); }
+  .filehead h1 { margin: 0; font-size: clamp(32px, 4vw, 44px); line-height: 1; font-weight: 800; letter-spacing: -0.035em; }
+  .filehead .acts { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px; }
+  .cols { display: flex; flex-wrap: wrap; align-items: flex-start; }
+  .rail { flex: 1 1 220px; max-width: 260px; padding: 24px 20px 24px var(--m); display: flex; flex-direction: column; gap: 6px; }
+  .rail .it { display: flex; gap: 10px; align-items: center; width: 100%; padding: 8px; border: 1px solid var(--rule);
+    background: var(--paper); text-align: left; text-decoration: none; cursor: pointer; }
+  .rail .it:hover { border-color: var(--ink); }
+  .rail .it[aria-current] { background: var(--lime); border-color: var(--ink); }
+  .rail .it img { width: 64px; height: 48px; object-fit: cover; filter: grayscale(1); flex: none; background: var(--shelf); }
+  .rail .it b { display: block; font-size: 12px; }
+  .rail .it span span { display: block; font-size: 14px; font-weight: 600; line-height: 1.2; }
+  .rail label.vis { display: flex; gap: 6px; align-items: center; font-size: 12px; padding: 0 8px 6px; }
+  .stage { flex: 999 1 560px; min-width: 0; padding: 24px 28px; border-left: 1px solid var(--rule); border-right: 1px solid var(--rule);
+    display: flex; flex-direction: column; gap: 18px; }
+  .player { position: relative; background: var(--ink); }
+  .player video { display: block; width: 100%; aspect-ratio: 4 / 3; max-height: 70vh; background: var(--ink); }
+  .player .flash { position: absolute; top: 12px; left: 12px; background: var(--lime); color: var(--ink); font-size: 13px; font-weight: 700;
+    padding: 4px 9px; pointer-events: none; opacity: 0; transition: opacity .25s; }
+  .player .flash.on { opacity: 1; }
+  .hint { margin: -8px 0 0; font-size: 13px; color: var(--soft); }
+  .ithead { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; }
+  .ithead h2 { margin: 0; font-size: 28px; font-weight: 800; letter-spacing: -0.025em; }
+  .note { margin: 0; font-size: 16px; line-height: 1.5; color: var(--body); max-width: 640px; }
+  .shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+  .shots button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; text-align: left; }
+  .shots img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: var(--shelf); }
+  .shots button:hover img { outline: 3px solid var(--lime); }
+  .shots span { display: block; font-size: 12px; color: var(--soft); margin-top: 6px; }
+  .label { font-size: 13px; font-weight: 600; color: var(--soft); margin: 0 0 10px; }
+
+  .caps { flex: 1 1 280px; max-width: 340px; padding: 24px var(--m) 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+  .caps h2 { margin: 0; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; display: flex; justify-content: space-between; align-items: baseline; }
+  .caps p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--soft); }
+  .caps ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+  .cap { margin: 0; padding: 8px; border: 1px solid var(--rule); display: flex; flex-direction: column; gap: 8px; }
+  .cap.fresh { animation: fresh 1.2s ease-out; }
+  @keyframes fresh { from { background: var(--lime); } to { background: var(--paper); } }
+  .cap .jump { padding: 0; border: 0; background: none; cursor: pointer; display: block; }
+  .cap img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .cap figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 700;
+    font-variant-numeric: tabular-nums; }
+  .cap figcaption span { display: flex; gap: 6px; }
+  .cap .pill { min-height: 32px; padding: 4px 10px; font-size: 12px; font-weight: 500; }
+  .empty { border: 1px dashed var(--soft); padding: 18px; font-size: 13px; color: var(--soft); }
+
+  /* compare */
+  .pickers { display: flex; flex-wrap: wrap; gap: 16px 48px; margin: 22px 0; }
+  .pickers div { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pickers b { width: 18px; font-size: 13px; }
+  .pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  .pair section { display: flex; flex-direction: column; gap: 12px; }
+  .pair video { display: block; width: 100%; aspect-ratio: 4 / 3; background: var(--ink); }
+  .pair .three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .pair .three img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; filter: grayscale(1); }
+
+  dialog { border: 0; padding: 0; background: var(--ink); max-width: min(1000px, 94vw); }
+  dialog::backdrop { background: rgba(15, 14, 14, .86); }
+  dialog img { display: block; width: 100%; height: auto; max-height: 82vh; object-fit: contain; }
+  dialog .bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; color: #f2f2ee; font-size: 13px; }
+  dialog .pill { background: var(--lime); color: var(--ink); border-color: var(--lime); }
+  .admin-note { background: #f5f5f2; border: 1px dashed var(--ink); padding: 12px 14px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--lime);
+    padding: 10px 16px; font-size: 14px; max-width: 90vw; z-index: 10; }
+
+  @media (prefers-reduced-motion: reduce) { .cap.fresh { animation: none; } .player .flash { transition: none; } }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: repeat(2, auto); }
+    .stats dt:nth-of-type(n+3) { grid-row: 3; } .stats dd:nth-of-type(n+3) { grid-row: 4; }
+    .rail { max-width: none; padding-right: var(--m); flex-direction: row; overflow-x: auto; }
+    .rail .it { min-width: 200px; }
+    .rail > .label { display: none; }
+    .stage { padding: 20px var(--m); border: 0; }
+    .caps { max-width: none; padding: 8px var(--m) 32px; }
+    .caps ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .caps ol .empty { grid-column: 1 / -1; }
   }
-  h1 { font-weight: 800; letter-spacing: -0.04em; }
-  .mast { border-bottom-color: var(--ink); }
-  .search input { border-color: var(--ink); color: var(--ink); background: #fff; }
-  .drop.over, .search input:focus { background: #fafaf7; }
-  .terms button, .years button, .versions button, .ctl button, .who .add, .go .secondary, .modes label {
-    border-color: var(--ink); color: var(--ink); background: #fff; }
-  .terms button:hover, .years button:hover, .versions button:hover, .ctl button:hover, .who .add:hover, .go .secondary:hover,
-  .terms button.on, .years button.on, .versions button.on, .ctl button.on, .go .primary, .modes label:has(input:checked) {
-    background: var(--lime); border-color: var(--ink); color: var(--ink); }
-  .thumb .flag { background: var(--lime); color: var(--ink); }
-  .thumb .len { background: var(--lime); color: var(--ink); }
-  .bar i { background: var(--lime); }
-  .reader { background: #121111; }
-  .demo-banner { background: #121111; color: #f2f2ee; }
-  .demo-banner b { color: var(--lime); }
-  .mast .pre { display: inline-block; background: var(--lime); color: var(--ink); padding: 2px 6px; }
-  section.term > h2, section.year > h2 { border-bottom-color: var(--ink); }
-  .thumb { background: #ecece7; }
-  .thumb .ph { color: var(--muted); }
-  .cover .ph { background: #ecece7; color: var(--muted); }
 </style>
 </head>
 <body>
-<div class="demo-banner" role="note"><b>Demo</b><span>Public-domain design books standing in for research packets, process books and artist books.</span><span class="sp"></span><span><a href="../">All demos</a> · <a href="../credits.html">Credits</a> · <a href="admin.html">See the admin view</a></span><span class="prov">All sample content is public domain. Titles, dates and terms are for demonstration only.</span></div>
-<header>
-  <div class="mast">
-    <div>
-      <div class="kicker pre">Future Design Workshop · demo</div>
-      <h1>Research<span class="l2">Archive</span></h1>
-    </div>
-    <div class="who"><span class="kicker" id="stats"></span>Guest
-      <div id="adminbar"></div></div>
-  </div>
-  <div class="tools" id="tools">
-    <label class="search">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg>
-      <input id="q" type="search" placeholder="Search titles and authors" aria-label="Search the theses">
-    </label>
-    <div class="years" id="years" role="group" aria-label="Filter by theme"></div>
-  </div>
+<div class="demo-banner" role="note"><b>Demo</b><span>Public-domain process films standing in for artists' and researchers' process videos and screenshots.</span><span class="sp"></span><span><a href="../">All demos</a> · <a href="../credits.html">Credits</a> · <a href="admin.html">See the admin view</a></span><span class="prov">All sample content is public domain. Iteration dates and project groupings are for demonstration only.</span></div>
+<header class="top">
+  <a class="name" href="../">Future Design Workshop</a>
+  <nav aria-label="Archives"><a href="../video/">Talks</a><a href="./" aria-current="page">Research</a><a href="../credits.html">Credits</a></nav>
 </header>
-<main id="main"></main>
+<div id="app"></div>
+<div aria-live="polite" class="vh" id="live"></div>
+<dialog id="zoom" aria-label="Screenshot"><img alt=""><div class="bar"><span></span><button class="pill" type="button" value="close" onclick="this.closest('dialog').close()">Close</button></div></dialog>
 
-<div class="reader" id="reader" hidden>
-  <div class="rbar">
-    <button class="back kicker" id="close">← All theses</button>
-    <div class="info"><b id="rtitle"></b><span id="rmeta"></span></div>
-    <div class="ctl" id="partbar" hidden></div>
-    <div class="ctl">
-      <button id="prev" aria-label="Previous page">‹</button>
-      <span class="num"><input id="pnum" inputmode="numeric" aria-label="Page"> / <span id="pcount">–</span></span>
-      <button id="next" aria-label="Next page">›</button>
-    </div>
-    <div class="ctl">
-      <button id="zout" aria-label="Zoom out">−</button>
-      <button id="zfit" class="hide-sm" title="Fit width">Fit</button>
-      <button id="zin" aria-label="Zoom in">+</button>
-    </div>
-    <div class="ctl hide-sm" role="group" aria-label="Layout">
-      <button id="single" class="on">Single</button>
-      <button id="spread">Spreads</button>
-    </div>
-  </div>
-  <div class="pages" id="pages" tabindex="-1"></div>
-</div>
-
-<script type="application/json" id="data">{"theses": [{"row": 6, "title": "The hand, its mechanism and vital endowments as evincing design", "author": "Charles Bell \u00b7 1852", "authorRaw": "Bell, Charles", "group": "Hybrid Hand", "year": "Hybrid Hand", "header": true, "drive": false, "parts": [{"key": "thesis/1852_Bell.Hand.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/The_hand%2C_its_mechanism_and_vital_endowments_as_evincing_design_%28IA_handitsmechanism00bell_1%29.pdf/page1-500px-The_hand%2C_its_mechanism_and_vital_endowments_as_evincing_design_%28IA_handitsmechanism00bell_1%29.pdf.jpg"}, {"row": 7, "title": "Foot-power loom weaving", "author": "Edward F. Worst \u00b7 1918", "authorRaw": "Worst, Edward F.", "group": "Hybrid Hand", "year": "Hybrid Hand", "header": false, "drive": false, "parts": [{"key": "thesis/1918_Worst.Foot-power.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Foot-power_loom_weaving_%28IA_footpowerloomwea01wors%29.pdf/page1-500px-Foot-power_loom_weaving_%28IA_footpowerloomwea01wors%29.pdf.jpg"}, {"row": 8, "title": "Pattern design", "author": "Lewis Foreman Day \u00b7 1903", "authorRaw": "Day, Lewis Foreman", "group": "Hand and Surface", "year": "Hand and Surface", "header": true, "drive": false, "parts": [{"key": "thesis/1903_Day.Pattern.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf/page9-500px-Pattern_design%3B_a_book_for_students_treating_in_a_practical_way_of_the_anatomy%2C_planning_%26_evolution_of_repeated_ornament_%28IA_patterndesignboo00daylrich%29.pdf.jpg"}, {"row": 9, "title": "Hand-loom weaving, plain & ornamental", "author": "Luther Hooper \u00b7 1920", "authorRaw": "Hooper, Luther", "group": "Hand and Surface", "year": "Hand and Surface", "header": false, "drive": false, "parts": [{"key": "thesis/1920_Hooper.Hand-loom.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Hand-loom_weaving%2C_plain_%26_ornamental_%28IA_handloomweavingp00hooprich%29.pdf/page1-500px-Hand-loom_weaving%2C_plain_%26_ornamental_%28IA_handloomweavingp00hooprich%29.pdf.jpg"}, {"row": 10, "title": "English embroidery", "author": "A. F. Kendrick \u00b7 1905", "authorRaw": "Kendrick, A. F.", "group": "Hand and Surface", "year": "Hand and Surface", "header": false, "drive": false, "parts": [{"key": "thesis/1905_Kendrick.Embroidery.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/English_embroidery_%28IA_englishembroider00kendiala%29.pdf/page1-500px-English_embroidery_%28IA_englishembroider00kendiala%29.pdf.jpg"}, {"row": 11, "title": "Writing & illuminating & lettering", "author": "Edward Johnston \u00b7 1906", "authorRaw": "Johnston, Edward", "group": "Hand and Print", "year": "Hand and Print", "header": true, "drive": false, "parts": [{"key": "thesis/1906_Johnston.Writing.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf/page1-500px-Writing_%26_illuminating_%26_lettering_%28IA_writingilluminat00johnrich%29.pdf.jpg"}, {"row": 12, "title": "Hand lettering", "author": "McClellan Chappell \u00b7 1912", "authorRaw": "Chappell, McClellan", "group": "Hand and Print", "year": "Hand and Print", "header": false, "drive": false, "parts": [{"key": "thesis/1912_Chappell.Hand.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Hand_lettering_%28IA_handlettering00chap%29.pdf/page5-500px-Hand_lettering_%28IA_handlettering00chap%29.pdf.jpg"}, {"row": 13, "title": "Printing", "author": "Charles Thomas Jacobi \u00b7 1919", "authorRaw": "Jacobi, Charles Thomas", "group": "Hand and Print", "year": "Hand and Print", "header": false, "drive": false, "parts": [{"key": "thesis/1919_Jacobi.Printing.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf/page1-500px-Printing_-_a_practical_treatise_on_the_art_of_typography_as_applied_more_particularly_to_the_printing_of_books_%28IA_printingpractica00jacorich%29.pdf.jpg"}, {"row": 14, "title": "Composition", "author": "Arthur W. Dow \u00b7 1913", "authorRaw": "Dow, Arthur W.", "group": "Hand and Space / Media", "year": "Hand and Space / Media", "header": true, "drive": false, "parts": [{"key": "thesis/1913_Dow.Composition.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf/page1-960px-Composition%3B_a_series_of_exercises_in_art_structure_for_the_use_of_students_and_teachers_%28IA_cu31924058780218%29.pdf.jpg"}, {"row": 15, "title": "The art of wood carving", "author": "George Alfred Rogers \u00b7 1867", "authorRaw": "Rogers, George Alfred", "group": "Hand and Space / Media", "year": "Hand and Space / Media", "header": false, "drive": false, "parts": [{"key": "thesis/1867_Rogers.Wood.pdf", "label": ""}], "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/The_art_of_wood_carving_-_practical_hints_to_amateurs_and_a_short_history_of_the_art_%28IA_artofwoodcarving00roge%29.pdf/page1-500px-The_art_of_wood_carving_-_practical_hints_to_amateurs_and_a_short_history_of_the_art_%28IA_artofwoodcarving00roge%29.pdf.jpg"}]}</script>
+<script type="application/json" id="data">{"projects": [{"id": "master-hands", "title": "Master hands", "theme": "Hybrid Hand", "blurb": "Gauging, machining and casting: the hand inside mass production.", "source": {"title": "Master Hands", "year": 1936, "ia": "MasterHa1936"}, "iterations": [{"n": "01", "title": "Gauging", "date": "30 Sep", "note": "Parts checked by hand and by eye against gauges: the measure every later stage has to meet.", "video": "media/master-hands/01.mp4", "len": "0:30", "hidden": false, "shots": [{"src": "media/master-hands/01-a.jpg", "t": 6.0}, {"src": "media/master-hands/01-b.jpg", "t": 15.0}, {"src": "media/master-hands/01-c.jpg", "t": 24.0}], "source": {"start": 86, "end": 116}}, {"n": "02", "title": "Machining", "date": "7 Oct", "note": "Lathes and grinders shape the part; the operator's hand stays on the wheel and the micrometer.", "video": "media/master-hands/02.mp4", "len": "0:34", "hidden": false, "shots": [{"src": "media/master-hands/02-a.jpg", "t": 6.8}, {"src": "media/master-hands/02-b.jpg", "t": 17.0}, {"src": "media/master-hands/02-c.jpg", "t": 27.2}], "source": {"start": 118, "end": 152}}, {"n": "03", "title": "Casting", "date": "14 Oct", "note": "Molten iron poured into sand moulds: the hottest, most physical step in the sequence.", "video": "media/master-hands/03.mp4", "len": "0:34", "hidden": false, "shots": [{"src": "media/master-hands/03-a.jpg", "t": 6.8}, {"src": "media/master-hands/03-b.jpg", "t": 17.0}, {"src": "media/master-hands/03-c.jpg", "t": 27.2}], "source": {"start": 170, "end": 204}}, {"n": "04", "title": "Running the line", "date": "21 Oct", "note": "Machines take over the repetition, and the hand moves to starting, feeding and watching.", "video": "media/master-hands/04.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/master-hands/04-a.jpg", "t": 7.2}, {"src": "media/master-hands/04-b.jpg", "t": 18.0}, {"src": "media/master-hands/04-c.jpg", "t": 28.8}], "source": {"start": 240, "end": 276}}]}, {"id": "drawing-to-film", "title": "From drawing to film", "theme": "Hand and Surface", "blurb": "A sketch becomes key drawings, inked cels and a finished cartoon.", "source": {"title": "Drawing Account", "year": 1941, "ia": "DrawingA1941"}, "iterations": [{"n": "01", "title": "Story sketch", "date": "2 Oct", "note": "The idea pitched as rough sketches on paper, passed between the client and the studio.", "video": "media/drawing-to-film/01.mp4", "len": "0:30", "hidden": false, "shots": [{"src": "media/drawing-to-film/01-a.jpg", "t": 6.0}, {"src": "media/drawing-to-film/01-b.jpg", "t": 15.0}, {"src": "media/drawing-to-film/01-c.jpg", "t": 24.0}], "source": {"start": 70, "end": 100}}, {"n": "02", "title": "Key drawings", "date": "9 Oct", "note": "Timing worked out on the exposure sheet, then each pose drawn on pegs over a light table.", "video": "media/drawing-to-film/02.mp4", "len": "0:32", "hidden": false, "shots": [{"src": "media/drawing-to-film/02-a.jpg", "t": 6.4}, {"src": "media/drawing-to-film/02-b.jpg", "t": 16.0}, {"src": "media/drawing-to-film/02-c.jpg", "t": 25.6}], "source": {"start": 372, "end": 404}}, {"n": "03", "title": "Ink and paint", "date": "16 Oct", "note": "Drawings traced onto cels in ink and filled with paint, desk after desk.", "video": "media/drawing-to-film/03.mp4", "len": "0:34", "hidden": false, "shots": [{"src": "media/drawing-to-film/03-a.jpg", "t": 6.8}, {"src": "media/drawing-to-film/03-b.jpg", "t": 17.0}, {"src": "media/drawing-to-film/03-c.jpg", "t": 27.2}], "source": {"start": 422, "end": 456}}, {"n": "04", "title": "On screen", "date": "23 Oct", "note": "Cels shot frame by frame under the camera: the finished cartoon.", "video": "media/drawing-to-film/04.mp4", "len": "0:30", "hidden": false, "shots": [{"src": "media/drawing-to-film/04-a.jpg", "t": 6.0}, {"src": "media/drawing-to-film/04-b.jpg", "t": 15.0}, {"src": "media/drawing-to-film/04-c.jpg", "t": 24.0}], "source": {"start": 500, "end": 530}}]}, {"id": "setting-type", "title": "Setting type", "theme": "Hand and Print", "blurb": "Hand composition, from the type case to a justified line.", "source": {"title": "Learning to Set Type", "year": 1959, "ia": "Learning1959"}, "iterations": [{"n": "01", "title": "The case", "date": "24 Sep", "note": "Where every letter lives: the cabinet, the case pulled out onto the stand, and the first reach into its compartments.", "video": "media/setting-type/01.mp4", "len": "0:32", "hidden": false, "shots": [{"src": "media/setting-type/01-a.jpg", "t": 6.4}, {"src": "media/setting-type/01-b.jpg", "t": 16.0}, {"src": "media/setting-type/01-c.jpg", "t": 25.6}], "source": {"start": 30, "end": 62}}, {"n": "02", "title": "Reading in reverse", "date": "1 Oct", "note": "Type is cast as a mirror image, so the compositor learns to read it upside down and from left to right.", "video": "media/setting-type/02.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/setting-type/02-a.jpg", "t": 7.2}, {"src": "media/setting-type/02-b.jpg", "t": 18.0}, {"src": "media/setting-type/02-c.jpg", "t": 28.8}], "source": {"start": 112, "end": 148}}, {"n": "03", "title": "Picking letters", "date": "8 Oct", "note": "Letters lifted one at a time and set nick-up in the composing stick. The hand finds each compartment without looking.", "video": "media/setting-type/03.mp4", "len": "0:38", "hidden": false, "shots": [{"src": "media/setting-type/03-a.jpg", "t": 7.6}, {"src": "media/setting-type/03-b.jpg", "t": 19.0}, {"src": "media/setting-type/03-c.jpg", "t": 30.4}], "source": {"start": 160, "end": 198}}, {"n": "04", "title": "Spacing the line", "date": "15 Oct", "note": "Spaces of different widths go between the words until the line is tight and even: justified by hand.", "video": "media/setting-type/04.mp4", "len": "0:38", "hidden": false, "shots": [{"src": "media/setting-type/04-a.jpg", "t": 7.6}, {"src": "media/setting-type/04-b.jpg", "t": 19.0}, {"src": "media/setting-type/04-c.jpg", "t": 30.4}], "source": {"start": 340, "end": 378}}]}, {"id": "copy-to-press", "title": "Copy to press", "theme": "Hand and Space / Media", "blurb": "Marked-up copy, machine composition, plates and the press run.", "source": {"title": "Printing", "year": 1947, "ia": "Printing1947"}, "iterations": [{"n": "01", "title": "Copy and proofs", "date": "7 Oct", "note": "Copy marked up by hand and checked against proofs before anything is set.", "video": "media/copy-to-press/01.mp4", "len": "0:32", "hidden": false, "shots": [{"src": "media/copy-to-press/01-a.jpg", "t": 6.4}, {"src": "media/copy-to-press/01-b.jpg", "t": 16.0}, {"src": "media/copy-to-press/01-c.jpg", "t": 25.6}], "source": {"start": 40, "end": 72}}, {"n": "02", "title": "Machine composition", "date": "14 Oct", "note": "Keyboard operators set the copy as metal lines, reading from the marked-up sheet.", "video": "media/copy-to-press/02.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/copy-to-press/02-a.jpg", "t": 7.2}, {"src": "media/copy-to-press/02-b.jpg", "t": 18.0}, {"src": "media/copy-to-press/02-c.jpg", "t": 28.8}], "source": {"start": 150, "end": 186}}, {"n": "03", "title": "Plates and lockup", "date": "21 Oct", "note": "Type and plates locked into forms and proofed again before they go to press.", "video": "media/copy-to-press/03.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/copy-to-press/03-a.jpg", "t": 7.2}, {"src": "media/copy-to-press/03-b.jpg", "t": 18.0}, {"src": "media/copy-to-press/03-c.jpg", "t": 28.8}], "source": {"start": 250, "end": 286}}, {"n": "04", "title": "On the press", "date": "28 Oct", "note": "Sheets run through the presses: the page leaves the shop as a printed object.", "video": "media/copy-to-press/04.mp4", "len": "0:36", "hidden": false, "shots": [{"src": "media/copy-to-press/04-a.jpg", "t": 7.2}, {"src": "media/copy-to-press/04-b.jpg", "t": 18.0}, {"src": "media/copy-to-press/04-c.jpg", "t": 28.8}], "source": {"start": 330, "end": 366}}]}]}</script>
 <script>
+const ADMIN = false;
 const DATA = JSON.parse(document.getElementById("data").textContent);
-const theses = DATA.theses;
-const IS_ADMIN = false;
-const APP_URL = "./";
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const call = (fn, ...args) => new Promise((ok, fail) =>
-  google.script.run.withSuccessHandler(ok).withFailureHandler(fail)[fn](...args));
+const THEMES = ["Hybrid Hand", "Hand and Surface", "Hand and Print", "Hand and Space / Media"];
+const app = document.getElementById("app"), live = document.getElementById("live");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const fmt = t => { const m = Math.floor(t / 60), s = t - m * 60; return m + ":" + (s < 10 ? "0" : "") + s.toFixed(1); };
+const say = msg => { live.textContent = ""; setTimeout(() => live.textContent = msg, 30); };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
-function prepare(t) {
-  t.search = [t.title, t.author, t.year, t.group].join(" ").toLowerCase();
-  // "2024 (SU) January" → heading "2024", note "SU January"
-  t.note = t.group.replace(t.year, "").replace(/[()]/g, "").replace(/\s+/g, " ").trim();
-  return t;
-}
-theses.forEach(prepare);
-let years = [];
-function recount() {
-  years = [...new Set(theses.map(t => t.year))].sort((a, b) => (b - a) || 0);
-  document.getElementById("stats").textContent = theses.length
-    ? `${theses.length} books · ${years.length} themes` : "No books yet";
-}
-recount();
+// Hidden iterations: guests never see them; in the admin view a checkbox flips them (kept in this tab only, like a demo save).
+const HID = new Set(JSON.parse(sessionStorage.getItem("research-hidden") || "null") ?? DATA.projects.flatMap(p => p.iterations.filter(i => i.hidden).map(i => p.id + "/" + i.n)));
+const visible = p => p.iterations.filter(i => ADMIN || !HID.has(p.id + "/" + i.n));
+const project = id => DATA.projects.find(p => p.id === id);
 
-// ---- grid ----
-let yearFilter = "";
-function renderYears() {
-  document.getElementById("years").innerHTML =
-    `<button class="${yearFilter ? "" : "on"}" data-year="">All</button>` +
-    years.map(y => `<button class="${yearFilter === y ? "on" : ""}" data-year="${y}">${y}</button>`).join("");
+// Frames captured on pause, per tab. Each: {id, p, n, t, src}
+let caps = [];
+try { caps = JSON.parse(sessionStorage.getItem("research-captures") || "[]"); } catch (e) { caps = []; }
+const saveCaps = () => { try { sessionStorage.setItem("research-captures", JSON.stringify(caps.slice(0, 30))); } catch (e) { /* storage full: keep in memory */ } };
+
+function route() {
+  const parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean).map(decodeURIComponent);
+  if (!parts.length || parts[0].startsWith("theme=")) return {view: "index", theme: (parts[0] || "").slice(6) || "All"};
+  const p = project(parts[0]);
+  if (!p) return {view: "index", theme: "All"};
+  const its = visible(p);
+  if (parts[1] === "compare") {
+    const a = its.find(i => i.n === parts[2]) || its[0], b = its.find(i => i.n === parts[3]) || its[its.length - 1];
+    return {view: "compare", p, a, b};
+  }
+  return {view: "file", p, it: its.find(i => i.n === parts[1]) || its[its.length - 1], t: parseFloat(parts[2]) || 0};
 }
-function cardHtml(t) {
-  const i = theses.indexOf(t);
-  return `<button class="card" data-i="${i}">
-    <div class="cover">
-      <div class="ph">${esc(t.title)}</div>
-      ${t.thumb ? `<img alt="" draggable="false" src="${esc(t.thumb)}">` : ""}
-      ${t.parts.length > 1 ? `<span class="parts">${t.parts.length} parts</span>` : ""}
+const link = (...a) => "#/" + a.map(encodeURIComponent).join("/");
+
+function render() {
+  const r = route();
+  scrollTo(0, 0);
+  if (r.view === "index") return renderIndex(r.theme);
+  if (r.view === "compare") return renderCompare(r);
+  renderFile(r);
+}
+
+function renderIndex(theme) {
+  document.title = "Research Archive · Future Design Workshop (demo)" + (ADMIN ? " · admin" : "");
+  const ps = DATA.projects.filter(p => theme === "All" || p.theme === theme);
+  const all = DATA.projects.map(visible), nIt = all.reduce((a, x) => a + x.length, 0);
+  app.innerHTML = `<main class="wrap">
+    <div class="head"><div>
+      <span class="tag">Research archive · demo${ADMIN ? " · admin" : ""}</span>
+      <h1>Process, in iterations</h1>
+      <p>Process videos and screenshots, kept in the order they were made. Each project reads left to right, from the first iteration to the latest.</p>
     </div>
-    <h3>${esc(t.title)}</h3>
-    <div class="meta">${esc(t.author)}</div>
-  </button>`;
-}
-function renderGrid() {
-  const words = document.getElementById("q").value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  let html = "";
-  for (const y of years) {
-    if (yearFilter && y !== yearFilter) continue;
-    const hits = theses.filter(t => t.year === y && words.every(w => t.search.includes(w)));
-    if (!hits.length) continue;
-    const notes = [...new Set(hits.map(t => t.note).filter(Boolean))].join(" / ");
-    html += `<section class="year"><h2 class="kicker">${y}${notes ? `<span class="sub">${esc(notes)}</span>` : ""}
-      <span class="count">${hits.length}</span></h2><div class="grid">${hits.map(cardHtml).join("")}</div></section>`;
-  }
-  document.getElementById("main").innerHTML = html || `<p class="empty">No thesis matches that search.</p>`;
-}
-document.getElementById("years").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  yearFilter = b.dataset.year; renderYears(); renderGrid();
-});
-document.getElementById("q").addEventListener("input", renderGrid);
-// Covers: show the image once it loads; with no image yet, keep the title tile.
-document.getElementById("main").addEventListener("load", e => {
-  if (e.target.tagName === "IMG" && e.target.parentElement.classList.contains("cover")) {
-    e.target.classList.add("ready"); e.target.parentElement.classList.add("has-img");
-  }
-}, true);
-document.getElementById("main").addEventListener("error", e => {
-  if (e.target.tagName === "IMG" && e.target.parentElement.classList.contains("cover")) e.target.remove();
-}, true);
-document.getElementById("main").addEventListener("click", e => {
-  const c = e.target.closest(".card"); if (c) openThesis(+c.dataset.i, 0, true);
-});
-// Covers can't be dragged out or saved from the context menu.
-document.addEventListener("contextmenu", e => { if (e.target.closest(".cover, .pages")) e.preventDefault(); });
-document.addEventListener("dragstart", e => { if (e.target.closest(".cover, .pages")) e.preventDefault(); });
-
-// ---- reader ----
-const WORKER = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
-// The worker is loaded as a same-origin blob, since browsers won't start a worker from another origin.
-const workerReady = fetch(WORKER).then(r => r.text()).then(src => {
-  pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([src], {type: "text/javascript"}));
-});
-const $ = id => document.getElementById(id);
-const R = {doc: null, task: null, sizes: [], zoom: 1, spread: false, token: 0, t: null, part: 0, rendered: new Map()};
-const pagesEl = $("pages");
-
-async function openThesis(i, part, push) {
-  const t = theses[i];
-  if (!t) return;
-  R.t = i; R.part = part;
-  $("rtitle").textContent = t.title;
-  $("rmeta").textContent = [t.author, t.group].filter(Boolean).join(" · ");
-  const pb = $("partbar");
-  pb.hidden = t.parts.length < 2;
-  pb.innerHTML = t.parts.map((p, j) => `<button data-j="${j}" class="${j === part ? "on" : ""}">${esc(p.label)}</button>`).join("");
-  $("reader").hidden = false;
-  document.body.style.overflow = "hidden";
-  if (push) google.script.history.push({i, part}, {t: t.row, p: part || ""});
-  await loadPdf(t.parts[part].key);
-}
-$("partbar").addEventListener("click", e => {
-  const b = e.target.closest("button"); if (b) openThesis(R.t, +b.dataset.j, true);
-});
-
-function closeReader(push) {
-  R.token++;
-  if (R.task) R.task.destroy();
-  R.task = R.doc = null;
-  R.rendered.clear();
-  pagesEl.innerHTML = "";
-  $("reader").hidden = true;
-  document.body.style.overflow = "";
-  if (push) google.script.history.push(null, {});
-}
-$("close").onclick = () => closeReader(true);
-
-function message(html, bad) {
-  pagesEl.classList.add("empty-state");
-  pagesEl.innerHTML = `<div class="msg${bad ? " bad" : ""}">${html}</div>`;
-}
-
-async function loadPdf(key) {
-  const token = ++R.token;
-  if (R.task) R.task.destroy();
-  R.task = R.doc = null;
-  R.rendered.clear();
-  $("pcount").textContent = "–"; $("pnum").value = "";
-  message(`Opening…<div class="bar"><i id="lbar"></i></div>`);
-  try {
-    const [url] = await Promise.all([call("getPdfUrl", key), workerReady]);
-    if (token !== R.token) return;
-    // Range requests: only the bytes for the pages on screen are fetched.
-    R.task = pdfjsLib.getDocument({url, rangeChunkSize: 1 << 20, disableAutoFetch: true, disableStream: true,
-                                   isEvalSupported: false});
-    R.task.onProgress = p => { const b = $("lbar"); if (b && p.total) b.style.width = Math.min(100, p.loaded / p.total * 100) + "%"; };
-    const doc = await R.task.promise;
-    if (token !== R.token) return;
-    R.doc = doc;
-    const first = (await doc.getPage(1)).getViewport({scale: 1});
-    R.sizes = Array.from({length: doc.numPages}, () => ({w: first.width, h: first.height}));
-    R.sizes[0].known = true;
-    $("pcount").textContent = doc.numPages;
-    layout(1);
-  } catch (err) {
-    if (token !== R.token) return;
-    message("This thesis could not be opened.<br><br>" + esc(err && err.message || err), true);
-  }
-}
-
-// Page width in CSS pixels at the current zoom: fit the reading area, then scale.
-function pageWidth(n) {
-  const avail = pagesEl.clientWidth - 32;
-  const s = R.sizes[n - 1];
-  const across = R.spread ? 2 : 1;
-  // At zoom 1 the whole page (or spread) fits on screen.
-  const fit = Math.min(avail / across, (pagesEl.clientHeight - 48) * s.w / s.h, 1400);
-  return Math.max(120, fit * R.zoom);
-}
-
-/** Rows of page numbers: [1], [2,3], [4,5] … in spread mode (page 1 is the cover). */
-function rows() {
-  const n = R.doc.numPages, out = [];
-  if (!R.spread) { for (let i = 1; i <= n; i++) out.push([i]); return out; }
-  out.push([1]);
-  for (let i = 2; i <= n; i += 2) out.push(i + 1 <= n ? [i, i + 1] : [i]);
-  return out;
-}
-
-let observer = null;
-function layout(goTo) {
-  if (!R.doc) return;
-  pagesEl.classList.remove("empty-state");
-  R.rendered.clear();
-  if (observer) observer.disconnect();
-  pagesEl.innerHTML = rows().map(r => `<div class="row">${r.map(n => {
-    const w = pageWidth(n), s = R.sizes[n - 1];
-    return `<div class="page" data-n="${n}" style="width:${w}px;height:${w * s.h / s.w}px"><span class="n">${n}</span></div>`;
-  }).join("")}</div>`).join("");
-  observer = new IntersectionObserver(entries => entries.forEach(e => {
-    const n = +e.target.dataset.n;
-    if (e.isIntersecting) draw(n, e.target);
-    else if (R.rendered.has(n)) { e.target.querySelector("canvas")?.remove(); R.rendered.delete(n); }
-  }), {root: pagesEl, rootMargin: "150% 0px"});
-  pagesEl.querySelectorAll(".page").forEach(p => observer.observe(p));
-  if (goTo) scrollToPage(goTo, true);
-  updatePageNum();
-}
-
-async function draw(n, el) {
-  if (R.rendered.has(n)) return;
-  const token = R.token, doc = R.doc;
-  R.rendered.set(n, true);
-  try {
-    const page = await doc.getPage(n);
-    if (token !== R.token || !R.rendered.has(n)) return;
-    const base = page.getViewport({scale: 1});
-    const s = R.sizes[n - 1];
-    if (!s.known || Math.abs(s.w - base.width) > 1 || Math.abs(s.h - base.height) > 1) {
-      // Pages can differ in size; correct this one's box before drawing it.
-      Object.assign(s, {w: base.width, h: base.height, known: true});
-      const w = pageWidth(n);
-      el.style.width = w + "px"; el.style.height = (w * s.h / s.w) + "px";
-    }
-    const cssW = parseFloat(el.style.width);
-    const scale = Math.min(cssW * (window.devicePixelRatio || 1), 4096) / base.width;
-    const vp = page.getViewport({scale});
-    const canvas = document.createElement("canvas");
-    canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
-    await page.render({canvasContext: canvas.getContext("2d", {alpha: false}), viewport: vp}).promise;
-    if (token !== R.token || !R.rendered.has(n) || !el.isConnected) return;
-    el.querySelector("canvas")?.remove();
-    el.prepend(canvas);
-  } catch (err) {
-    R.rendered.delete(n);
-  }
-}
-
-function currentPage() {
-  const mid = pagesEl.getBoundingClientRect().top + pagesEl.clientHeight / 3;
-  let best = 1;
-  for (const p of pagesEl.querySelectorAll(".page")) {
-    if (p.getBoundingClientRect().top <= mid) best = +p.dataset.n; else break;
-  }
-  return best;
-}
-function updatePageNum() {
-  if (!R.doc) return;
-  const n = currentPage();
-  if (document.activeElement !== $("pnum")) $("pnum").value = n;
-  $("prev").disabled = n <= 1;
-  $("next").disabled = n >= R.doc.numPages;
-}
-function scrollToPage(n, instant) {
-  const el = pagesEl.querySelector(`.page[data-n="${Math.max(1, Math.min(n, R.doc.numPages))}"]`);
-  if (el) pagesEl.scrollTo({top: el.parentElement.offsetTop - 24, behavior: instant ? "auto" : "smooth"});
-}
-function step(dir) {
-  if (!R.doc) return;
-  const n = currentPage();
-  const row = rows().findIndex(r => r.includes(n));
-  const target = rows()[row + dir];
-  if (target) scrollToPage(target[0]);
-}
-pagesEl.addEventListener("scroll", () => requestAnimationFrame(updatePageNum), {passive: true});
-$("prev").onclick = () => step(-1);
-$("next").onclick = () => step(1);
-$("pnum").addEventListener("change", e => { const n = parseInt(e.target.value, 10); if (n) scrollToPage(n); });
-
-function setZoom(z) {
-  if (!R.doc) return;
-  const keep = currentPage();
-  R.zoom = Math.max(.4, Math.min(4, z));
-  layout(keep);
-}
-$("zin").onclick = () => setZoom(R.zoom * 1.25);
-$("zout").onclick = () => setZoom(R.zoom / 1.25);
-$("zfit").onclick = () => setZoom(1);
-function setSpread(on) {
-  R.spread = on;
-  $("single").classList.toggle("on", !on); $("spread").classList.toggle("on", on);
-  if (R.doc) layout(currentPage());
-}
-$("single").onclick = () => setSpread(false);
-$("spread").onclick = () => setSpread(true);
-let resizeTimer;
-window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => R.doc && layout(currentPage()), 200); });
-
-document.addEventListener("keydown", e => {
-  // No saving or printing from the viewer.
-  if ((e.metaKey || e.ctrlKey) && /^[sp]$/i.test(e.key)) { e.preventDefault(); return; }
-  if ($("reader").hidden || e.target.tagName === "INPUT") return;
-  if (e.key === "Escape") closeReader(true);
-  else if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); step(1); }
-  else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); step(-1); }
-  else if (e.key === "+" || e.key === "=") setZoom(R.zoom * 1.25);
-  else if (e.key === "-") setZoom(R.zoom / 1.25);
-});
-
-// ---- upload (admins) ----
-const fmtSize = b => b >= 1e9 ? (b / 1e9).toFixed(1) + " GB" : b >= 1e6 ? Math.round(b / 1e6) + " MB" : Math.max(1, Math.round(b / 1e3)) + " KB";
-const up = {files: [], busy: false, cancelled: false, xhrs: new Set(), plan: null, cover: {page: 1, pages: 0, blob: null, doc: null}};
-const U = DATA.upload || {groups: [], rows: []};
-
-if (IS_ADMIN) {
-  const b = document.createElement("button");
-  b.className = "add"; b.textContent = "Add a thesis";
-  b.onclick = () => openUpload(true);
-  $("adminbar").append(b);
-}
-
-function goHome(push) {
-  if (up.busy) return;
-  $("tools").hidden = false;
-  if (push) google.script.history.push(null, {});
-  renderGrid();
-  window.scrollTo(0, 0);
-}
-
-function rowOptions() {
-  const byGroup = new Map();
-  U.rows.forEach(r => { if (!byGroup.has(r.group)) byGroup.set(r.group, []); byGroup.get(r.group).push(r); });
-  return `<option value="">Choose a row…</option>` + [...byGroup].map(([g, rows]) =>
-    `<optgroup label="${esc(g || "No year")}">${rows.map(r =>
-      `<option value="${r.row}">${r.drive ? "Drive · " : ""}${esc(r.author)}${r.title ? " — " + esc(r.title.slice(0, 70)) : ""}</option>`).join("")}</optgroup>`).join("");
-}
-
-function openUpload(push) {
-  if (!IS_ADMIN) return;
-  if (!$("reader").hidden) closeReader(false);
-  if (push) google.script.history.push({upload: 1}, {upload: 1});
-  $("tools").hidden = true;
-  up.files = []; up.cover = {page: 1, pages: 0, blob: null, doc: null};
-  $("main").innerHTML = `<div class="upload">
-    <button class="back kicker" id="u-back">← All theses</button>
-    <h2 class="title">Add a thesis</h2>
-    <div class="uform" id="uform">
-      <div>
-        <div class="modes">
-          <label><input type="radio" name="u-mode" value="row" ${U.rows.length ? "checked" : "disabled"}> Fill a row that has no PDF yet</label>
-          <label><input type="radio" name="u-mode" value="new" ${U.rows.length ? "" : "checked"}> Add a new row</label>
-        </div>
-        <label class="field" id="u-rowf"><span class="kicker">Inventory row</span>
-          <select id="u-row">${rowOptions()}</select>
-          <div class="hint">Rows with an author but no PDF in S3: “Drive ·” rows still link to Google Drive (download the PDF there and upload it here),
-            plus the “Link missing” rows and next year’s placeholders. Uploading replaces the row’s Drive link.</div></label>
-        <div id="u-newf">
-          <label class="field"><span class="kicker">Year group</span>
-            <select id="u-group">${U.groups.slice().reverse().map(g => `<option>${esc(g)}</option>`).join("")}<option value="__new">New group…</option></select></label>
-          <label class="field" id="u-newgroupf" hidden><span class="kicker">New group</span>
-            <input type="text" id="u-newgroup" placeholder="1920–1929">
-            <div class="hint">Starts with the year. It’s added at the bottom of the inventory.</div></label>
-        </div>
-        <label class="field"><span class="kicker">Title</span><textarea id="u-title" rows="2"></textarea></label>
-        <label class="field"><span class="kicker">Author</span><input type="text" id="u-author" placeholder="Last, First">
-          <div class="hint">“Last, First”, like the rest of the inventory.</div></label>
+    <dl class="stats"><dt>Projects</dt><dd>${DATA.projects.length}</dd><dt>Iterations</dt><dd>${nIt}</dd><dt>Videos</dt><dd>${nIt}</dd><dt>Screenshots</dt><dd>${nIt * 3}</dd></dl></div>
+    ${ADMIN ? `<p class="admin-note" style="margin-top:20px"><b>Admin view.</b> Hidden iterations show here with a dashed mark; open a project to hide or show one. <button class="pill" type="button" data-upload>+ Add an iteration</button></p>` : ""}
+    <div class="filters" role="group" aria-label="Filter by theme">
+      ${["All", ...THEMES].map(t => `<a class="pill" href="${t === "All" ? "#/" : "#/theme=" + encodeURIComponent(t)}" aria-pressed="${t === theme}">${esc(t)}</a>`).join("")}
+    </div>
+    ${ps.map(p => { const its = visible(p), last = its[its.length - 1]; return `<section class="project" aria-labelledby="h-${p.id}">
+      <div class="about">
+        <span class="meta" style="font-weight:600">${esc(p.theme)}</span>
+        <h2 id="h-${p.id}">${esc(p.title)}</h2>
+        <p>${esc(p.blurb)}</p>
+        <span class="meta">From ${esc(p.source.title)} (${p.source.year}) · ${esc(its[0].date)} – ${esc(last.date)} 2019</span>
+        <a class="pill on" style="font-weight:600" href="${link(p.id, last.n)}">Open latest · ${esc(last.title)}</a>
       </div>
-      <div>
-        <label class="drop" id="u-drop"><input type="file" id="u-files" accept="application/pdf,.pdf" multiple>
-          <div><b>Drop the PDF here</b> or click to choose.<br>A thesis in several books can take up to 6 PDFs, in reading order.</div></label>
-        <div id="u-list"></div>
-        <div class="coverpick" id="u-coverf" hidden>
-          <div class="cover" id="u-cover"></div>
-          <div>
-            <span class="kicker">Cover</span>
-            <div class="ctl" style="margin-top:8px">
-              <button id="u-cprev" aria-label="Previous page">‹</button>
-              <span class="num">page <input id="u-cpage" inputmode="numeric"> of <span id="u-cpages">–</span></span>
-              <button id="u-cnext" aria-label="Next page">›</button>
-            </div>
-            <p>The grid shows this page of the first PDF. Pick another if page 1 is blank.</p>
-          </div>
-        </div>
-        <div class="dest" id="u-dest"></div>
-        <div class="go">
-          <button class="primary" id="u-go" disabled>Upload</button>
-          <button class="secondary" id="u-cancel" hidden>Cancel</button>
-        </div>
-        <div class="bar" id="u-bar" hidden><i></i></div>
-        <div class="ustatus" id="u-status"></div>
-      </div>
-    </div></div>`;
-
-  $("u-back").onclick = () => goHome(true);
-  document.querySelectorAll("input[name=u-mode]").forEach(r => r.onchange = refreshUpload);
-  $("u-row").onchange = () => {
-    const r = U.rows.find(x => String(x.row) === $("u-row").value);
-    if (r) { $("u-title").value = r.title; $("u-author").value = r.author; }
-    refreshUpload();
-  };
-  $("u-group").onchange = refreshUpload;
-  ["u-newgroup", "u-title", "u-author"].forEach(id => $(id).oninput = refreshUpload);
-  $("u-files").onchange = e => { addFiles(e.target.files); e.target.value = ""; };
-  const drop = $("u-drop");
-  drop.ondragover = e => { e.preventDefault(); drop.classList.add("over"); };
-  drop.ondragleave = () => drop.classList.remove("over");
-  drop.ondrop = e => { e.preventDefault(); drop.classList.remove("over"); addFiles(e.dataTransfer.files); };
-  $("u-cprev").onclick = () => showCover(up.cover.page - 1);
-  $("u-cnext").onclick = () => showCover(up.cover.page + 1);
-  $("u-cpage").onchange = e => showCover(parseInt(e.target.value, 10) || 1);
-  $("u-go").onclick = runUpload;
-  $("u-cancel").onclick = cancelUpload;
-  refreshUpload();
-  window.scrollTo(0, 0);
+      <ol class="strip" aria-label="${esc(p.title)}: iterations, oldest first">
+        ${its.map((i, k) => `<li>
+          <div class="line"><span class="num${k === its.length - 1 ? " latest" : ""}">${i.n}</span><i></i><span class="meta" style="font-size:12px">${esc(i.date)}</span></div>
+          <a class="frame" href="${link(p.id, i.n)}" aria-label="Open iteration ${i.n}: ${esc(i.title)}">
+            <img src="${esc(i.shots[1].src)}" alt="" loading="lazy">
+            <span class="badges"><span>▶ ${esc(i.len)}</span><span>3 screenshots</span></span></a>
+          <a class="t" href="${link(p.id, i.n)}">${esc(i.title)}</a>
+          ${HID.has(p.id + "/" + i.n) ? `<span class="hidden-mark">Hidden from viewers</span>` : ""}
+        </li>`).join("")}
+      </ol></section>`; }).join("") || `<p class="empty" style="margin-top:24px">No projects in this theme yet.</p>`}
+    <p class="foot">Footage: public-domain films from the Prelinger Archives, cut into stages. Iteration dates are invented for the demo. <a href="../credits.html">Credits</a></p>
+  </main>`;
 }
 
-function uploadSpec() {
-  const mode = document.querySelector("input[name=u-mode]:checked")?.value;
-  const group = $("u-group").value === "__new" ? $("u-newgroup").value.trim() : $("u-group").value;
-  return {
-    row: mode === "row" ? +$("u-row").value || 0 : 0,
-    group: mode === "row" ? (U.rows.find(r => String(r.row) === $("u-row").value) || {}).group || "" : group,
-    title: $("u-title").value.trim(), author: $("u-author").value.trim(),
-    files: up.files.map(f => ({name: f.name, size: f.size}))
-  };
-}
+function renderFile({p, it, t}) {
+  document.title = `${p.title} · ${it.n} ${it.title} · Research Archive (demo)`;
+  const its = visible(p);
+  app.innerHTML = `<div class="filehead">
+      <a class="pill" href="#/">← All projects</a>
+      <h1>${esc(p.title)}</h1>
+      <span class="meta" style="font-size:14px">${esc(p.theme)} · ${its.length} iterations · from ${esc(p.source.title)} (${p.source.year})</span>
+      <span class="acts"><a class="pill" href="${link(p.id, "compare", its[0].n, it.n)}">Compare iterations</a></span>
+    </div>
+    <div class="cols">
+      <nav class="rail" aria-label="Iterations, oldest first">
+        <p class="label">Iterations, oldest first</p>
+        ${its.map(i => `<div>
+          <a class="it" href="${link(p.id, i.n)}"${i === it ? ` aria-current="step"` : ""}>
+            <img src="${esc(i.shots[1].src)}" alt="">
+            <span><b>${i.n} · ${esc(i.date)}</b><span>${esc(i.title)}</span></span></a>
+          ${ADMIN ? `<label class="vis"><input type="checkbox" data-vis="${p.id}/${i.n}" ${HID.has(p.id + "/" + i.n) ? "" : "checked"}> Visible to viewers</label>` : ""}
+        </div>`).join("")}
+        ${ADMIN ? `<button class="pill" type="button" data-upload style="margin-top:6px">+ Add an iteration</button>` : ""}
+      </nav>
+      <section class="stage" aria-labelledby="it-title">
+        <div class="player">
+          <video id="v" controls playsinline preload="metadata" poster="${esc(it.shots[0].src)}" src="${esc(it.video)}" aria-label="Process video, iteration ${it.n}: ${esc(it.title)}"></video>
+          <span class="flash" id="flash" aria-hidden="true"></span>
+        </div>
+        <p class="hint">Pause the video to capture the frame on screen into the gallery.</p>
+        <div class="ithead">
+          <span class="tag">Iteration ${it.n}</span>
+          <h2 id="it-title">${esc(it.title)}</h2>
+          <span class="meta" style="font-size:14px">${esc(it.date)} 2019 · video ${esc(it.len)}</span>
+        </div>
+        <p class="note">${esc(it.note)}</p>
+        <div><p class="label">Screenshots in this iteration</p>
+          <ul class="shots">${it.shots.map((s, k) => `<li><button type="button" data-zoom="${k}" aria-label="Enlarge screenshot ${k + 1}, ${["first", "middle", "last"][k]} frame at ${fmt(s.t)}">
+            <img src="${esc(s.src)}" alt="${esc(it.title)}, ${["first", "middle", "last"][k]} frame"></button>
+            <span>${["First", "Middle", "Last"][k]} · ${fmt(s.t)}</span></li>`).join("")}</ul>
+        </div>
+      </section>
+      <aside class="caps" aria-labelledby="caps-h">
+        <h2 id="caps-h">Captured frames <span class="num" id="capn">0</span></h2>
+        <p>Every pause adds the frame on screen here. Captures stay while you move between iterations, until this tab closes.</p>
+        <ol id="caplist"></ol>
+        <button class="pill dark" type="button" id="saveall">Save all as images</button>
+      </aside>
+    </div>`;
 
-function refreshUpload() {
-  if (!$("uform")) return;
-  const mode = document.querySelector("input[name=u-mode]:checked")?.value;
-  $("u-rowf").hidden = mode !== "row";
-  $("u-newf").hidden = mode !== "new";
-  $("u-newgroupf").hidden = $("u-group").value !== "__new";
-  const s = uploadSpec();
-  const year = (s.group.match(/\b(19|20)\d\d\b/) || [])[0];
-  $("u-list").innerHTML = up.files.map((f, i) => `<div class="file">
-    <div class="name">${esc(f.name)}</div>
-    <div class="sub">${fmtSize(f.size)}${up.files.length > 1 ? " · " + (i ? "Book " + (i + 1) : "Book 1, linked from the title") : ""}</div>
-    <div class="btns">${i ? `<button data-up="${i}" title="Move up">↑</button>` : ""}<button data-rm="${i}" title="Remove">✕</button></div>
-  </div>`).join("");
-  $("u-list").querySelectorAll("button").forEach(b => b.onclick = () => {
-    if (up.busy) return;
-    if (b.dataset.rm) up.files.splice(+b.dataset.rm, 1);
-    else { const i = +b.dataset.up; [up.files[i - 1], up.files[i]] = [up.files[i], up.files[i - 1]]; }
-    loadCover(); refreshUpload();
+  const v = document.getElementById("v"), flash = document.getElementById("flash");
+  if (t) v.addEventListener("loadedmetadata", () => { v.currentTime = Math.min(t, v.duration - 0.05); }, {once: true});
+  v.addEventListener("pause", () => {
+    if (v.ended || v.seeking || v.readyState < 2) return;
+    capture(p, it, v, flash);
   });
-  const slug = s.author.replace(/^([^,]+),\s*(.+)$/, "$2 $1").replace(/[^A-Za-z0-9]+/g, "-").replace(/^-|-$/g, "");
-  $("u-dest").innerHTML = year && slug && up.files.length
-    ? `Saved as ${up.files.map((f, i) => `<code>thesis/${year}_${esc(slug)}${up.files.length > 1 ? "_" + (i + 1) : ""}.pdf</code>`).join(", ")}`
-      + (s.row ? `, linked from row ${s.row}.` : ` in a new row under <b>${esc(s.group)}</b>.`)
-    : s.group && !year ? `<span style="color:var(--accent)">The group needs a year, e.g. “1920–1929”.</span>` : "";
-  $("u-go").disabled = up.busy || !(year && s.title && s.author && up.files.length && (mode === "new" || s.row));
+  app.querySelectorAll("[data-zoom]").forEach(b => b.onclick = () => zoom(it.shots[+b.dataset.zoom].src, `${it.n} · ${it.title} · ${fmt(it.shots[+b.dataset.zoom].t)}`));
+  document.getElementById("saveall").onclick = () => {
+    const mine = caps.filter(c => c.p === p.id);
+    if (!mine.length) return say("No captured frames to save yet.");
+    mine.forEach((c, k) => setTimeout(() => download(c), k * 350));
+  };
+  drawCaps(p);
 }
 
-function addFiles(list) {
-  if (up.busy) return;
-  const pdfs = [...list].filter(f => /\.pdf$/i.test(f.name) || f.type === "application/pdf");
-  if (pdfs.length < list.length) setStatus("Only PDFs can be added.", "bad"); else setStatus("");
-  const before = up.files[0];
-  up.files = up.files.concat(pdfs).slice(0, 6);
-  if (up.files[0] !== before) loadCover();
-  refreshUpload();
+function capture(p, it, v, flash) {
+  const t = v.currentTime;
+  if (caps.some(c => c.p === p.id && c.n === it.n && Math.abs(c.t - t) < 0.15)) return;
+  const c = document.createElement("canvas");
+  c.width = v.videoWidth || 640; c.height = v.videoHeight || 480;
+  let src;
+  try { c.getContext("2d").drawImage(v, 0, 0, c.width, c.height); src = c.toDataURL("image/jpeg", 0.86); }
+  catch (e) { return say("This video's frames can't be captured in this browser."); }
+  caps.unshift({id: Date.now().toString(36), p: p.id, n: it.n, title: it.title, t, src});
+  saveCaps();
+  flash.textContent = "Paused · frame captured at " + fmt(t);
+  flash.classList.add("on"); clearTimeout(flash._t); flash._t = setTimeout(() => flash.classList.remove("on"), 1600);
+  say("Frame captured at " + fmt(t) + ".");
+  drawCaps(p, true);
 }
 
-// The cover is rendered here from the local file and uploaded as the grid image.
-async function loadCover() {
-  const f = up.files[0];
-  if (up.cover.doc) { up.cover.doc.destroy(); }
-  up.cover = {page: 1, pages: 0, blob: null, doc: null, url: null};
-  $("u-coverf").hidden = !f;
-  if (!f) return;
-  $("u-cover").innerHTML = `<div class="ph">Reading…</div>`;
-  try {
-    await workerReady;
-    const task = pdfjsLib.getDocument({url: URL.createObjectURL(f), isEvalSupported: false});
-    const doc = await task.promise;
-    if (up.files[0] !== f) { doc.destroy(); return; }
-    up.cover.doc = doc; up.cover.pages = doc.numPages;
-    $("u-cpages").textContent = doc.numPages;
-    await showCover(1);
-  } catch (err) {
-    $("u-cover").innerHTML = `<div class="ph">Can’t read this PDF</div>`;
-    setStatus("That file doesn’t open as a PDF: " + (err.message || err), "bad");
-  }
-}
-
-async function showCover(n) {
-  const c = up.cover, doc = c.doc;
-  if (!doc) return;
-  n = Math.max(1, Math.min(n, c.pages));
-  c.page = n; $("u-cpage").value = n;
-  const page = await doc.getPage(n);
-  const base = page.getViewport({scale: 1});
-  const vp = page.getViewport({scale: Math.min(900 / base.width, 1400 / base.height)});
-  const canvas = document.createElement("canvas");
-  canvas.width = Math.floor(vp.width); canvas.height = Math.floor(vp.height);
-  const ctx = canvas.getContext("2d", {alpha: false});
-  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height);
-  await page.render({canvasContext: ctx, viewport: vp}).promise;
-  if (c !== up.cover || c.page !== n) return;
-  c.blob = await new Promise(ok => canvas.toBlob(ok, "image/jpeg", 0.8));
-  const img = new Image(); img.className = "ready"; img.draggable = false; img.alt = "";
-  img.src = URL.createObjectURL(c.blob);
-  $("u-cover").replaceChildren(img);
-}
-
-function setStatus(text, cls = "") {
-  const el = $("u-status");
-  if (el) { el.textContent = text; el.className = "ustatus " + cls; }
-}
-
-function putPart(url, body, onProgress) {
-  return new Promise((ok, fail) => {
-    const x = new XMLHttpRequest();
-    up.xhrs.add(x);
-    x.open("PUT", url);
-    x.upload.onprogress = e => onProgress(e.loaded);
-    x.onload = () => {
-      up.xhrs.delete(x);
-      const etag = x.getResponseHeader("ETag");
-      if (x.status !== 200) return fail(new Error(`S3 refused a part (${x.status})`));
-      if (!etag) return fail(new Error("S3 accepted the part but the browser can't read its ETag. The bucket's CORS rule must expose ETag."));
-      ok(etag);
-    };
-    x.onerror = () => { up.xhrs.delete(x); fail(new Error("Network error, or the bucket's CORS rule doesn't allow uploads from this page.")); };
-    x.onabort = () => { up.xhrs.delete(x); fail(new Error("cancelled")); };
-    x.send(body);
+function drawCaps(p, fresh) {
+  const list = document.getElementById("caplist"); if (!list) return;
+  const mine = caps.filter(c => c.p === p.id);
+  document.getElementById("capn").textContent = mine.length;
+  list.innerHTML = mine.length ? mine.map((c, k) => `<li><figure class="cap${fresh && k === 0 ? " fresh" : ""}">
+      <button class="jump" type="button" data-jump="${c.id}" aria-label="Go to iteration ${c.n} at ${fmt(c.t)}"><img src="${c.src}" alt="Captured frame, iteration ${c.n}, ${esc(c.title)}, at ${fmt(c.t)}"></button>
+      <figcaption>${c.n} · ${fmt(c.t)}<span>
+        <button class="pill" type="button" data-save="${c.id}">Save</button>
+        <button class="pill" type="button" data-del="${c.id}" aria-label="Remove capture ${c.n} at ${fmt(c.t)}">Remove</button></span></figcaption>
+    </figure></li>`).join("") : `<li class="empty">Nothing captured yet. Press play, then pause wherever you want to keep the frame.</li>`;
+  list.querySelectorAll("[data-save]").forEach(b => b.onclick = () => download(caps.find(c => c.id === b.dataset.save)));
+  list.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { caps = caps.filter(c => c.id !== b.dataset.del); saveCaps(); drawCaps(p); say("Capture removed."); });
+  list.querySelectorAll("[data-jump]").forEach(b => b.onclick = () => {
+    const c = caps.find(x => x.id === b.dataset.jump), v = document.getElementById("v");
+    if (route().it.n === c.n && v) { v.currentTime = c.t; v.focus(); } else location.hash = link(c.p, c.n, c.t.toFixed(2));
   });
 }
 
-async function runUpload() {
-  const spec = uploadSpec(), files = up.files.slice();
-  up.busy = true; up.cancelled = false; up.plan = null;
-  document.querySelectorAll("#uform input, #uform select, #uform textarea").forEach(el => el.disabled = true);
-  $("u-cancel").hidden = false; $("u-bar").hidden = false;
-  refreshUpload();
-  setStatus("Starting…");
-  try {
-    up.plan = await call("startThesisUpload", spec);
-    const total = files.reduce((t, f) => t + f.size, 0);
-    const sent = new Map(), tasks = [];
-    up.plan.uploads.forEach((u, i) => { u.parts = []; u.urls.forEach((url, j) => tasks.push({u, file: files[i], n: j + 1, url})); });
-    const started = Date.now();
-    const report = () => {
-      const bytes = [...sent.values()].reduce((a, b) => a + b, 0);
-      const rate = bytes / Math.max((Date.now() - started) / 1000, 1);
-      $("u-bar").firstElementChild.style.width = (100 * bytes / total).toFixed(1) + "%";
-      const left = rate > 0 ? Math.round((total - bytes) / rate / 60) : 0;
-      setStatus(`${fmtSize(bytes)} of ${fmtSize(total)} · ${(rate / 1e6).toFixed(1)} MB/s${bytes < total && left ? ` · about ${left} min left` : ""}`);
-    };
-    // Four parts in flight at a time; each part retries three times.
-    let next = 0;
-    const worker = async () => {
-      while (next < tasks.length && !up.cancelled) {
-        const t = tasks[next++];
-        const body = t.file.slice((t.n - 1) * t.u.partSize, t.n * t.u.partSize);
-        const id = t.u.key + "#" + t.n;
-        for (let attempt = 1; ; attempt++) {
-          try {
-            const etag = await putPart(t.url, body, loaded => { sent.set(id, loaded); report(); });
-            sent.set(id, body.size); report();
-            t.u.parts.push({n: t.n, etag});
-            break;
-          } catch (err) {
-            if (up.cancelled || attempt >= 3) throw err;
-            sent.set(id, 0);
-            await new Promise(r => setTimeout(r, 1500 * attempt));
-          }
-        }
-      }
-    };
-    await Promise.all([1, 2, 3, 4].map(worker));
-    if (up.cancelled) throw new Error("cancelled");
-    if (up.cover.blob) {
-      setStatus("Saving the cover…");
-      await fetch(up.plan.thumbUrl, {method: "PUT", body: up.cover.blob, headers: {"Content-Type": "image/jpeg"}}).catch(() => {});
-    }
-    setStatus("Finishing and adding it to the inventory…");
-    const t = await call("finishThesisUpload", {spec,
-      uploads: up.plan.uploads.map(u => ({key: u.key, uploadId: u.uploadId, parts: u.parts}))});
-    up.busy = false; up.plan = null;
-    // Show it right away: add to the grid, and take its row off the "no PDF yet" list.
-    // A new row shifts the rows below it down by one.
-    if (!spec.row) { theses.forEach(x => { if (x.row >= t.row) x.row++; }); U.rows.forEach(r => { if (r.row >= t.row) r.row++; }); }
-    theses.push(prepare(t));
-    theses.sort((a, b) => a.row - b.row);
-    U.rows = U.rows.filter(r => r.row !== t.row);
-    if (!spec.row && !U.groups.includes(t.group)) U.groups.push(t.group);
-    recount(); renderYears();
-    $("u-cancel").hidden = true;
-    const i = theses.indexOf(t);
-    $("u-status").className = "ustatus ok";
-    $("u-status").innerHTML = `Uploaded and linked from row ${t.row} of the inventory. <a href="#" id="u-open">Open it</a> · <a href="#" id="u-again">Add another</a>`;
-    $("u-open").onclick = e => { e.preventDefault(); goHome(false); openThesis(i, 0, true); };
-    $("u-again").onclick = e => { e.preventDefault(); openUpload(false); };
-  } catch (err) {
-    const cancelled = up.cancelled || /cancelled/.test(err.message || "");
-    if (up.plan) call("abortThesisUpload", up.plan.uploads.map(u => ({key: u.key, uploadId: u.uploadId}))).catch(() => {});
-    up.busy = false; up.plan = null;
-    if (!$("uform")) return;
-    document.querySelectorAll("#uform input, #uform select, #uform textarea").forEach(el => el.disabled = false);
-    $("u-cancel").hidden = true;
-    refreshUpload();
-    setStatus(cancelled ? "Upload cancelled. Nothing was saved." : "Upload failed: " + (err.message || err), cancelled ? "" : "bad");
-  }
+function download(c) {
+  const a = document.createElement("a");
+  a.href = c.src; a.download = `${c.p}-${c.n}-${fmt(c.t).replace(/[:.]/g, "-")}.jpg`;
+  document.body.appendChild(a); a.click(); a.remove();
 }
 
-function cancelUpload() {
-  up.cancelled = true;
-  up.xhrs.forEach(x => x.abort());
+function zoom(src, caption) {
+  const d = document.getElementById("zoom");
+  d.querySelector("img").src = src; d.querySelector(".bar span").textContent = caption;
+  d.showModal();
 }
-window.addEventListener("beforeunload", e => { if (up.busy) { e.preventDefault(); e.returnValue = ""; } });
+document.getElementById("zoom").addEventListener("click", e => { if (e.target.id === "zoom") e.target.close(); });
 
-// ---- history: ?t=<sheet row>&p=<part> opens a thesis directly; ?upload=1 the upload pane ----
-function fromLocation(params) {
-  const i = theses.findIndex(t => String(t.row) === String(params.t));
-  if (i >= 0) openThesis(i, Math.min(+params.p || 0, theses[i].parts.length - 1), false);
-  else if (!$("reader").hidden) closeReader(false);
-  if (IS_ADMIN && params.upload && i < 0) openUpload(false);
-  else if (!params.upload && document.getElementById("uform") && !up.busy) goHome(false);
+function renderCompare({p, a, b}) {
+  document.title = `${p.title} · compare ${a.n} and ${b.n} · Research Archive (demo)`;
+  const its = visible(p);
+  const pick = (side, cur) => `<div role="group" aria-label="Iteration ${side}"><b>${side}</b>${its.map(i =>
+    `<a class="pill" aria-pressed="${i === cur}" href="${link(p.id, "compare", side === "A" ? i.n : a.n, side === "B" ? i.n : b.n)}">${i.n} ${esc(i.title)}</a>`).join("")}</div>`;
+  const side = (s, i) => `<section aria-labelledby="c-${s}">
+      <div class="ithead"><span class="num${s === "B" ? " latest" : ""}">${s} · ${i.n}</span><h2 id="c-${s}">${esc(i.title)}</h2><span class="meta">${esc(i.date)} 2019 · video ${esc(i.len)}</span></div>
+      <video controls playsinline preload="metadata" poster="${esc(i.shots[1].src)}" src="${esc(i.video)}" aria-label="Process video, iteration ${i.n}: ${esc(i.title)}"></video>
+      <div class="three">${i.shots.map((x, k) => `<img src="${esc(x.src)}" alt="${esc(i.title)}, ${["first", "middle", "last"][k]} frame">`).join("")}</div>
+      <p class="note">${esc(i.note)}</p></section>`;
+  app.innerHTML = `<main class="wrap" style="padding-top:22px">
+    <div class="filehead" style="padding:0 0 18px">
+      <a class="pill" href="${link(p.id, b.n)}">← Back to file</a>
+      <h1>Compare iterations</h1><span class="meta" style="font-size:14px">${esc(p.title)} · ${esc(p.theme)}</span>
+    </div>
+    <div class="pickers">${pick("A", a)}${pick("B", b)}</div>
+    <div class="pair">${side("A", a)}${side("B", b)}</div>
+    <p class="foot">Screenshot rows line up by position: the first, middle and last frame of each iteration's video.</p></main>`;
 }
-google.script.history.setChangeHandler(e => fromLocation(e.location.parameter || {}));
-renderYears();
-renderGrid();
-// After the grid is drawn, so a deep link to the upload pane isn't painted over.
-google.script.url.getLocation(loc => fromLocation(loc.parameter || {}));
+
+app.addEventListener("change", e => {
+  const k = e.target.dataset && e.target.dataset.vis; if (!k) return;
+  e.target.checked ? HID.delete(k) : HID.add(k);
+  sessionStorage.setItem("research-hidden", JSON.stringify([...HID]));
+  say(e.target.checked ? "Iteration visible to viewers." : "Iteration hidden from viewers.");
+});
+app.addEventListener("click", e => {
+  if (!e.target.closest("[data-upload]")) return;
+  const n = document.createElement("div"); n.className = "toast"; n.setAttribute("role", "status");
+  n.textContent = "Uploading is turned off in this demo. In the real archive, a new iteration's video and screenshots go straight to the program's private storage.";
+  document.body.appendChild(n); setTimeout(() => n.remove(), 5000);
+});
+addEventListener("hashchange", render);
+render();
 </script>
 </body>
 </html>
